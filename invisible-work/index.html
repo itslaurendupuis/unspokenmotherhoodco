@@ -87,6 +87,10 @@ header .back{font-size:14px;font-weight:700;color:var(--ink)}
 .more .big{font-size:24px}
 .more p{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
 .more .pill{align-self:flex-start}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.more input{height:46px;padding:0 12px;border:1.5px solid rgba(47,36,40,.18);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fine{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
 .textbtn{align-self:flex-start;padding:6px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
 footer{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 footer .ig{font-size:15px;font-weight:800;text-decoration:none}
@@ -159,10 +163,26 @@ footer .help{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);ma
       <p class="msg" id="r-msg" role="status" hidden></p>
     </div>
     <button class="textbtn" type="button" id="again">start over</button>
-    <div class="more">
-      <div class="big">want the whole list on paper?</div>
-      <p>the mental load list is free. print it, or hand it to the person who keeps asking what they can do.</p>
-      <a class="pill go" href="/#mental-load">get the free list</a>
+    <div class="more" id="more">
+      <form id="ml-form" action="https://app.kit.com/forms/10214036/subscriptions" method="post" style="display:flex;flex-direction:column;gap:10px">
+        <div class="big">want the whole list on paper?</div>
+        <p>the mental load list is free. print it, or hand it to the person who keeps asking what they can do. leave your email and it's yours.</p>
+        <input type="hidden" name="fields[unspoken_freebie]" value="invisible work calculator">
+        <div class="mrow">
+          <label for="ml-name" class="sr">first name</label>
+          <input id="ml-name" name="fields[first_name]" type="text" autocomplete="given-name" placeholder="first name">
+          <label for="ml-email" class="sr">email</label>
+          <input id="ml-email" name="email_address" type="email" required autocomplete="email" placeholder="email">
+        </div>
+        <button class="pill go" type="submit" style="width:100%">send me the list</button>
+        <p class="msg" id="ml-msg" role="status" hidden></p>
+        <p class="fine">no spam. unsubscribe anytime.</p>
+      </form>
+      <div id="ml-done" hidden>
+        <div class="big" style="margin-bottom:8px">it's yours</div>
+        <p style="margin-bottom:12px">tap to download it.</p>
+        <a class="pill go" href="/free/Mental-Load-List.pdf" download>the mental load list (PDF)</a>
+      </div>
     </div>
   </section>
 
@@ -406,6 +426,22 @@ footer .help{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);ma
     jobs.slice().forEach(function(j){if(j.own){jobs.splice(jobs.indexOf(j),1);}else{j.min=j.base;document.getElementById(j.id).checked=false;paint(j);}});
     ownGroup.querySelectorAll('.job').forEach(function(r){r.remove()});ownGroup.hidden=true;
     momof.value='';update();res.hidden=true;window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // email signup for the free mental load list (same Kit form as the home page)
+  var mf=document.getElementById('ml-form');
+  mf.addEventListener('submit',function(e){
+    if(!window.fetch)return;
+    e.preventDefault();
+    var b=mf.querySelector('button[type=submit]'),m=document.getElementById('ml-msg');
+    b.disabled=true;b.textContent='sending…';m.hidden=true;
+    fetch(mf.action,{method:'POST',body:new FormData(mf),headers:{Accept:'application/json'}})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){
+        if(res.ok&&(!res.j.status||res.j.status==='success'||res.j.status==='quarantined')){mf.hidden=true;document.getElementById('ml-done').hidden=false;}
+        else throw new Error();
+      })
+      .catch(function(){b.disabled=false;b.textContent='send me the list';m.textContent="that didn't go through. check your email and try again.";m.hidden=false;});
   });
 
   // bring back last visit
