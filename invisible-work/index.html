@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>the invisible work calculator · unspoken motherhood co</title>
+<meta name="description" content="tick everything you did this week that nobody saw. it adds up the hours and makes you a card to share.">
+<meta property="og:title" content="how much invisible work did you do this week?">
+<meta property="og:description" content="tick everything you did this week that nobody saw. it adds up the hours for you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--cream:#F2EEE9;--card:#FBF8F4;--petal:#F0E3E3;--wb:#D8B6B8;--berry:#8A5A66;--sage:#8E9A92;--ink:#2F2428;--muted:#5A4A50;--line:rgba(47,36,40,.12);color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--cream);color:var(--ink)}
+body{font-family:'Public Sans','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right,0px)) 120px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:40px}
+a{color:var(--berry)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.big{font-weight:800;line-height:.95;letter-spacing:-.015em;text-wrap:balance}
+.label{font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--berry)}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--berry);white-space:nowrap}
+header .back{font-size:14px;font-weight:700;color:var(--ink)}
+.hero{display:flex;flex-direction:column;gap:18px;padding:8px 4px 0}
+.hero h1{margin:0;font-size:50px}
+.hero p{margin:0;font-size:17px;line-height:1.45;color:var(--muted);max-width:34ch}
+#list{display:flex;flex-direction:column;gap:32px}
+.group{display:flex;flex-direction:column;gap:8px}
+.group h2{margin:0 4px 6px;font-size:28px}
+.job{display:flex;align-items:center;gap:8px;min-height:58px;padding:6px 8px 6px 0;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.job.on{background:var(--petal);border-color:transparent}
+.job .main{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:6px 0 6px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;align-self:stretch}
+.job input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px}
+.job .box{flex:0 0 26px;height:26px;border-radius:6px;border:2px solid rgba(47,36,40,.3);background:var(--cream);display:flex;align-items:center;justify-content:center}
+.job .box svg{opacity:0;width:16px;height:16px}
+.job.on .box{background:var(--berry);border-color:var(--berry)}
+.job.on .box svg{opacity:1}
+.job input:focus-visible~.box{outline:3px solid var(--berry);outline-offset:2px}
+.job .t{flex:1;min-width:0;font-size:15.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.time{flex:0 0 auto;display:flex;align-items:center;gap:2px}
+.time .h{min-width:46px;text-align:center;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.job.on .time .h{font-size:13px;font-weight:800;color:var(--ink)}
+.time button{width:30px;height:30px;border-radius:999px;border:1.5px solid rgba(47,36,40,.25);background:var(--card);color:var(--ink);font:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+.job.on .time button{display:flex}
+.job .x{width:30px;height:30px;border:0;background:none;color:var(--muted);font:inherit;font-size:20px;cursor:pointer;padding:0}
+.note{margin:-20px 4px 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.own{background:var(--card);border:1.5px dashed rgba(47,36,40,.25);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.own label{font-size:13px;font-weight:700}
+.own .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.own input,.own select,.cardopts select{height:46px;padding:0 12px;border:1.5px solid rgba(47,36,40,.18);border-radius:6px;background:var(--cream);color:var(--ink);font:inherit;font-size:16px;min-width:0}
+.own .pill{min-height:46px;font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--cream);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .sum{display:flex;flex-direction:column;gap:2px}
+.bar .sum small{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--wb)}
+.bar .sum b{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.pill.go{background:var(--berry);color:var(--cream)}
+.bar .pill.go{background:var(--wb);color:var(--ink)}
+.pill.go:disabled{opacity:.45;cursor:default}
+.pill.line{min-height:46px;padding:0 18px;border:2px solid var(--ink);color:var(--ink);font-size:15px;background:transparent}
+.result{display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px;outline:none}
+.result .num{margin:0;font-size:64px}
+.result .num em{font-style:normal;color:var(--berry)}
+.result p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.result .lead{font-size:19px;font-weight:700;line-height:1.35;color:var(--ink)}
+.cardwrap{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:14px}
+.cardwrap img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 6px 18px rgba(47,36,40,.14)}
+.cardopts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.opt>span{flex:0 0 64px;font-size:13px;font-weight:700}
+.seg{display:flex;gap:6px}
+.seg button{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(47,36,40,.25);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.colors{display:flex;gap:10px}
+.colors button{width:36px;height:36px;border-radius:999px;border:2px solid var(--line);cursor:pointer;padding:0}
+.colors button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.cardopts select{height:38px;font-size:15px;background:var(--card)}
+.btns{display:flex;flex-direction:column;gap:10px}
+.btns .pill{width:100%}
+.msg{margin:0;font-size:14px;font-weight:700;color:var(--ink)}
+.more{background:var(--petal);border-radius:6px;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.more .big{font-size:24px}
+.more p{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+.more .pill{align-self:flex-start}
+.textbtn{align-self:flex-start;padding:6px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
+footer{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+footer .ig{font-size:15px;font-weight:800;text-decoration:none}
+footer .label{color:var(--muted)}
+footer .help{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);max-width:340px}
+@media (max-width:360px){.hero h1{font-size:42px}.result .num{font-size:54px}.time .h{min-width:40px}}
+@media (prefers-reduced-motion:no-preference){.pill{transition:transform .15s}.pill:active{transform:scale(.97)}.job{transition:background .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/">unspoken <span>motherhood co</span></a>
+    <a class="back" href="/">more free stuff</a>
+  </header>
+
+  <div class="hero">
+    <div class="label">the invisible work calculator</div>
+    <h1 class="big">how much invisible work did you do this week?</h1>
+    <p>tick everything you did this week that nobody really saw. change the time on anything with the − and +, and add whatever i missed. it adds up the hours and makes a little card you can share.</p>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="own" id="own">
+    <div class="big" style="font-size:24px">something i missed?</div>
+    <label for="own-text">what did you do?</label>
+    <input id="own-text" type="text" maxlength="70" placeholder="ex: drove to three practices">
+    <div class="row">
+      <select id="own-time" aria-label="about how long this week">
+        <option value="15">15 min</option><option value="30">30 min</option><option value="60" selected>1 hr</option><option value="120">2 hrs</option><option value="180">3 hrs</option><option value="300">5 hrs</option><option value="600">10 hrs</option>
+      </select>
+      <button class="pill go" type="button" id="own-add">add it</button>
+    </div>
+  </div>
+  <p class="note">the times are rough guesses for a normal week, so change any of them to match yours. nothing you type leaves your phone.</p>
+
+  <section class="result" id="result" hidden tabindex="-1" aria-live="polite">
+    <div class="label">your week</div>
+    <h2 class="num big" id="r-num"></h2>
+    <p class="lead" id="r-lead"></p>
+    <p id="r-compare"></p>
+    <div class="cardwrap">
+      <img id="r-img" alt="">
+      <div class="cardopts">
+        <div class="opt"><span>card</span>
+          <div class="seg" role="group" aria-label="card style">
+            <button type="button" data-s="total" aria-pressed="true">my total</button>
+            <button type="button" data-s="list" aria-pressed="false">my list</button>
+          </div>
+        </div>
+        <div class="opt"><span>color</span>
+          <div class="colors" role="group" aria-label="card color">
+            <button type="button" data-c="berry" aria-label="berry" style="background:#8A5A66" aria-pressed="true"></button>
+            <button type="button" data-c="cream" aria-label="cream" style="background:#F2EEE9" aria-pressed="false"></button>
+            <button type="button" data-c="sage" aria-label="sage" style="background:#8E9A92" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="opt"><label for="momof" style="flex:0 0 64px;font-size:13px;font-weight:700">add</label>
+          <select id="momof">
+            <option value="">nothing</option>
+            <option value="1">mom of 1</option><option value="2">mom of 2</option><option value="3">mom of 3</option><option value="4">mom of 4</option><option value="5">mom of 5</option><option value="6+">mom of 6+</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="pill go" type="button" id="save">save my card</button>
+      <button class="pill line" type="button" id="send">send my list to someone</button>
+      <p class="msg" id="r-msg" role="status" hidden></p>
+    </div>
+    <button class="textbtn" type="button" id="again">start over</button>
+    <div class="more">
+      <div class="big">want the whole list on paper?</div>
+      <p>the mental load list is free. print it, or hand it to the person who keeps asking what they can do.</p>
+      <a class="pill go" href="/#mental-load">get the free list</a>
+    </div>
+  </section>
+
+  <footer>
+    <a class="ig" href="https://www.instagram.com/unspokenmotherhoodco/">@unspokenmotherhoodco</a>
+    <div class="label">unspoken</div>
+    <p class="help">if it ever gets really dark, please don't wait. call or text 988, or the National Maternal Mental Health Hotline at 1-833-852-6262 (free, 24/7). in immediate danger, call 911.</p>
+  </footer>
+</div>
+
+<div class="bar" id="bar">
+  <div class="in">
+    <div class="sum"><small>this week</small><b id="total">0 hours</b></div>
+    <button class="pill go" type="button" id="see" disabled>see my total</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // [what you did, rough minutes in a normal week]
+  var GROUPS=[
+    ['the stuff in your head',[
+      ['remembered every appointment, birthday and practice',30],
+      ['read the school emails, signed the forms, knew it was pajama day',60],
+      ['noticed we were almost out of something before we ran out',20],
+      ['figured out what was for dinner, every single night',90],
+      ['made the grocery list',30],
+      ['knew who needed what for tomorrow',35],
+      ['kept track of everyone\'s sizes',15],
+      ['lay awake running tomorrow in your head',60]
+    ]],
+    ['the kids',[
+      ['packed the bags, lunches and snacks',120],
+      ['did the whole bedtime routine',210],
+      ['got up with someone in the night',180],
+      ['handled a meltdown so nobody else had to',90],
+      ['googled a rash, a fever or a weird cough',30],
+      ['booked the doctor, dentist or haircut',20],
+      ['sorted the clothes they grew out of',30],
+      ['played the game for the 14th time',60]
+    ]],
+    ['the house',[
+      ['did the laundry, start to put away',240],
+      ['picked up the same toys again',140],
+      ['wiped the same counter again',70],
+      ['found the lost shoe, lovey or remote',30],
+      ['emptied the dishwasher nobody else noticed was full',60],
+      ['cleaned up a spill, a mess or a potty accident',45]
+    ]],
+    ['everybody else',[
+      ['bought the gifts and the cards',40],
+      ['answered the group chat and the RSVPs',40],
+      ['set up a playdate',20],
+      ['checked in on how everyone was feeling',60],
+      ['kept the peace so the day didn\'t fall apart',60]
+    ]],
+    ['december extras',[
+      ['moved the elf (and remembered at 11pm)',35],
+      ['wrapped the presents',90],
+      ['planned the christmas magic',60],
+      ['made the school party snack',30]
+    ]]
+  ];
+  var KEY='unspoken-invisible-work-v1';
+  var jobs=[],ownN=0;
+  var tick='<svg viewBox="0 0 24 24" fill="none" stroke="#F2EEE9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function fmt(m){if(m<60)return m+' min';var h=Math.round(m/30)/2;return h===1?'1 hr':h+' hrs';}
+  function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+  function step(m,dir){var s=m<60?15:30;if(dir<0&&m<=60&&m>15)s=15;return Math.max(15,Math.min(3000,m+dir*s));}
+
+  function rowHTML(j){
+    return '<div class="job" id="row-'+j.id+'"><label class="main" for="'+j.id+'"><input type="checkbox" id="'+j.id+'"><span class="box">'+tick+'</span><span class="t">'+esc(j.text)+'</span></label>'
+      +'<div class="time"><button type="button" data-d="-1" aria-label="less time">−</button><span class="h" id="h-'+j.id+'">'+fmt(j.min)+'</span><button type="button" data-d="1" aria-label="more time">+</button></div>'
+      +(j.own?'<button type="button" class="x" aria-label="remove">×</button>':'')+'</div>';
+  }
+  var list=document.getElementById('list'),html='',n=0;
+  GROUPS.forEach(function(g){
+    html+='<section class="group"><h2 class="big">'+g[0]+'</h2>';
+    g[1].forEach(function(r){var j={id:'j'+(n++),text:r[0],min:r[1],base:r[1]};jobs.push(j);html+=rowHTML(j);});
+    html+='</section>';
+  });
+  html+='<section class="group" id="own-group" hidden><h2 class="big">your own</h2></section>';
+  list.innerHTML=html;
+  var ownGroup=document.getElementById('own-group');
+
+  function find(id){for(var i=0;i<jobs.length;i++)if(jobs[i].id===id)return jobs[i];}
+  function picked(){return jobs.filter(function(j){var c=document.getElementById(j.id);return c&&c.checked});}
+  function hours(m){return Math.round(m/60);}
+  function word(h){return h===1?'hour':'hours';}
+  var totalEl=document.getElementById('total'),see=document.getElementById('see');
+  function update(){
+    var m=picked().reduce(function(a,j){return a+j.min},0),h=hours(m);
+    totalEl.textContent=(m>0&&h===0?'under 1 hour':h+' '+word(h));
+    see.disabled=m===0;
+    save();
+    return m;
+  }
+  function paint(j){var r=document.getElementById('row-'+j.id);r.classList.toggle('on',document.getElementById(j.id).checked);document.getElementById('h-'+j.id).textContent=fmt(j.min);}
+
+  list.addEventListener('change',function(e){var j=find(e.target.id);if(j){paint(j);update();}});
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var row=b.closest('.job'),j=find(row.id.slice(4));if(!j)return;
+    if(b.classList.contains('x')){jobs.splice(jobs.indexOf(j),1);row.remove();if(!ownGroup.querySelector('.job'))ownGroup.hidden=true;update();return;}
+    j.min=step(j.min,+b.getAttribute('data-d'));paint(j);update();
+  });
+
+  function addOwn(text,min,checked){
+    var j={id:'o'+(ownN++),text:text,min:min,base:min,own:true};jobs.push(j);
+    ownGroup.insertAdjacentHTML('beforeend',rowHTML(j));ownGroup.hidden=false;
+    document.getElementById(j.id).checked=checked!==false;paint(j);
+    return j;
+  }
+  var ownText=document.getElementById('own-text'),ownTime=document.getElementById('own-time');
+  function addFromForm(){
+    var t=ownText.value.trim();if(!t){ownText.focus();return;}
+    addOwn(t,+ownTime.value,true);ownText.value='';update();
+  }
+  document.getElementById('own-add').addEventListener('click',addFromForm);
+  ownText.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addFromForm();}});
+
+  // remember picks on this phone only
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify({jobs:jobs.map(function(j){return {id:j.id,text:j.own?j.text:undefined,min:j.min,on:document.getElementById(j.id).checked,own:!!j.own}}),momof:momof.value,style:style,color:color}));}catch(e){}
+  }
+
+  // the card
+  var COLORS={berry:{bg:'#8A5A66',fg:'#F2EEE9',sub:'#D8B6B8',star:'#D8B6B8',star2:'#F2EEE9'},cream:{bg:'#F2EEE9',fg:'#2F2428',sub:'#8A5A66',star:'#D8B6B8',star2:'#D8B6B8'},sage:{bg:'#8E9A92',fg:'#FBF8F4',sub:'#FBF8F4',star:'#F2EEE9',star2:'#F2EEE9'}};
+  var color='berry',style='total',lastH=0,cardBlob=null;
+  var momof=document.getElementById('momof');
+  function star(ctx,x,y,s,rot,fill){
+    var p=[[50,0],[61,35],[98,35],[68,57],[79,91],[50,70],[21,91],[32,57],[2,35],[39,35]];
+    ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s/100,s/100);ctx.translate(-50,-50);
+    ctx.beginPath();p.forEach(function(q,i){i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.restore();
+  }
+  function wrap(ctx,words,max){
+    var lines=[],cur='';
+    words.split(' ').forEach(function(w){var t=cur?cur+' '+w:w;if(ctx.measureText(t).width>max&&cur){lines.push(cur);cur=w;}else cur=t;});
+    if(cur)lines.push(cur);
+    if(lines.length>1&&lines[lines.length-1].indexOf(' ')<0){var prev=lines[lines.length-2].split(' ');if(prev.length>2){lines[lines.length-1]=prev.pop()+' '+lines[lines.length-1];lines[lines.length-2]=prev.join(' ');}}
+    return lines;
+  }
+  function spaced(ctx,px){if('letterSpacing' in ctx)ctx.letterSpacing=px+'px';}
+  function drawCard(){
+    var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
+    var ctx=c.getContext('2d'),k=COLORS[color];
+    ctx.fillStyle=k.bg;ctx.fillRect(0,0,W,H);
+    if(color==='cream'){ctx.strokeStyle='rgba(47,36,40,.12)';ctx.lineWidth=4;ctx.strokeRect(2,2,W-4,H-4);}
+    star(ctx,930,150,64,.14,k.star);star(ctx,860,230,38,-.18,k.star2);
+    ctx.textBaseline='alphabetic';
+    var top=(momof.value?'MOM OF '+momof.value+' · ':'')+(style==='list'?'MY INVISIBLE WORK':'THIS WEEK');
+    ctx.fillStyle=k.sub;ctx.font='800 30px "Public Sans"';spaced(ctx,9);ctx.fillText(top,96,150);spaced(ctx,0);
+    if(style==='total'){
+      var text='i did '+lastH+' '+word(lastH)+' of invisible work this week.';
+      var size=210,lines,lh;
+      for(;size>70;size-=4){ctx.font='800 '+size+'px "Public Sans"';lines=wrap(ctx,text,W-192);lh=size*.95;if(250+size*.8+lines.length*lh<=1080)break;}
+      var y=250+size*.8;
+      ctx.fillStyle=k.fg;spaced(ctx,-.015*size);
+      lines.forEach(function(l){ctx.fillText(l,96,y);y+=lh;});spaced(ctx,0);
+      ctx.font='700 54px "Public Sans"';ctx.fillStyle=k.sub;
+      ctx.fillText('nobody saw it.',96,y+40);ctx.fillText('i still did it.',96,y+106);
+    }else{
+      var items=picked().slice().sort(function(a,b){return b.min-a.min});
+      var show=items.slice(0,6),rest=items.length-show.length;
+      ctx.fillStyle=k.fg;ctx.font='800 88px "Public Sans"';spaced(ctx,-1.3);ctx.fillText('this week i:',96,265);spaced(ctx,0);
+      // fit the list between y=320 and y=1030
+      var fs=72,blocks,total;
+      for(;fs>=34;fs-=2){
+        ctx.font='700 '+fs+'px "Public Sans"';total=0;
+        blocks=show.map(function(j){var ls=wrap(ctx,j.text,W-96-170);total+=ls.length*fs*1.12+fs*.55;return ls;});
+        if(rest>0)total+=fs*1.3;
+        if(total<=700)break;
+      }
+      var y2=330+Math.max(0,(700-total)/2)+fs;
+      blocks.forEach(function(ls){
+        // little tick box
+        var bx=96,by=y2-fs*.78,bs=fs*.82;
+        ctx.fillStyle=k.sub;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx,by,bs,bs,bs*.22);else ctx.rect(bx,by,bs,bs);ctx.fill();
+        ctx.strokeStyle=k.bg;ctx.lineWidth=bs*.13;ctx.lineCap='round';ctx.lineJoin='round';
+        ctx.beginPath();ctx.moveTo(bx+bs*.22,by+bs*.52);ctx.lineTo(bx+bs*.42,by+bs*.72);ctx.lineTo(bx+bs*.79,by+bs*.3);ctx.stroke();
+        ctx.fillStyle=k.fg;ctx.font='700 '+fs+'px "Public Sans"';
+        ls.forEach(function(l,i){ctx.fillText(l,96+bs+28,y2+i*fs*1.12);});
+        y2+=ls.length*fs*1.12+fs*.55;
+      });
+      if(rest>0){ctx.fillStyle=k.sub;ctx.font='700 '+fs+'px "Public Sans"';ctx.fillText('+ '+rest+' more',96,y2+fs*.2);}
+      ctx.fillStyle=k.fg;ctx.font='800 64px "Public Sans"';spaced(ctx,-1);
+      ctx.fillText(lastH+' '+word(lastH)+'. nobody saw it.',96,1150);spaced(ctx,0);
+    }
+    ctx.font='800 26px "Public Sans"';ctx.fillStyle=k.sub;spaced(ctx,8);
+    ctx.textAlign='center';ctx.fillText('UNSPOKEN',W/2,H-90);spaced(ctx,0);
+    ctx.font='600 26px "Public Sans"';ctx.fillText('unspokenmotherhoodco.com',W/2,H-50);
+    ctx.textAlign='left';
+    return c;
+  }
+  var img=document.getElementById('r-img');
+  function render(){
+    var c=drawCard();img.src=c.toDataURL('image/png');
+    img.alt=style==='total'?'card: i did '+lastH+' '+word(lastH)+' of invisible work this week. nobody saw it. i still did it.':'card: a list of what i did this week, '+lastH+' '+word(lastH)+'. nobody saw it.';
+    cardBlob=null;c.toBlob(function(b){cardBlob=b},'image/png');
+    save();
+  }
+  function pressGroup(sel,attr,val){document.querySelectorAll(sel).forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute(attr)===val)});}
+  document.querySelectorAll('.colors button').forEach(function(b){b.addEventListener('click',function(){color=b.getAttribute('data-c');pressGroup('.colors button','data-c',color);render();});});
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){style=b.getAttribute('data-s');pressGroup('.seg button','data-s',style);render();});});
+  momof.addEventListener('change',render);
+
+  var res=document.getElementById('result'),msg=document.getElementById('r-msg');
+  function say(t){msg.textContent=t;msg.hidden=false;}
+  see.addEventListener('click',function(){
+    var m=update();lastH=Math.max(1,hours(m));
+    var count=picked().length,days=Math.round(m/60/8*2)/2;
+    document.getElementById('r-num').innerHTML='<em>'+lastH+'</em> '+word(lastH);
+    document.getElementById('r-lead').textContent=count+(count===1?' thing':' things')+' nobody saw you do this week.';
+    document.getElementById('r-compare').textContent=days>=1
+      ?'that\'s about '+(days===1?'one full 8-hour workday':days+' full 8-hour workdays')+', on top of everything people can see. no wonder you\'re tired.'
+      :'and that\'s just what made the list. no wonder you\'re tired.';
+    msg.hidden=true;res.hidden=false;
+    document.fonts.load('800 100px "Public Sans"').then(render,render);
+    res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    res.focus({preventScroll:true});
+  });
+
+  document.getElementById('save').addEventListener('click',function(){
+    var name='my-invisible-work-'+lastH+'-hours.png';
+    function download(){var a=document.createElement('a');a.href=img.src;a.download=name;document.body.appendChild(a);a.click();a.remove();say('saved. check your downloads.');}
+    if(cardBlob&&navigator.canShare){
+      var f=new File([cardBlob],name,{type:'image/png'});
+      if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){say('done.')}).catch(function(e){if(e&&e.name!=='AbortError')download();});return;}
+    }
+    download();
+  });
+
+  document.getElementById('send').addEventListener('click',function(){
+    var items=picked().map(function(j){return '- '+j.text+' ('+fmt(j.min)+')'}).join('\n');
+    var text='this week i:\n'+items+'\n\nthat\'s about '+lastH+' '+word(lastH)+' of stuff nobody saw.\n\nmake your own: https://unspokenmotherhoodco.com/invisible-work/';
+    if(navigator.share){navigator.share({text:text}).catch(function(){});return;}
+    if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){say('copied. paste it in a text.')},function(){say('that didn\'t work. try again.')});}
+  });
+
+  document.getElementById('again').addEventListener('click',function(){
+    jobs.slice().forEach(function(j){if(j.own){jobs.splice(jobs.indexOf(j),1);}else{j.min=j.base;document.getElementById(j.id).checked=false;paint(j);}});
+    ownGroup.querySelectorAll('.job').forEach(function(r){r.remove()});ownGroup.hidden=true;
+    momof.value='';update();res.hidden=true;window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // bring back last visit
+  try{
+    var s=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(s&&s.jobs){
+      s.jobs.forEach(function(o){
+        if(o.own){if(o.text)addOwn(String(o.text).slice(0,70),+o.min||60,!!o.on);return;}
+        var j=find(o.id);if(!j)return;j.min=+o.min||j.base;document.getElementById(j.id).checked=!!o.on;paint(j);
+      });
+      if(s.momof!=null)momof.value=s.momof;
+      if(COLORS[s.color]){color=s.color;pressGroup('.colors button','data-c',color);}
+      if(s.style==='list'||s.style==='total'){style=s.style;pressGroup('.seg button','data-s',style);}
+    }
+  }catch(e){}
+  update();
+})();
+</script>
+</body>
+</html>
