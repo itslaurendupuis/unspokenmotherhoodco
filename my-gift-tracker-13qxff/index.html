@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>the christmas gift tracker · unspoken motherhood co</title>
+<meta name="description" content="who you're buying for, what you got them, what it cost and where you hid it. free.">
+<meta property="og:title" content="the christmas gift tracker (with a spot for where you hid it)">
+<meta property="og:description" content="who you're buying for, what you got them, what it cost and where you hid it. free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--cream:#F2EEE9;--card:#FBF8F4;--petal:#F0E3E3;--wb:#D8B6B8;--berry:#8A5A66;--sage:#8E9A92;--ink:#2F2428;--muted:#5A4A50;--line:rgba(47,36,40,.12);
+--c-buy:#D8B6B8;--c-bought:#8A5A66;--c-wrap:#8E9A92;--t-buy:#F8EFEF;--t-bought:#F2E6E9;--t-wrap:#E9EEEB;--sageink:#56635B;--hand:'Caveat','Bradley Hand',cursive;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--cream);color:var(--ink)}
+body{font-family:'Public Sans','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 130px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:34px}
+a{color:var(--berry)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+svg.d{display:inline-block;flex:none}
+.big{font-weight:800;line-height:.95;letter-spacing:-.015em;text-wrap:balance}
+.label{font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--berry)}
+.hand{font-family:var(--hand);font-weight:700;color:var(--berry);line-height:1.1}
+.lights{display:block;width:calc(100% + 32px);margin:0 -16px;height:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:-18px}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--berry);white-space:nowrap}
+header .back{font-size:14px;font-weight:700;color:var(--ink)}
+.hero{position:relative;display:flex;flex-direction:column;gap:16px;padding:4px 4px 0}
+.hero h1{margin:0;font-size:48px}
+.hero p{margin:0;font-size:17px;line-height:1.45;color:var(--muted);max-width:34ch}
+.hero .orn{position:absolute;right:2px;top:-6px;transform:rotate(10deg)}
+.countrow{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;margin-top:4px}
+.count{display:inline-flex;gap:8px;align-items:baseline;padding:8px 14px;border-radius:999px;background:var(--berry);color:var(--cream);font-weight:800;font-size:14px}
+.count b{font-size:20px;font-variant-numeric:tabular-nums}
+.countrow .hand{font-size:21px;transform:rotate(-3deg)}
+input{font:inherit;color:var(--ink)}
+.field{height:46px;padding:0 12px;border:1.5px solid rgba(47,36,40,.18);border-radius:8px;background:var(--card);font-size:16px;min-width:0;width:100%}
+.box{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.box .corner{position:absolute;right:10px;top:-14px}
+.budget label{font-size:13px;font-weight:800}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted);pointer-events:none}
+.money .field{padding-left:24px;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--cream);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.stat small{font-size:11px;font-weight:700;color:var(--muted)}
+.stat b{font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat.over b{color:var(--berry)}
+.meter{height:10px;border-radius:99px;background:var(--cream);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--berry);border-radius:99px}
+.box .hand{font-size:20px;transform:rotate(-1.5deg);margin:2px 0 -2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.h2{display:flex;align-items:center;gap:10px;margin:0 4px;font-size:28px}
+.paper{position:relative;background-color:#FFFDF9;background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(138,90,102,.10) 31px 32px);background-position:0 22px;border-radius:3px;padding:30px 16px 20px 30px;box-shadow:0 1px 0 rgba(47,36,40,.05),0 10px 22px rgba(47,36,40,.11);transform:rotate(-.6deg);margin:6px 2px 0}
+.paper::before{content:"";position:absolute;left:19px;top:0;bottom:0;border-left:1.5px solid rgba(216,182,184,.95)}
+.paper::after{content:"";position:absolute;top:-13px;left:50%;width:118px;height:28px;margin-left:-59px;background:rgba(142,154,146,.62);transform:rotate(-3deg);clip-path:polygon(0 8%,4% 0,9% 10%,14% 0,20% 8%,80% 6%,86% 0,91% 9%,96% 0,100% 7%,100% 92%,95% 100%,90% 91%,85% 100%,80% 93%,20% 95%,14% 100%,9% 90%,4% 100%,0 93%)}
+.paper .h2{margin:0}
+.paper > *{position:relative;z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(47,36,40,.25);background:var(--card);font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.chip:disabled{opacity:.4;cursor:default}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.pill.go{background:var(--berry);color:var(--cream)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toolbar .h2{margin:0 0 0 4px}
+.peek{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(47,36,40,.25);background:var(--card);font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
+.peek[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.mode{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1.5px solid rgba(47,36,40,.2);border-radius:999px;padding:3px}
+.mode button{min-height:42px;border-radius:999px;border:0;background:none;font:inherit;font-size:15px;font-weight:800;color:var(--muted);cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.key span{display:flex;align-items:center;justify-content:center;gap:5px;min-height:34px;border-radius:999px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.key .kbuy{background:var(--c-buy);color:var(--ink)}
+.key .kbought{background:var(--c-bought);color:var(--cream)}
+.key .kwrap{background:var(--c-wrap);color:#FBF8F4}
+.tip{margin:0 6px;font-size:20px;transform:rotate(-1deg)}
+.by{display:flex;gap:6px;align-items:center}
+.by span{font-size:12px;font-weight:700;color:var(--muted);margin:0 2px 0 4px}
+.by button{min-height:34px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(47,36,40,.2);background:var(--card);font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.by button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.emptyart{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 10px;border:2px dashed rgba(47,36,40,.15);border-radius:10px;text-align:center}
+.emptyart .hand{font-size:24px}
+.list{display:flex;flex-direction:column;gap:12px}
+.prog{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--cream);gap:2px}
+.prog i{display:block;height:100%}
+.prog .w{background:var(--c-wrap)}.prog .b{background:var(--c-bought)}.prog .t{background:var(--c-buy)}
+.person{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ptop{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:8px 10px;align-items:center;padding:13px 14px;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.ptop .nm{font-size:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptop .meta{font-size:12px;font-weight:700;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.ptop .meta .over{color:var(--berry)}
+.ptop .pg{grid-column:1/3;display:block}
+.ptop .done{display:inline-flex;align-items:center;gap:4px;font-family:var(--hand);font-size:18px;font-weight:700;color:var(--sageink)}
+.ptop .chev{width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin-top:-5px;justify-self:center;grid-row:1;grid-column:3}
+.person.open .ptop .chev{transform:rotate(-135deg);margin-top:5px}
+.pbody{display:flex;flex-direction:column;gap:10px;padding:0 12px 14px}
+.gift{border-left:5px solid var(--c-buy);background:var(--t-buy);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.gift.st-bought{border-left-color:var(--c-bought);background:var(--t-bought)}
+.gift.st-wrapped{border-left-color:var(--c-wrap);background:var(--t-wrap)}
+.gift .field,.pset .field{height:42px;font-size:16px}
+.gift .field{background:#FFFDFB}
+.g1{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:6px;align-items:center}
+.grow{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px;align-items:center}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:999px;background:#FFFDFB;border:1.5px solid rgba(47,36,40,.15);min-height:42px}
+.seg button{border:0;border-radius:999px;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;padding:0 2px}
+.seg button.on[data-s=idea]{background:var(--c-buy);color:var(--ink);font-weight:800}
+.seg button.on[data-s=bought]{background:var(--c-bought);color:var(--cream);font-weight:800}
+.seg button.on[data-s=wrapped]{background:var(--c-wrap);color:#FBF8F4;font-weight:800}
+.g3{display:flex;gap:8px;align-items:center}
+.santa{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px dashed var(--berry);background:none;color:var(--berry);font-family:var(--hand);font-size:19px;font-weight:700;cursor:pointer}
+.santa[aria-pressed=true]{background:var(--berry);border-style:solid;color:var(--cream)}
+.hid{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:center;min-width:0}
+.hid span{font-size:12px;font-weight:800;color:var(--ink)}
+.x{width:28px;height:28px;border:0;background:none;color:var(--muted);font:inherit;font-size:22px;cursor:pointer;padding:0}
+.addgift{align-self:flex-start;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px dashed var(--muted);background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.pset{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:end}
+.pset label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:var(--muted)}
+.pdel{grid-column:1/-1;justify-self:start;padding:4px 0;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer}
+.ov{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ov h3{margin:0;padding:12px 14px;font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ov h3 small{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ov .hd{padding:13px 14px 6px;display:flex;flex-direction:column;gap:8px}
+.ov .hd h3{padding:0}
+.ov.stage-buy h3{background:var(--c-buy);color:var(--ink)}
+.ov.stage-bought h3{background:var(--c-bought);color:var(--cream)}
+.ov.stage-wrapped h3{background:var(--c-wrap);color:#FBF8F4}
+.ov.stage-none h3{border-bottom:1px dashed var(--line)}
+.ov h3 .hand{font-size:19px;color:inherit;font-weight:700;opacity:.95}
+.linkname{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--c-buy);text-underline-offset:4px}
+.rows{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px}
+.ov .hd + .rows{padding-top:4px}
+.ol{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 10px 9px 12px;border-left:5px solid var(--c-buy);background:var(--t-buy);border-radius:8px}
+.ol.st-bought{border-left-color:var(--c-bought);background:var(--t-bought)}
+.ol.st-wrapped{border-left-color:var(--c-wrap);background:var(--t-wrap)}
+.ol .gw{font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.ol .gs{font-size:12px;line-height:1.45;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.ol .gs b{color:var(--ink)}
+.ol .sf{font-family:var(--hand);font-size:17px;font-weight:700;color:var(--berry);white-space:nowrap}
+.ol .act{grid-row:1/span 2;grid-column:2}
+.ol.none{border-left-color:rgba(47,36,40,.15);background:var(--cream)}
+.ol.none .gw{color:var(--muted);font-weight:600}
+.tag{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border-radius:999px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;border:0}
+.tag.to-bought{background:var(--c-bought);color:var(--cream)}
+.tag.to-wrapped{background:var(--c-wrap);color:#FBF8F4}
+.tag.done{background:none;color:var(--sageink);cursor:default;padding:0 2px;font-family:var(--hand);font-size:19px;font-weight:700}
+body.peeking .secret{filter:blur(6px);pointer-events:none;user-select:none}
+.cardwrap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.cardwrap img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 6px 18px rgba(47,36,40,.14)}
+.colors{display:flex;gap:10px;align-items:center}
+.colors span{font-size:13px;font-weight:700;margin-right:4px}
+.colors button{width:36px;height:36px;border-radius:999px;border:2px solid var(--line);cursor:pointer;padding:0}
+.colors button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.msg{margin:0;font-size:14px;font-weight:700;color:var(--ink)}
+.more{position:relative;background:var(--petal);border-radius:10px;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.more .corner{position:absolute;right:12px;top:-16px}
+.more .big{font-size:24px}
+.more p{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fine{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
+.dl{display:flex;flex-direction:column;gap:8px}
+.dl a{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;background:var(--card);border-radius:8px;color:var(--ink);font-weight:800;text-decoration:none}
+.dl a span{font-size:12px;font-weight:700;color:var(--muted)}
+.note{margin:0 4px;font-size:13px;line-height:1.45;color:var(--muted)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--cream);padding:11px max(12px,env(safe-area-inset-right,0px)) calc(11px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:440px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}
+.bar small{display:block;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wb)}
+.bar .dot{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:5px;vertical-align:0;box-shadow:0 0 0 1.5px rgba(242,238,233,.6)}
+.bar b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+footer{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+footer .ig{font-size:15px;font-weight:800;text-decoration:none}
+footer .label{color:var(--muted)}
+footer .help{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);max-width:340px}
+@media (max-width:360px){.hero h1{font-size:40px}.grow{grid-template-columns:80px minmax(0,1fr)}.seg button{font-size:12px}.bar b{font-size:18px}}
+@media (prefers-reduced-motion:no-preference){.pill,.chip,.tag{transition:transform .15s}.pill:active,.chip:active,.tag:active{transform:scale(.96)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <svg class="lights" id="lights" viewBox="0 0 440 50" aria-hidden="true"></svg>
+  <header>
+    <a class="logo" href="/">unspoken <span>motherhood co</span></a>
+    <a class="back" href="/">more free stuff</a>
+  </header>
+
+  <div class="hero">
+    <svg class="d orn" width="46" height="58" viewBox="0 0 32 40" aria-hidden="true"><path d="M16 0v7" stroke="#2F2428" stroke-width="1.6" stroke-linecap="round"/><rect x="12" y="7" width="8" height="5" rx="1.2" fill="#8E9A92" stroke="#2F2428" stroke-width="1.6"/><circle cx="16" cy="24" r="12" fill="#8A5A66" stroke="#2F2428" stroke-width="1.6"/><path d="M5.5 21.5c4 2.6 17 2.6 21 0" stroke="#F2EEE9" stroke-width="1.8" fill="none" stroke-dasharray="1 3.4" stroke-linecap="round"/><path d="M6 28c4 2.4 16 2.4 20 0" stroke="#D8B6B8" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="11.5" cy="18.5" r="2" fill="#F2EEE9" opacity=".75"/></svg>
+    <div class="label">the christmas gift tracker</div>
+    <h1 class="big">who you're buying for, and where you hid it.</h1>
+    <p>add everyone on your list, what you got them and what it cost. it keeps your total, and it remembers where you hid things so you don't find them in march.</p>
+    <div class="countrow"><span class="count"><b id="days">0</b> <span id="days-word">days till christmas</span></span><span class="hand">(not that anyone's counting)</span></div>
+  </div>
+
+  <section class="box budget">
+    <svg class="d corner" width="54" height="40" viewBox="0 0 44 32" aria-hidden="true"><path d="M22 19C17 12 10 10 3 12c2.5 2 1 4.5 3.5 5.5C4 19 5 21.5 7.5 22c5 1.6 10.5.6 14.5-3z" fill="#8E9A92" stroke="#2F2428" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 19c5-7 12-9 19-7-2.5 2-1 4.5-3.5 5.5 2.5 1.5 1.5 4-1 4.5-5 1.6-10.5.6-14.5-3z" fill="#8E9A92" stroke="#2F2428" stroke-width="1.5" stroke-linejoin="round"/><circle cx="19" cy="21" r="3.4" fill="#8A5A66" stroke="#2F2428" stroke-width="1.4"/><circle cx="25" cy="22" r="3.4" fill="#8A5A66" stroke="#2F2428" stroke-width="1.4"/><circle cx="22" cy="16.5" r="3.4" fill="#8A5A66" stroke="#2F2428" stroke-width="1.4"/></svg>
+    <label for="budget">my total budget</label>
+    <div class="money"><span>$</span><input class="field" id="budget" type="number" inputmode="decimal" min="0" step="1" placeholder="500"></div>
+    <div class="stats">
+      <div class="stat"><small>spent</small><b id="s-spent">$0</b></div>
+      <div class="stat" id="s-left-box"><small id="s-left-label">left</small><b id="s-left">$0</b></div>
+      <div class="stat"><small>planned</small><b id="s-plan">$0</b></div>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+    <div class="hand">set it now so december you doesn't panic.</div>
+  </section>
+
+  <section class="sec paper">
+    <h2 class="big h2">who's on the list?
+      <svg class="d" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="22" height="15" rx="1.5" fill="#F0E3E3" stroke="#2F2428" stroke-width="1.7"/><rect x="3.5" y="9" width="25" height="5.5" rx="1.2" fill="#D8B6B8" stroke="#2F2428" stroke-width="1.7"/><path d="M16 9v19" stroke="#8A5A66" stroke-width="3.2"/><path d="M16 9c-3-5-9-5.5-8.2-1.8C8.6 10.3 16 9 16 9zM16 9c3-5 9-5.5 8.2-1.8C23.4 10.3 16 9 16 9z" fill="#F2EEE9" stroke="#8A5A66" stroke-width="1.8" stroke-linejoin="round"/></svg></h2>
+    <div class="chips" id="chips"></div>
+    <div class="addrow">
+      <label for="new-name" class="sr">add someone</label>
+      <input class="field" id="new-name" type="text" maxlength="200" placeholder="type names: mom, dad, nana">
+      <button class="pill go" type="button" id="add-person">add</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="toolbar">
+      <h2 class="big h2">the list
+        <svg class="d" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#D8B6B8" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6"/><path d="M9.6 4.2L12 6.6l2.4-2.4M9.6 19.8L12 17.4l2.4 2.4"/></g></svg></h2>
+      <button class="peek" type="button" id="peek" aria-pressed="false">kids looking? hide it</button>
+    </div>
+    <div class="emptyart" id="empty">
+      <svg class="d" width="92" height="64" viewBox="0 0 92 64" aria-hidden="true"><rect x="6" y="28" width="34" height="30" rx="2" fill="#F0E3E3" stroke="#2F2428" stroke-width="1.7"/><path d="M23 28v30" stroke="#8A5A66" stroke-width="3.4"/><path d="M23 28c-4-7-12-7-11-2.5 1 4 11 2.5 11 2.5zM23 28c4-7 12-7 11-2.5-1 4-11 2.5-11 2.5z" fill="#F2EEE9" stroke="#8A5A66" stroke-width="1.8"/><rect x="46" y="18" width="38" height="40" rx="2" fill="#8E9A92" stroke="#2F2428" stroke-width="1.7"/><path d="M46 36h38M65 18v40" stroke="#F2EEE9" stroke-width="3.4"/><circle cx="65" cy="18" r="4.4" fill="#F2EEE9" stroke="#2F2428" stroke-width="1.5"/><path d="M2 58h88" stroke="#2F2428" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <div class="hand">nobody on the list yet. tap a name up top.</div>
+    </div>
+    <div id="viewbits" hidden style="display:flex;flex-direction:column;gap:10px">
+      <div class="mode" role="group" aria-label="view">
+        <button type="button" data-m="edit" aria-pressed="true">my list</button>
+        <button type="button" data-m="see" aria-pressed="false">see it all</button>
+      </div>
+      <div class="key" aria-label="where things stand">
+        <span class="kbuy"><b id="k-buy">0</b> to buy</span>
+        <span class="kbought"><b id="k-bought">0</b> bought</span>
+        <span class="kwrap"><b id="k-wrap">0</b> wrapped</span>
+      </div>
+      <div class="by" id="by" role="group" aria-label="sort">
+        <span>show it</span>
+        <button type="button" data-by="person" aria-pressed="true">by person</button>
+        <button type="button" data-by="stage" aria-pressed="false">by step</button>
+      </div>
+      <p class="hand tip" id="tip"></p>
+    </div>
+    <div class="list" id="people"></div>
+    <div class="list" id="see" hidden></div>
+  </section>
+
+  <section class="sec" id="share" hidden>
+    <h2 class="big h2">where you're at.
+      <svg class="d" width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l12 34h36L69 59l11 35-30-21-30 21 11-35L2 38h36z" fill="#D8B6B8"/></svg></h2>
+    <div class="cardwrap">
+      <img id="card" alt="">
+      <div class="colors" role="group" aria-label="card color">
+        <span>color</span>
+        <button type="button" data-c="berry" aria-label="berry" style="background:#8A5A66" aria-pressed="true"></button>
+        <button type="button" data-c="cream" aria-label="cream" style="background:#F2EEE9" aria-pressed="false"></button>
+        <button type="button" data-c="sage" aria-label="sage" style="background:#8E9A92" aria-pressed="false"></button>
+      </div>
+    </div>
+    <button class="pill go" type="button" id="save" style="width:100%">save my card</button>
+    <p class="hand tip">post it. someone out there needs to feel less behind.</p>
+    <p class="msg" id="msg" role="status" hidden></p>
+  </section>
+
+  <div class="more">
+    <svg class="d corner" width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l12 34h36L69 59l11 35-30-21-30 21 11-35L2 38h36z" fill="#8A5A66"/></svg>
+    <div class="big">want more free stuff like this?</div>
+    <p>the invisible work calculator, the mental load list, the 2am lock screens and more. all free.</p>
+    <a class="pill go" href="/#free" style="width:100%">see the free stuff</a>
+  </div>
+
+  <p class="note">your list stays on this phone only. nobody else can see it, not even me.</p>
+
+  <footer>
+    <a class="ig" href="https://www.instagram.com/unspokenmotherhoodco/">@unspokenmotherhoodco</a>
+    <div class="label">unspoken</div>
+    <p class="help">if it ever gets really dark, please don't wait. call or text 988, or the National Maternal Mental Health Hotline at 1-833-852-6262 (free, 24/7). in immediate danger, call 911.</p>
+  </footer>
+</div>
+
+<div class="bar" aria-live="polite">
+  <div class="in">
+    <div><small><i class="dot" style="background:var(--c-buy)"></i>to buy</small><b id="b-buy">0</b></div>
+    <div><small><i class="dot" style="background:var(--c-bought)"></i>bought</small><b id="b-bought">0</b></div>
+    <div><small><i class="dot" style="background:var(--c-wrap)"></i>wrapped</small><b id="b-wrapped">0</b></div>
+    <div><small>money left</small><b id="b-left">$0</b></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY=window.TRACKER_KEY||'unspoken-gift-tracker-v1';
+  var QUICK=['the kids','my husband','my mom','my dad','the in-laws','siblings','teachers','the bus driver','the mail carrier','secret santa','me (yes, you)'];
+  var S={budget:'',people:[],peek:false,color:'berry',mode:'edit',by:'person',open:''},uid=0;
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&Array.isArray(saved.people))S=Object.assign(S,saved);else if(window.TRACKER_SAMPLE)S=Object.assign(S,JSON.parse(JSON.stringify(window.TRACKER_SAMPLE)));}catch(e){}
+  S.people.forEach(function(p){uid=Math.max(uid,+String(p.id).slice(1)||0);p.gifts.forEach(function(g){uid=Math.max(uid,+String(g.id).slice(1)||0);});});
+  function nid(pre){return pre+(++uid);}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+  function num(v){var n=parseFloat(v);return isFinite(n)&&n>0?n:0;}
+  function money(n){n=Math.round(n*100)/100;var neg=n<0;n=Math.abs(n);var s=n%1?n.toFixed(2):String(n);s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return (neg?'-$':'$')+s;}
+
+  // string of lights
+  (function(){
+    var sv=document.getElementById('lights'),cols=['#8A5A66','#8E9A92','#D8B6B8'],h='<path d="M0 6',x,i=0;
+    for(x=0;x<440;x+=110)h+=' Q'+(x+55)+' 34 '+(x+110)+' 6';
+    h+='" fill="none" stroke="#2F2428" stroke-width="1.6" stroke-linecap="round"/>';
+    for(x=0;x<440;x+=110){[.2,.5,.8].forEach(function(t){
+      var px=(1-t)*(1-t)*x+2*t*(1-t)*(x+55)+t*t*(x+110),py=(1-t)*(1-t)*6+2*t*(1-t)*34+t*t*6,r=t===.5?0:(t<.5?-14:14);
+      h+='<g transform="rotate('+r+' '+px.toFixed(1)+' '+py.toFixed(1)+')"><rect x="'+(px-3).toFixed(1)+'" y="'+(py-1).toFixed(1)+'" width="6" height="5" rx="1" fill="#2F2428"/><ellipse cx="'+px.toFixed(1)+'" cy="'+(py+11).toFixed(1)+'" rx="5" ry="7.5" fill="'+cols[i%3]+'" stroke="#2F2428" stroke-width="1.3"/><ellipse cx="'+(px-1.6).toFixed(1)+'" cy="'+(py+8.5).toFixed(1)+'" rx="1.3" ry="2.2" fill="#FBF8F4" opacity=".6"/></g>';i++;});}
+    sv.innerHTML=h;
+  })();
+
+  // days till christmas
+  (function(){
+    var now=new Date(),y=now.getFullYear(),xmas=new Date(y,11,25);
+    var today=new Date(y,now.getMonth(),now.getDate());
+    if(today>xmas)xmas=new Date(y+1,11,25);
+    var d=Math.round((xmas-today)/864e5);
+    document.getElementById('days').textContent=d===0?'':d;
+    document.getElementById('days-word').textContent=d===0?"it's christmas!":(d===1?'day till christmas':'days till christmas');
+  })();
+
+  var peopleEl=document.getElementById('people'),chipsEl=document.getElementById('chips'),seeEl=document.getElementById('see');
+  var BOW='<svg class="d" width="22" height="15" viewBox="0 0 24 16" aria-hidden="true"><path d="M12 8C8 2 2.2 1.6 2.6 5.6S9.4 10 12 8zM12 8c4-6 9.8-6.4 9.4-2.4S14.6 10 12 8z" fill="#8E9A92" stroke="#2F2428" stroke-width="1.4" stroke-linejoin="round"/><path d="M11 8.5L8 15M13 8.5l3 6.5" stroke="#2F2428" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="8" r="2.2" fill="#2F2428"/></svg>';
+
+  function renderChips(){
+    var have=S.people.map(function(p){return p.name.toLowerCase()});
+    chipsEl.innerHTML=QUICK.map(function(q){return '<button type="button" class="chip" data-q="'+esc(q)+'"'+(have.indexOf(q)>=0?' disabled':'')+'>+ '+esc(q)+'</button>';}).join('');
+  }
+  function isB(g){return g.status==='bought'||g.status==='wrapped';}
+  function realGifts(p){return p.gifts.filter(function(g){return String(g.what).trim()||num(g.price)||isB(g);});}
+  function gname(g){return esc(String(g.what).trim()||'a gift');}
+  var SEG=[['idea','to buy'],['bought','bought'],['wrapped','wrapped']];
+
+  function giftHTML(g){
+    var b=isB(g);
+    return '<div class="gift st-'+g.status+'" data-g="'+g.id+'">'
+      +'<div class="g1"><label class="sr" for="w-'+g.id+'">gift</label><input class="field secret" id="w-'+g.id+'" data-f="what" type="text" maxlength="60" enterkeyhint="next" placeholder="what are you getting them?" value="'+esc(g.what)+'">'
+      +'<button type="button" class="x" data-act="del-gift" aria-label="remove this gift">×</button></div>'
+      +'<div class="grow"><div class="money"><span>$</span><label class="sr" for="p-'+g.id+'">price</label><input class="field" id="p-'+g.id+'" data-f="price" type="number" inputmode="decimal" min="0" step="1" enterkeyhint="done" placeholder="price" value="'+esc(g.price)+'"></div>'
+      +'<div class="seg" role="group" aria-label="where this gift is at">'+SEG.map(function(s){var on=g.status===s[0];return '<button type="button" data-act="step" data-s="'+s[0]+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+s[1]+'</button>';}).join('')+'</div></div>'
+      +'<div class="g3"><button type="button" class="santa" data-act="santa" aria-pressed="'+!!g.santa+'">from santa</button>'
+      +'<div class="hid"'+(b?'':' hidden')+'><span>hid it:</span><label class="sr" for="h-'+g.id+'">where i hid it</label><input class="field secret" id="h-'+g.id+'" data-f="hid" type="text" maxlength="60" placeholder="top of the closet" value="'+esc(g.hid)+'"></div></div>'
+      +'</div>';
+  }
+  function progHTML(gs){
+    var w=0,b=0,i=0;gs.forEach(function(g){if(g.status==='wrapped')w++;else if(g.status==='bought')b++;else i++;});
+    return '<span class="prog" aria-hidden="true">'+(w?'<i class="w" style="flex:'+w+'"></i>':'')+(b?'<i class="b" style="flex:'+b+'"></i>':'')+(i?'<i class="t" style="flex:'+i+'"></i>':'')+'</span>';
+  }
+  function personHTML(p){
+    var open=S.open===p.id;
+    return '<article class="person'+(open?' open':'')+'" data-p="'+p.id+'">'
+      +'<button type="button" class="ptop" data-act="toggle" aria-expanded="'+open+'"><span class="nm" id="nm-'+p.id+'">'+esc(p.name)+'</span><span class="meta" id="sub-'+p.id+'"></span><span class="chev" aria-hidden="true"></span><span class="pg" id="pg-'+p.id+'"></span></button>'
+      +'<div class="pbody"'+(open?'':' hidden')+'>'
+      +p.gifts.map(giftHTML).join('')
+      +'<button type="button" class="addgift" data-act="add-gift">+ add a gift</button>'
+      +'<div class="pset"><label for="n-'+p.id+'">name<input class="field" id="n-'+p.id+'" data-f="name" type="text" maxlength="40" value="'+esc(p.name)+'"></label>'
+      +'<label for="b-'+p.id+'">budget for them<div class="money"><span>$</span><input class="field" id="b-'+p.id+'" data-f="budget" type="number" inputmode="decimal" min="0" step="1" placeholder="0" value="'+esc(p.budget)+'"></div></label>'
+      +'<button type="button" class="pdel" data-act="del-person">remove '+esc(p.name)+' from the list</button></div>'
+      +'</div></article>';
+  }
+
+  function actBtn(p,g){
+    if(g.status==='wrapped')return '<span class="tag done">done ✓</span>';
+    if(g.status==='bought')return '<button type="button" class="tag to-wrapped" data-adv="'+p.id+'|'+g.id+'">mark wrapped</button>';
+    return '<button type="button" class="tag to-bought" data-adv="'+p.id+'|'+g.id+'">mark bought</button>';
+  }
+  function gsub(g,forName){
+    var bits=[];
+    if(forName)bits.push('for <b>'+esc(forName)+'</b>');
+    else bits.push(g.status==='wrapped'?'wrapped':g.status==='bought'?'bought':'to buy');
+    if(num(g.price))bits.push(money(num(g.price)));
+    if(isB(g)&&String(g.hid).trim())bits.push('<span class="secret">hid: <b>'+esc(g.hid)+'</b></span>');
+    return bits.join(' · ')+(g.santa?' <span class="sf">from santa</span>':'');
+  }
+  function line(p,g,forName){return '<div class="ol st-'+g.status+'"><div class="gw secret">'+gname(g)+'</div><div class="gs">'+gsub(g,forName)+'</div><div class="act">'+actBtn(p,g)+'</div></div>';}
+  function renderSee(){
+    var h='';
+    if(S.by==='person'){
+      h=S.people.map(function(p){
+        var gs=realGifts(p),nb=gs.filter(isB).length,nw=gs.filter(function(g){return g.status==='wrapped'}).length;
+        var sm=!gs.length?'nothing yet':(nw===gs.length?'<span class="hand" style="color:var(--sageink);font-size:18px">all wrapped</span> '+BOW:nb+' of '+gs.length+' bought');
+        return '<div class="ov"><div class="hd"><h3><button type="button" class="linkname" data-goto="'+p.id+'">'+esc(p.name)+'</button><small style="display:flex;align-items:center;gap:4px">'+sm+'</small></h3>'+progHTML(gs)+'</div>'
+          +'<div class="rows">'+(gs.length?gs.map(function(g){return line(p,g);}).join(''):'<div class="ol none"><div class="gw">no gift picked yet</div></div>')+'</div></div>';
+      }).join('');
+    }else{
+      var st={idea:[],bought:[],wrapped:[]},none=[],tot={idea:0,bought:0,wrapped:0};
+      S.people.forEach(function(p){var gs=realGifts(p);if(!gs.length)none.push(p);
+        gs.forEach(function(g){st[g.status].push(line(p,g,p.name));tot[g.status]+=num(g.price);});});
+      var T={idea:['buy','still to buy','your shopping list'],bought:['bought','needs wrapping','wrapping night'],wrapped:['wrapped','wrapped and done','look at you']};
+      ['idea','bought','wrapped'].forEach(function(k){if(!st[k].length)return;
+        h+='<div class="ov stage-'+T[k][0]+'"><h3><span>'+T[k][1]+' <span class="hand">('+T[k][2]+')</span></span><small>'+st[k].length+(st[k].length===1?' gift':' gifts')+(tot[k]?' · '+money(tot[k]):'')+'</small></h3><div class="rows">'+st[k].join('')+'</div></div>';});
+      if(none.length)h+='<div class="ov stage-none"><h3>no gift picked yet<small>'+none.length+'</small></h3><div class="rows">'+none.map(function(p){return '<div class="ol none"><div class="gw" style="color:var(--ink);font-weight:800"><button type="button" class="linkname" data-goto="'+p.id+'">'+esc(p.name)+'</button></div></div>';}).join('')+'</div></div>';
+    }
+    seeEl.innerHTML=h;
+  }
+  var TIPS={edit:'tap a name to add gifts. tap to buy, bought or wrapped as you go.',person:'tap a name to change anything.',stage:'wrapping night? this shows where you hid everything.'};
+  function render(){
+    var see=S.mode==='see',has=S.people.length>0;
+    document.getElementById('empty').hidden=has;
+    document.getElementById('viewbits').hidden=!has;
+    document.getElementById('by').hidden=!see;
+    document.getElementById('tip').textContent=see?TIPS[S.by]:TIPS.edit;
+    peopleEl.hidden=see;seeEl.hidden=!see;
+    document.querySelectorAll('.mode button').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-m')===S.mode);});
+    document.querySelectorAll('.by button').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-by')===S.by);});
+    if(see){renderSee();peopleEl.innerHTML='';}else{peopleEl.innerHTML=S.people.map(personHTML).join('');seeEl.innerHTML='';}
+    renderChips();totals();
+  }
+  function findP(id){for(var i=0;i<S.people.length;i++)if(S.people[i].id===id)return S.people[i];}
+  function findG(p,id){for(var i=0;i<p.gifts.length;i++)if(p.gifts[i].id===id)return p.gifts[i];}
+
+  var lastShare='';
+  function totals(){
+    var spent=0,plan=0,all=0,bought=0,wrapped=0;
+    S.people.forEach(function(p){
+      var rg=realGifts(p),ps=0,pp=0;
+      rg.forEach(function(g){var pr=num(g.price);pp+=pr;if(isB(g)){ps+=pr;bought++;}if(g.status==='wrapped')wrapped++;all++;});
+      spent+=ps;plan+=pp;
+      var sub=document.getElementById('sub-'+p.id);
+      if(sub){var pb=num(p.budget),n=rg.length,nb=rg.filter(isB).length,nw=rg.filter(function(g){return g.status==='wrapped'}).length;
+        var l1=!n?'no gifts yet':(nw===n?'<span class="done">all wrapped '+BOW+'</span>':nb+' of '+n+' bought');
+        var l2=pb?'<span class="'+(pp>pb?'over':'')+'">'+money(pp)+' of '+money(pb)+(pp>pb?' (over)':'')+'</span>':(pp?money(pp):'');
+        sub.innerHTML=l1+(l2?'<span>·</span>'+l2:'');
+        document.getElementById('pg-'+p.id).innerHTML=progHTML(rg);}
+    });
+    var b=num(S.budget),left=b-spent;
+    document.getElementById('s-spent').textContent=money(spent);
+    document.getElementById('s-plan').textContent=money(plan);
+    document.getElementById('s-left').textContent=b?money(Math.abs(left)):'—';
+    document.getElementById('s-left-label').textContent=b&&left<0?'over':'left';
+    document.getElementById('s-left-box').classList.toggle('over',b>0&&left<0);
+    document.getElementById('meter').style.width=b?Math.min(100,spent/b*100)+'%':'0';
+    ['b-buy','k-buy'].forEach(function(id){document.getElementById(id).textContent=all-bought;});
+    ['b-bought','k-bought'].forEach(function(id){document.getElementById(id).textContent=bought-wrapped;});
+    ['b-wrapped','k-wrap'].forEach(function(id){document.getElementById(id).textContent=wrapped;});
+    document.getElementById('b-left').textContent=b?(left<0?'-':'')+money(Math.abs(left)):'—';
+    document.getElementById('share').hidden=all===0;
+    var key=[bought,all,wrapped,S.color].join('|');
+    if(all>0&&key!==lastShare){lastShare=key;drawCard(bought,all,wrapped);}
+    save();
+  }
+
+  function addPerson(raw){
+    var names=String(raw||'').split(',').map(function(s){return s.trim().slice(0,40);}).filter(Boolean);if(!names.length)return;
+    var first=null;
+    names.forEach(function(name){var p={id:nid('p'),name:name,budget:'',gifts:[{id:nid('g'),what:'',price:'',status:'idea',hid:'',santa:false}]};S.people.push(p);if(!first)first=p;});
+    S.open=first.id;S.mode='edit';render();
+    var card=document.querySelector('[data-p="'+first.id+'"]');if(card)card.scrollIntoView({block:'start',behavior:'smooth'});
+    var el=document.getElementById('w-'+first.gifts[0].id);if(el)el.focus({preventScroll:true});
+  }
+  chipsEl.addEventListener('click',function(e){var b=e.target.closest('.chip');if(b&&!b.disabled)addPerson(b.getAttribute('data-q'));});
+  var nn=document.getElementById('new-name');
+  document.getElementById('add-person').addEventListener('click',function(){addPerson(nn.value);nn.value='';});
+  nn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addPerson(nn.value);nn.value='';}});
+
+  peopleEl.addEventListener('input',function(e){
+    var f=e.target.getAttribute('data-f');if(!f)return;
+    var pe=e.target.closest('[data-p]'),p=findP(pe.getAttribute('data-p'));if(!p)return;
+    var ge=e.target.closest('[data-g]');
+    if(ge){var g=findG(p,ge.getAttribute('data-g'));if(g)g[f]=e.target.value;}
+    else p[f]=e.target.value;
+    if(f==='name'){document.getElementById('nm-'+p.id).textContent=p.name;renderChips();}
+    totals();
+  });
+  peopleEl.addEventListener('keydown',function(e){
+    if(e.key!=='Enter')return;var f=e.target.getAttribute('data-f');if(!f)return;e.preventDefault();
+    var ge=e.target.closest('[data-g]');
+    if(f==='what'&&ge)ge.querySelector('[data-f=price]').focus();else e.target.blur();
+  });
+  peopleEl.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]');if(!b)return;
+    var pe=b.closest('[data-p]'),p=findP(pe.getAttribute('data-p'));if(!p)return;
+    var act=b.getAttribute('data-act'),ge=b.closest('[data-g]'),g=ge&&findG(p,ge.getAttribute('data-g'));
+    if(act==='toggle'){S.open=S.open===p.id?'':p.id;render();if(S.open){var c=document.querySelector('[data-p="'+p.id+'"]');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'});}return;}
+    if(act==='del-person'){if(!confirm('remove '+p.name+' and their gifts?'))return;S.people.splice(S.people.indexOf(p),1);render();return;}
+    if(act==='add-gift'){var ng={id:nid('g'),what:'',price:'',status:'idea',hid:'',santa:false};p.gifts.push(ng);render();var el=document.getElementById('w-'+ng.id);if(el)el.focus();return;}
+    if(act==='del-gift'&&g){if((g.what||g.price)&&!confirm('remove '+(g.what||'this gift')+'?'))return;p.gifts.splice(p.gifts.indexOf(g),1);render();return;}
+    if(act==='santa'&&g){g.santa=!g.santa;b.setAttribute('aria-pressed',g.santa);save();return;}
+    if(act==='step'&&g){
+      g.status=b.getAttribute('data-s');
+      ge.className='gift st-'+g.status;
+      ge.querySelectorAll('.seg button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+      ge.querySelector('.hid').hidden=!isB(g);
+      totals();
+    }
+  });
+  document.querySelector('.mode').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;S.mode=b.getAttribute('data-m');render();});
+  document.getElementById('by').addEventListener('click',function(e){var b=e.target.closest('[data-by]');if(!b)return;S.by=b.getAttribute('data-by');render();});
+  seeEl.addEventListener('click',function(e){
+    var go=e.target.closest('[data-goto]');
+    if(go){S.mode='edit';S.open=go.getAttribute('data-goto');render();var c=document.querySelector('[data-p="'+S.open+'"]');if(c)c.scrollIntoView({block:'start',behavior:'smooth'});return;}
+    var b=e.target.closest('[data-adv]');if(!b)return;
+    var ids=b.getAttribute('data-adv').split('|'),p=findP(ids[0]),g=p&&findG(p,ids[1]);if(!g)return;
+    g.status=g.status==='bought'?'wrapped':'bought';render();
+  });
+
+  var budgetEl=document.getElementById('budget');budgetEl.value=S.budget||'';
+  budgetEl.addEventListener('input',function(){S.budget=budgetEl.value;totals();});
+  var peekBtn=document.getElementById('peek');
+  function setPeek(on){S.peek=on;document.body.classList.toggle('peeking',on);peekBtn.setAttribute('aria-pressed',on);peekBtn.textContent=on?'show it again':'kids looking? hide it';save();}
+  peekBtn.addEventListener('click',function(){setPeek(!S.peek);});
+
+  // share card
+  var COLORS={berry:{bg:'#8A5A66',fg:'#F2EEE9',sub:'#D8B6B8',star:'#D8B6B8',star2:'#F2EEE9'},cream:{bg:'#F2EEE9',fg:'#2F2428',sub:'#8A5A66',star:'#D8B6B8',star2:'#D8B6B8'},sage:{bg:'#8E9A92',fg:'#FBF8F4',sub:'#FBF8F4',star:'#F2EEE9',star2:'#F2EEE9'}};
+  var img=document.getElementById('card'),blob=null;
+  function star(ctx,x,y,s,rot,fill){var p=[[50,0],[61,35],[98,35],[68,57],[79,91],[50,70],[21,91],[32,57],[2,35],[39,35]];ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s/100,s/100);ctx.translate(-50,-50);ctx.beginPath();p.forEach(function(q,i){i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.restore();}
+  function wrap(ctx,words,max){var lines=[],cur='';words.split(' ').forEach(function(w){var t=cur?cur+' '+w:w;if(ctx.measureText(t).width>max&&cur){lines.push(cur);cur=w;}else cur=t;});if(cur)lines.push(cur);if(lines.length>1&&lines[lines.length-1].indexOf(' ')<0){var prev=lines[lines.length-2].split(' ');if(prev.length>2){lines[lines.length-1]=prev.pop()+' '+lines[lines.length-1];lines[lines.length-2]=prev.join(' ');}}return lines;}
+  function spaced(ctx,px){if('letterSpacing' in ctx)ctx.letterSpacing=px+'px';}
+  function drawCard(bought,all,wrapped){
+    document.fonts.load('800 100px "Public Sans"').then(go,go);
+    function go(){
+      var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var ctx=c.getContext('2d'),k=COLORS[S.color]||COLORS.berry;
+      ctx.fillStyle=k.bg;ctx.fillRect(0,0,W,H);
+      if(S.color==='cream'){ctx.strokeStyle='rgba(47,36,40,.12)';ctx.lineWidth=4;ctx.strokeRect(2,2,W-4,H-4);}
+      star(ctx,930,150,64,.14,k.star);star(ctx,860,230,38,-.18,k.star2);
+      var days=document.getElementById('days').textContent;
+      ctx.fillStyle=k.sub;ctx.font='800 30px "Public Sans"';spaced(ctx,9);ctx.fillText(days?days+' DAYS TILL CHRISTMAS':'CHRISTMAS',96,150);spaced(ctx,0);
+      var text=all&&bought===all?(wrapped===all?'every single gift is bought and wrapped.':'every gift is bought. '+(all-wrapped)+(all-wrapped===1?' still needs wrapping.':' still need wrapping.')):'i have bought '+bought+' of '+all+' gifts. wrapped: '+wrapped+'.';
+      var size=200,lines,lh;
+      for(;size>70;size-=4){ctx.font='800 '+size+'px "Public Sans"';lines=wrap(ctx,text,W-192);lh=size*.95;if(250+size*.8+lines.length*lh<=1060)break;}
+      var y=250+size*.8;ctx.fillStyle=k.fg;spaced(ctx,-.015*size);lines.forEach(function(l){ctx.fillText(l,96,y);y+=lh;});spaced(ctx,0);
+      ctx.font='700 54px "Public Sans"';ctx.fillStyle=k.sub;
+      var tail=all&&bought===all&&wrapped===all?['who even am i.','']:['send snacks.','and tape.'];
+      ctx.fillText(tail[0],96,y+40);if(tail[1])ctx.fillText(tail[1],96,y+106);
+      ctx.font='800 26px "Public Sans"';spaced(ctx,8);ctx.textAlign='center';ctx.fillText('UNSPOKEN',W/2,H-90);spaced(ctx,0);
+      ctx.font='600 26px "Public Sans"';ctx.fillText('unspokenmotherhoodco.com',W/2,H-50);ctx.textAlign='left';
+      img.src=c.toDataURL('image/png');img.alt='card: '+text;blob=null;c.toBlob(function(b){blob=b},'image/png');
+    }
+  }
+  function pressColor(){document.querySelectorAll('.colors button').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-c')===S.color)});}
+  document.querySelectorAll('.colors button').forEach(function(b){b.addEventListener('click',function(){S.color=b.getAttribute('data-c');pressColor();totals();});});
+  var msg=document.getElementById('msg');
+  document.getElementById('save').addEventListener('click',function(){
+    var name='my-christmas-gift-tracker.png';
+    function dl(){var a=document.createElement('a');a.href=img.src;a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent='saved. check your downloads.';msg.hidden=false;}
+    if(blob&&navigator.canShare){var f=new File([blob],name,{type:'image/png'});if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){msg.textContent='done.';msg.hidden=false;}).catch(function(e){if(e&&e.name!=='AbortError')dl();});return;}}
+    dl();
+  });
+
+  pressColor();setPeek(!!S.peek);render();
+})();
+</script>
+</body>
+</html>

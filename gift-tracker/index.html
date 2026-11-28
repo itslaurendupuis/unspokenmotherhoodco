@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>the christmas gift tracker (free) · unspoken motherhood co</title>
+<meta name="description" content="who you're buying for, what you got them, what it cost and where you hid it. free, sent to your email.">
+<meta property="og:title" content="the christmas gift tracker (with a spot for where you hid it)">
+<meta property="og:description" content="who you're buying for, what you got them, what it cost and where you hid it. free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--cream:#F2EEE9;--card:#FBF8F4;--petal:#F0E3E3;--wb:#D8B6B8;--berry:#8A5A66;--sage:#8E9A92;--ink:#2F2428;--muted:#5A4A50;--line:rgba(47,36,40,.12);
+--c-buy:#D8B6B8;--c-bought:#8A5A66;--c-wrap:#8E9A92;--t-buy:#F8EFEF;--t-bought:#F2E6E9;--t-wrap:#E9EEEB;--sageink:#56635B;--hand:'Caveat','Bradley Hand',cursive;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--cream);color:var(--ink)}
+body{font-family:'Public Sans','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 130px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:34px}
+a{color:var(--berry)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+svg.d{display:inline-block;flex:none}
+.big{font-weight:800;line-height:.95;letter-spacing:-.015em;text-wrap:balance}
+.label{font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--berry)}
+.hand{font-family:var(--hand);font-weight:700;color:var(--berry);line-height:1.1}
+.lights{display:block;width:calc(100% + 32px);margin:0 -16px;height:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:-18px}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--berry);white-space:nowrap}
+header .back{font-size:14px;font-weight:700;color:var(--ink)}
+.hero{position:relative;display:flex;flex-direction:column;gap:16px;padding:4px 4px 0}
+.hero h1{margin:0;font-size:48px}
+.hero p{margin:0;font-size:17px;line-height:1.45;color:var(--muted);max-width:34ch}
+.hero .orn{position:absolute;right:2px;top:-6px;transform:rotate(10deg)}
+.countrow{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;margin-top:4px}
+.count{display:inline-flex;gap:8px;align-items:baseline;padding:6px 14px;border-radius:6px;background:var(--petal);color:var(--muted);font-weight:700;font-size:14px}
+.count b{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pill.cta{width:100%;min-height:60px;font-size:18px;letter-spacing:-.01em;box-shadow:0 5px 0 #5E3B45,0 14px 26px rgba(138,90,102,.32)}
+.pill.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #5E3B45,0 8px 16px rgba(138,90,102,.28)}
+.countrow .hand{font-size:21px;transform:rotate(-3deg)}
+input{font:inherit;color:var(--ink)}
+.field{height:46px;padding:0 12px;border:1.5px solid rgba(47,36,40,.18);border-radius:8px;background:var(--card);font-size:16px;min-width:0;width:100%}
+.box{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.box .corner{position:absolute;right:10px;top:-14px}
+.budget label{font-size:13px;font-weight:800}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted);pointer-events:none}
+.money .field{padding-left:24px;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--cream);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.stat small{font-size:11px;font-weight:700;color:var(--muted)}
+.stat b{font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat.over b{color:var(--berry)}
+.meter{height:10px;border-radius:99px;background:var(--cream);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--berry);border-radius:99px}
+.box .hand{font-size:20px;transform:rotate(-1.5deg);margin:2px 0 -2px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.h2{display:flex;align-items:center;gap:10px;margin:0 4px;font-size:28px}
+.paper{position:relative;background-color:#FFFDF9;background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(138,90,102,.10) 31px 32px);background-position:0 22px;border-radius:3px;padding:30px 16px 20px 30px;box-shadow:0 1px 0 rgba(47,36,40,.05),0 10px 22px rgba(47,36,40,.11);transform:rotate(-.6deg);margin:6px 2px 0}
+.paper::before{content:"";position:absolute;left:19px;top:0;bottom:0;border-left:1.5px solid rgba(216,182,184,.95)}
+.paper::after{content:"";position:absolute;top:-13px;left:50%;width:118px;height:28px;margin-left:-59px;background:rgba(142,154,146,.62);transform:rotate(-3deg);clip-path:polygon(0 8%,4% 0,9% 10%,14% 0,20% 8%,80% 6%,86% 0,91% 9%,96% 0,100% 7%,100% 92%,95% 100%,90% 91%,85% 100%,80% 93%,20% 95%,14% 100%,9% 90%,4% 100%,0 93%)}
+.paper .h2{margin:0}
+.paper > *{position:relative;z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(47,36,40,.25);background:var(--card);font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.chip:disabled{opacity:.4;cursor:default}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.pill.go{background:var(--berry);color:var(--cream)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toolbar .h2{margin:0 0 0 4px}
+.peek{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(47,36,40,.25);background:var(--card);font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
+.peek[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.mode{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1.5px solid rgba(47,36,40,.2);border-radius:999px;padding:3px}
+.mode button{min-height:42px;border-radius:999px;border:0;background:none;font:inherit;font-size:15px;font-weight:800;color:var(--muted);cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.key span{display:flex;align-items:center;justify-content:center;gap:5px;min-height:34px;border-radius:999px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.key .kbuy{background:var(--c-buy);color:var(--ink)}
+.key .kbought{background:var(--c-bought);color:var(--cream)}
+.key .kwrap{background:var(--c-wrap);color:#FBF8F4}
+.tip{margin:0 6px;font-size:20px;transform:rotate(-1deg)}
+.by{display:flex;gap:6px;align-items:center}
+.by span{font-size:12px;font-weight:700;color:var(--muted);margin:0 2px 0 4px}
+.by button{min-height:34px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(47,36,40,.2);background:var(--card);font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.by button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.emptyart{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 10px;border:2px dashed rgba(47,36,40,.15);border-radius:10px;text-align:center}
+.emptyart .hand{font-size:24px}
+.list{display:flex;flex-direction:column;gap:12px}
+.prog{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--cream);gap:2px}
+.prog i{display:block;height:100%}
+.prog .w{background:var(--c-wrap)}.prog .b{background:var(--c-bought)}.prog .t{background:var(--c-buy)}
+.person{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ptop{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:8px 10px;align-items:center;padding:13px 14px;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.ptop .nm{font-size:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptop .meta{font-size:12px;font-weight:700;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.ptop .meta .over{color:var(--berry)}
+.ptop .pg{grid-column:1/3;display:block}
+.ptop .done{display:inline-flex;align-items:center;gap:4px;font-family:var(--hand);font-size:18px;font-weight:700;color:var(--sageink)}
+.ptop .chev{width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin-top:-5px;justify-self:center;grid-row:1;grid-column:3}
+.person.open .ptop .chev{transform:rotate(-135deg);margin-top:5px}
+.pbody{display:flex;flex-direction:column;gap:10px;padding:0 12px 14px}
+.gift{border-left:5px solid var(--c-buy);background:var(--t-buy);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.gift.st-bought{border-left-color:var(--c-bought);background:var(--t-bought)}
+.gift.st-wrapped{border-left-color:var(--c-wrap);background:var(--t-wrap)}
+.gift .field,.pset .field{height:42px;font-size:16px}
+.gift .field{background:#FFFDFB}
+.g1{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:6px;align-items:center}
+.grow{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px;align-items:center}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:999px;background:#FFFDFB;border:1.5px solid rgba(47,36,40,.15);min-height:42px}
+.seg button{border:0;border-radius:999px;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;padding:0 2px}
+.seg button.on[data-s=idea]{background:var(--c-buy);color:var(--ink);font-weight:800}
+.seg button.on[data-s=bought]{background:var(--c-bought);color:var(--cream);font-weight:800}
+.seg button.on[data-s=wrapped]{background:var(--c-wrap);color:#FBF8F4;font-weight:800}
+.g3{display:flex;gap:8px;align-items:center}
+.santa{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px dashed var(--berry);background:none;color:var(--berry);font-family:var(--hand);font-size:19px;font-weight:700;cursor:pointer}
+.santa[aria-pressed=true]{background:var(--berry);border-style:solid;color:var(--cream)}
+.hid{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:center;min-width:0}
+.hid span{font-size:12px;font-weight:800;color:var(--ink)}
+.x{width:28px;height:28px;border:0;background:none;color:var(--muted);font:inherit;font-size:22px;cursor:pointer;padding:0}
+.addgift{align-self:flex-start;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px dashed var(--muted);background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.pset{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:end}
+.pset label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:var(--muted)}
+.pdel{grid-column:1/-1;justify-self:start;padding:4px 0;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer}
+.ov{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ov h3{margin:0;padding:12px 14px;font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ov h3 small{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ov .hd{padding:13px 14px 6px;display:flex;flex-direction:column;gap:8px}
+.ov .hd h3{padding:0}
+.ov.stage-buy h3{background:var(--c-buy);color:var(--ink)}
+.ov.stage-bought h3{background:var(--c-bought);color:var(--cream)}
+.ov.stage-wrapped h3{background:var(--c-wrap);color:#FBF8F4}
+.ov.stage-none h3{border-bottom:1px dashed var(--line)}
+.ov h3 .hand{font-size:19px;color:inherit;font-weight:700;opacity:.95}
+.linkname{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--c-buy);text-underline-offset:4px}
+.rows{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px}
+.ov .hd + .rows{padding-top:4px}
+.ol{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 10px 9px 12px;border-left:5px solid var(--c-buy);background:var(--t-buy);border-radius:8px}
+.ol.st-bought{border-left-color:var(--c-bought);background:var(--t-bought)}
+.ol.st-wrapped{border-left-color:var(--c-wrap);background:var(--t-wrap)}
+.ol .gw{font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.ol .gs{font-size:12px;line-height:1.45;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.ol .gs b{color:var(--ink)}
+.ol .sf{font-family:var(--hand);font-size:17px;font-weight:700;color:var(--berry);white-space:nowrap}
+.ol .act{grid-row:1/span 2;grid-column:2}
+.ol.none{border-left-color:rgba(47,36,40,.15);background:var(--cream)}
+.ol.none .gw{color:var(--muted);font-weight:600}
+.tag{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border-radius:999px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;border:0}
+.tag.to-bought{background:var(--c-bought);color:var(--cream)}
+.tag.to-wrapped{background:var(--c-wrap);color:#FBF8F4}
+.tag.done{background:none;color:var(--sageink);cursor:default;padding:0 2px;font-family:var(--hand);font-size:19px;font-weight:700}
+body.peeking .secret{filter:blur(6px);pointer-events:none;user-select:none}
+.cardwrap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.cardwrap img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 6px 18px rgba(47,36,40,.14)}
+.colors{display:flex;gap:10px;align-items:center}
+.colors span{font-size:13px;font-weight:700;margin-right:4px}
+.colors button{width:36px;height:36px;border-radius:999px;border:2px solid var(--line);cursor:pointer;padding:0}
+.colors button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.msg{margin:0;font-size:14px;font-weight:700;color:var(--ink)}
+.more{position:relative;background:var(--petal);border-radius:10px;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.more .corner{position:absolute;right:12px;top:-16px}
+.more .big{font-size:24px}
+.more p{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fine{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
+.dl{display:flex;flex-direction:column;gap:8px}
+.dl a{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;background:var(--card);border-radius:8px;color:var(--ink);font-weight:800;text-decoration:none}
+.dl a span{font-size:12px;font-weight:700;color:var(--muted)}
+.note{margin:0 4px;font-size:13px;line-height:1.45;color:var(--muted)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--cream);padding:11px max(12px,env(safe-area-inset-right,0px)) calc(11px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:440px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}
+.bar small{display:block;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wb)}
+.bar .dot{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:5px;vertical-align:0;box-shadow:0 0 0 1.5px rgba(242,238,233,.6)}
+.bar b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+footer{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+footer .ig{font-size:15px;font-weight:800;text-decoration:none}
+footer .label{color:var(--muted)}
+footer .help{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);max-width:340px}
+@media (max-width:360px){.hero h1{font-size:40px}.grow{grid-template-columns:80px minmax(0,1fr)}.seg button{font-size:12px}.bar b{font-size:18px}}
+@media (prefers-reduced-motion:no-preference){.pill,.chip,.tag{transition:transform .15s}.pill:active,.chip:active,.tag:active{transform:scale(.96)}}
+.feat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.feat li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.feat i{flex:none;width:12px;height:12px;border-radius:99px;margin-top:5px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 12px 6px}
+.mini .ol{margin-bottom:6px}
+.done-box{display:flex;flex-direction:column;gap:10px;text-align:center;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap" style="padding-bottom:40px">
+  <svg class="lights" id="lights" viewBox="0 0 440 50" aria-hidden="true"></svg>
+  <header>
+    <a class="logo" href="/">unspoken <span>motherhood co</span></a>
+    <a class="back" href="/">more free stuff</a>
+  </header>
+
+  <div class="hero">
+    <svg class="d orn" width="46" height="58" viewBox="0 0 32 40" aria-hidden="true"><path d="M16 0v7" stroke="#2F2428" stroke-width="1.6" stroke-linecap="round"/><rect x="12" y="7" width="8" height="5" rx="1.2" fill="#8E9A92" stroke="#2F2428" stroke-width="1.6"/><circle cx="16" cy="24" r="12" fill="#8A5A66" stroke="#2F2428" stroke-width="1.6"/><path d="M5.5 21.5c4 2.6 17 2.6 21 0" stroke="#F2EEE9" stroke-width="1.8" fill="none" stroke-dasharray="1 3.4" stroke-linecap="round"/><path d="M6 28c4 2.4 16 2.4 20 0" stroke="#D8B6B8" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="11.5" cy="18.5" r="2" fill="#F2EEE9" opacity=".75"/></svg>
+    <div class="label">the christmas gift tracker</div>
+    <h1 class="big">who you're buying for, and where you hid it.</h1>
+    <p>add everyone on your list, what you got them and what it cost. it keeps your total, and it remembers where you hid things so you don't find them in march. free, straight to your email.</p>
+    <a class="pill go cta" href="#get" style="margin-top:4px">get my free tracker <svg class="d" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="countrow"><span class="count"><b id="days">0</b> <span id="days-word">days till christmas</span></span><span class="hand">(not that anyone's counting)</span></div>
+  </div>
+
+
+  <section class="sec paper">
+    <h2 class="big h2">what you get
+      <svg class="d" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="22" height="15" rx="1.5" fill="#F0E3E3" stroke="#2F2428" stroke-width="1.7"/><rect x="3.5" y="9" width="25" height="5.5" rx="1.2" fill="#D8B6B8" stroke="#2F2428" stroke-width="1.7"/><path d="M16 9v19" stroke="#8A5A66" stroke-width="3.2"/><path d="M16 9c-3-5-9-5.5-8.2-1.8C8.6 10.3 16 9 16 9zM16 9c3-5 9-5.5 8.2-1.8C23.4 10.3 16 9 16 9z" fill="#F2EEE9" stroke="#8A5A66" stroke-width="1.8" stroke-linejoin="round"/></svg></h2>
+    <ul class="feat">
+      <li><i style="background:var(--c-buy)"></i><span><b>everyone on your list</b>, what you got them and what it cost.</span></li>
+      <li><i style="background:var(--c-bought)"></i><span><b>to buy, bought, wrapped</b> in 3 colors, so you can see who's done at a glance.</span></li>
+      <li><i style="background:var(--c-wrap)"></i><span><b>a spot for where you hid it</b>, plus a "from santa" tag for the santa paper.</span></li>
+      <li><i style="background:var(--c-buy)"></i><span><b>your total</b>, so december you doesn't panic.</span></li>
+      <li><i style="background:var(--c-bought)"></i><span><b>a "kids looking?" button</b> that blurs it all in one tap.</span></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <p class="hand tip" style="margin:0 6px">here's what it looks like:</p>
+    <div class="mini">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 6px"><b style="font-size:16px">Emma (7)</b><span style="font-size:12px;font-weight:700;color:var(--muted)">2 of 3 bought</span></div>
+      <div class="prog" style="margin:0 4px 10px"><i class="w" style="flex:1"></i><i class="b" style="flex:1"></i><i class="t" style="flex:1"></i></div>
+      <div class="ol st-wrapped"><div class="gw">art set</div><div class="gs">wrapped · $35 · hid: <b>under the guest bed</b> <span class="sf">from santa</span></div><div class="act"><span class="tag done">done ✓</span></div></div>
+      <div class="ol st-bought"><div class="gw">roller skates</div><div class="gs">bought · $60 · hid: <b>garage, behind the paint</b></div><div class="act"><span class="tag to-wrapped">mark wrapped</span></div></div>
+      <div class="ol"><div class="gw">new pajamas</div><div class="gs">to buy · $25</div><div class="act"><span class="tag to-bought">mark bought</span></div></div>
+    </div>
+  </section>
+
+  <div class="more" id="get">
+    <svg class="d corner" width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l12 34h36L69 59l11 35-30-21-30 21 11-35L2 38h36z" fill="#8A5A66"/></svg>
+    <form id="ml-form" action="https://app.kit.com/forms/10256161/subscriptions" method="post" style="display:flex;flex-direction:column;gap:10px">
+      <div class="big">get it free</div>
+      <p>put your email in and your tracker lands in your inbox in a minute, with a PDF so you never lose your link.</p>
+      <input type="hidden" name="fields[unspoken_freebie]" value="christmas gift tracker">
+      <div class="mrow">
+        <label for="ml-name" class="sr">first name</label>
+        <input class="field" id="ml-name" name="fields[first_name]" type="text" autocomplete="given-name" placeholder="first name">
+        <label for="ml-email" class="sr">email</label>
+        <input class="field" id="ml-email" name="email_address" type="email" required autocomplete="email" placeholder="email">
+      </div>
+      <button class="pill go cta" type="submit">send me the tracker</button>
+      <p class="msg" id="ml-msg" role="status" hidden></p>
+      <p class="fine">no spam. unsubscribe anytime.</p>
+    </form>
+    <div id="ml-done" class="done-box" hidden>
+      <svg class="d" width="92" height="64" viewBox="0 0 92 64" aria-hidden="true"><rect x="6" y="28" width="34" height="30" rx="2" fill="#F0E3E3" stroke="#2F2428" stroke-width="1.7"/><path d="M23 28v30" stroke="#8A5A66" stroke-width="3.4"/><path d="M23 28c-4-7-12-7-11-2.5 1 4 11 2.5 11 2.5zM23 28c4-7 12-7 11-2.5-1 4-11 2.5-11 2.5z" fill="#F2EEE9" stroke="#8A5A66" stroke-width="1.8"/><rect x="46" y="18" width="38" height="40" rx="2" fill="#8E9A92" stroke="#2F2428" stroke-width="1.7"/><path d="M46 36h38M65 18v40" stroke="#F2EEE9" stroke-width="3.4"/><circle cx="65" cy="18" r="4.4" fill="#F2EEE9" stroke="#2F2428" stroke-width="1.5"/><path d="M2 58h88" stroke="#2F2428" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <div class="big">check your email.</div>
+      <p>your tracker is on its way. it can take a minute. if you don't see it, check your promotions or spam folder.</p>
+      <div class="hand" style="font-size:22px">(then go hide some gifts)</div>
+    </div>
+  </div>
+
+  <footer>
+    <a class="ig" href="https://www.instagram.com/unspokenmotherhoodco/">@unspokenmotherhoodco</a>
+    <div class="label">unspoken</div>
+    <p class="help">if it ever gets really dark, please don't wait. call or text 988, or the National Maternal Mental Health Hotline at 1-833-852-6262 (free, 24/7). in immediate danger, call 911.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  // string of lights
+  (function(){
+    var sv=document.getElementById('lights'),cols=['#8A5A66','#8E9A92','#D8B6B8'],h='<path d="M0 6',x,i=0;
+    for(x=0;x<440;x+=110)h+=' Q'+(x+55)+' 34 '+(x+110)+' 6';
+    h+='" fill="none" stroke="#2F2428" stroke-width="1.6" stroke-linecap="round"/>';
+    for(x=0;x<440;x+=110){[.2,.5,.8].forEach(function(t){
+      var px=(1-t)*(1-t)*x+2*t*(1-t)*(x+55)+t*t*(x+110),py=(1-t)*(1-t)*6+2*t*(1-t)*34+t*t*6,r=t===.5?0:(t<.5?-14:14);
+      h+='<g transform="rotate('+r+' '+px.toFixed(1)+' '+py.toFixed(1)+')"><rect x="'+(px-3).toFixed(1)+'" y="'+(py-1).toFixed(1)+'" width="6" height="5" rx="1" fill="#2F2428"/><ellipse cx="'+px.toFixed(1)+'" cy="'+(py+11).toFixed(1)+'" rx="5" ry="7.5" fill="'+cols[i%3]+'" stroke="#2F2428" stroke-width="1.3"/><ellipse cx="'+(px-1.6).toFixed(1)+'" cy="'+(py+8.5).toFixed(1)+'" rx="1.3" ry="2.2" fill="#FBF8F4" opacity=".6"/></g>';i++;});}
+    sv.innerHTML=h;
+  })();
+
+  // days till christmas
+  (function(){
+    var now=new Date(),y=now.getFullYear(),xmas=new Date(y,11,25);
+    var today=new Date(y,now.getMonth(),now.getDate());
+    if(today>xmas)xmas=new Date(y+1,11,25);
+    var d=Math.round((xmas-today)/864e5);
+    document.getElementById('days').textContent=d===0?'':d;
+    document.getElementById('days-word').textContent=d===0?"it's christmas!":(d===1?'day till christmas':'days till christmas');
+  })();
+
+
+  var mf=document.getElementById('ml-form');
+  mf.addEventListener('submit',function(e){
+    if(!window.fetch)return;e.preventDefault();
+    var b=mf.querySelector('button[type=submit]'),m=document.getElementById('ml-msg');
+    b.disabled=true;b.textContent='sending…';m.hidden=true;
+    fetch(mf.action,{method:'POST',body:new FormData(mf),headers:{Accept:'application/json'}})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){if(res.ok&&(!res.j.status||res.j.status==='success'||res.j.status==='quarantined')){mf.hidden=true;document.getElementById('ml-done').hidden=false;}else throw new Error();})
+      .catch(function(){b.disabled=false;b.textContent='send me the tracker';m.textContent="that didn't go through. check your email and try again.";m.hidden=false;});
+  });
+})();
+</script>
+</body>
+</html>
