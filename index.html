@@ -98,6 +98,86 @@ footer .label{color:var(--muted)}
 footer .help{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);max-width:340px}
 @media (max-width:360px){.hero h1{font-size:46px}.cover{flex-basis:86px;height:115px}}
 @media (prefers-reduced-motion:no-preference){.pill{transition:transform .15s}.pill:active{transform:scale(.97)}}
+
+/* ===== cleanup v3 ===== */
+.wrap{gap:44px}
+.hero{gap:16px}
+/* 2 lines on every phone: longest line "but never say out loud." is 10.5em wide */
+.hero h1{font-size:min(37px,calc((100vw - 40px) / 10.8))}
+.hero h1 span{display:block;white-space:nowrap}
+.hero p{font-size:16px}
+.head2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 4px}
+.head2 h2{margin:0}
+.hint{font-size:13px;font-weight:700;color:var(--berry);white-space:nowrap}
+.swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:2px max(16px,env(safe-area-inset-left,0px)) 6px;scroll-padding-inline:max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.swipe::-webkit-scrollbar{display:none}
+.scard{flex:0 0 72%;max-width:300px;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;border-radius:6px}
+.scard .cover{flex:none;width:100%;height:auto;aspect-ratio:4/5;padding:22px 18px 34px;border-radius:6px}
+.scard .cover b{font-size:27px}
+.scard .cover i{font-size:8px;bottom:12px}
+.scard .cover .sw{font-size:11px;padding:4px 10px;margin-top:12px}
+.scard .cover.c-petal b.n{font-size:72px}
+.scard .cover .star{transform-origin:center;scale:1.6}
+.scard.picked .cover{outline:3px solid var(--ink);outline-offset:3px}
+.meta{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.meta div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.meta h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.meta p{margin:0;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.arr{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center}
+.arr svg{width:15px;height:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.tile .pic{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--card)}
+.tile .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .cover{flex:none;width:100%;height:100%;padding:16px 14px 28px;border-radius:0}
+.tile .cover b{font-size:20px}.tile .cover.c-petal b.n{font-size:52px}
+.tag{position:absolute;top:8px;left:8px;background:var(--card);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.app .top{padding:20px 18px 22px;gap:10px}
+.app .name{font-size:32px}
+.app .body{padding:16px 18px 18px;gap:10px}
+.app .inrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.app input{height:46px}
+.app .pill.solid{min-height:46px;padding:0 18px;font-size:15px}
+.who{gap:10px}
+.who p.big{font-size:28px}
+footer .soc{display:flex;gap:10px}
+footer .soc a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+footer .soc svg{width:19px;height:19px}
+
+.scard{flex:0 0 78%;max-width:320px;background:var(--card);border:1px solid var(--line);overflow:hidden;gap:0}
+.scard .cover{aspect-ratio:4/3;border-radius:0;padding:18px 16px 28px}
+.scard .cover b{font-size:24px}
+.scard .cover.c-petal b.n{font-size:56px}
+.scard .cover .sw{margin-top:10px}
+.sbody{display:flex;flex-direction:column;gap:6px;padding:14px 14px 16px;flex:1}
+.kind{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--berry);background:var(--petal);border-radius:999px;padding:3px 9px}
+.sbody .t{font-size:18px;font-weight:800;letter-spacing:-.015em;line-height:1.1}
+.sbody .d{font-size:14px;line-height:1.4;color:var(--muted)}
+.sbody .go{margin-top:auto;padding-top:6px;font-size:15px;font-weight:800;color:var(--berry)}
+.scard.picked{outline:3px solid var(--berry);outline-offset:-3px}
+.scard.picked .cover{outline:0}
+
+/* product-shot free cards (like the planner's Etsy photo) */
+.pcard{flex:0 0 76%;max-width:310px;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);border-radius:8px}
+.stage{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:8px;padding:16px 16px 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.stage .kind{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:var(--card);color:var(--berry);border-radius:999px;padding:5px 11px}
+.stage .ttl{font-size:27px;font-weight:800;line-height:.95;letter-spacing:-.02em}
+.st-petal{background:repeating-conic-gradient(#F0E3E3 0 25%,#F6ECEC 0 50%) 0 0/30px 30px}
+.st-sage{background:repeating-conic-gradient(#DDE3DE 0 25%,#E7ECE8 0 50%) 0 0/30px 30px}
+.st-wb{background:repeating-conic-gradient(#E6CCCE 0 25%,#EDDADB 0 50%) 0 0/30px 30px}
+.st-cream{background:repeating-conic-gradient(#ECE6DE 0 25%,#F4EFE9 0 50%) 0 0/30px 30px}
+.st-ink{background:repeating-conic-gradient(#2F2428 0 25%,#382C31 0 50%) 0 0/30px 30px;color:var(--cream)}
+.st-ink .kind{background:var(--wb);color:var(--ink)}
+.paper{aspect-ratio:695/900;position:absolute;left:50%;top:126px;width:70%;max-width:none;transform:translateX(-50%) rotate(-3deg);box-shadow:0 12px 28px rgba(47,36,40,.22),0 2px 6px rgba(47,36,40,.12);border-radius:2px}
+.phone{position:absolute;left:50%;top:124px;width:56%;transform:translateX(-50%) rotate(3deg);border:6px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 14px 30px rgba(47,36,40,.25)}
+.phone img{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.st-ink .phone{border-color:#120d0f}
+.phone.ph-back{transform:translateX(-95%) rotate(-7deg);top:138px;opacity:.95}
+.st-ink .phone:not(.ph-back){transform:translateX(-25%) rotate(4deg)}
+.pinfo{display:flex;flex-direction:column;gap:4px;padding:0 2px}
+.pinfo .d{font-size:14px;line-height:1.4;color:var(--muted)}
+.pinfo .go{font-size:15px;font-weight:800;color:var(--berry)}
+.pcard.picked .stage{outline:3px solid var(--berry);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -115,34 +195,23 @@ footer .help{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);ma
 
   <div class="hero">
     <div class="label">the invisible side of motherhood</div>
-    <h1 class="big">the stuff moms think but never say out loud.</h1>
+    <h1 class="big"><span>the stuff moms think</span><span>but never say out loud.</span></h1>
     <p>free printables and little things that make the hard days a tiny bit easier. made by a mom who gets it.</p>
-    <a class="pill go" href="#free">get the free stuff
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-    </a>
   </div>
 
   <section id="free">
-    <h2 class="big">free for you. no catch.</h2>
-    <div class="item" id="gift-tracker"><div class="cover c-berry" aria-hidden="true">
-        <svg class="star" style="right:8px;top:10px;transform:rotate(8deg)" width="13" height="13" viewBox="0 0 100 100" fill="#D8B6B8"><use href="#st"/></svg>
-        <b>where i hid the gifts:</b><span class="sw">christmas</span><i>UNSPOKEN</i></div>
-      <div class="txt"><h3>the christmas gift tracker</h3><p>who you're buying for, what it cost, and where you hid it, so you don't find it in march. sent to your email.</p><a class="pill line" href="/gift-tracker/">get it free</a></div></div>
-    <div class="item" id="invisible-work"><div class="cover c-petal" aria-hidden="true"><b class="n">24</b><b>hours nobody saw</b><i>UNSPOKEN</i></div>
-      <div class="txt"><h3>the invisible work calculator</h3><p>tick off everything you did this week that nobody saw. it adds up the hours and makes you a card to share.</p><a class="pill line" href="/invisible-work/">try it</a></div></div>
-    <div class="item" id="mental-load"><div class="cover c-berry" aria-hidden="true">
-        <svg class="star" style="right:8px;top:10px;transform:rotate(8deg)" width="13" height="13" viewBox="0 0 100 100" fill="#D8B6B8"><use href="#st"/></svg>
-        <svg class="star" style="right:18px;top:26px;transform:rotate(-10deg)" width="8" height="8" viewBox="0 0 100 100" fill="#F2EEE9"><use href="#st"/></svg>
-        <b>the mental load list:</b><span class="sw">swipe &rarr;</span><i>UNSPOKEN</i></div>
-      <div class="txt"><h3>the mental load list</h3><p>everything you carry in your head, on one page. print it, or hand it to the person who keeps asking what they can do.</p><button class="pill line" type="button" data-pick="mental-load">send me this one</button></div></div>
-    <div class="item" id="2am"><div class="cover c-sage" aria-hidden="true"><b>for the 2am wake ups:</b><span class="sw">6 lock screens</span><i>UNSPOKEN</i></div>
-      <div class="txt"><h3>the 2am lock screens</h3><p>6 lock screens for when your brain won't shut off and everybody else is asleep.</p><button class="pill line" type="button" data-pick="2am">send me this one</button></div></div>
-    <div class="item" id="before"><div class="cover c-cream" aria-hidden="true"><b>who i was before kids:</b><i>UNSPOKEN</i></div>
-      <div class="txt"><h3>the before list</h3><p>a little page to write down the things that were yours before kids, so you can pick one back up.</p><button class="pill line" type="button" data-pick="before">send me this one</button></div></div>
+    <div class="head2"><h2 class="big">free for you.</h2><span class="hint">swipe &rarr;</span></div>
+    <div class="swipe" aria-label="free stuff, swipe sideways">
+      <a class="pcard" id="gift-tracker" href="/gift-tracker/"><span class="stage st-petal"><span class="kind">free tracker</span><span class="ttl">the christmas<br>gift tracker</span><span class="phone"><img src="/free/shots/gift-tracker.jpg" alt="the gift tracker on a phone"></span></span><span class="pinfo"><span class="d">who you're buying for, what it cost, and where you hid it, right on your phone.</span><span class="go">get it free &rarr;</span></span></a>
+      <a class="pcard" id="invisible-work" href="/invisible-work/"><span class="stage st-sage"><span class="kind">free online checklist</span><span class="ttl">the invisible<br>work calculator</span><span class="phone"><img src="/free/shots/invisible.jpg" alt="the invisible work calculator on a phone"></span></span><span class="pinfo"><span class="d">tick off everything nobody saw this week. it adds up the hours for you.</span><span class="go">try it free &rarr;</span></span></a>
+      <a class="pcard" href="#get" id="mental-load" data-pick="mental-load"><span class="stage st-wb"><span class="kind">free printable</span><span class="ttl">the mental<br>load list</span><img class="paper" src="/free/shots/mental-load.jpg" alt="the mental load list page"></span><span class="pinfo"><span class="d">everything you carry in your head, on one page. hand it to whoever asks what they can do.</span><span class="go">get it free &rarr;</span></span></a>
+      <a class="pcard" href="#get" id="2am" data-pick="2am"><span class="stage st-ink"><span class="kind">6 free lock screens</span><span class="ttl">for the 2am<br>wake ups</span><span class="phone ph-back"><img src="/free/shots/2am-3.jpg" alt="a 2am lock screen"></span><span class="phone"><img src="/free/shots/2am-1.jpg" alt="a 2am lock screen: the dishes can wait, sleep can't"></span></span><span class="pinfo"><span class="d">for when your brain won't shut off and everybody else is asleep.</span><span class="go">get them free &rarr;</span></span></a>
+      <a class="pcard" href="#get" id="before" data-pick="before"><span class="stage st-cream"><span class="kind">free printable</span><span class="ttl">the<br>before list</span><img class="paper" src="/free/shots/before.jpg" alt="the before list page"></span><span class="pinfo"><span class="d">write down the things that were yours before kids, so you can pick one back up.</span><span class="go">get it free &rarr;</span></span></a>
+    </div>
 
     <div class="signup" id="get">
       <form id="signup-form" action="https://app.kit.com/forms/10214036/subscriptions" method="post" style="display:flex;flex-direction:column;gap:10px">
-        <div class="big" id="pick-title">want all 3? they're free.</div>
+        <div class="big" id="pick-title">want all 3 lists? one email.</div>
         <button class="textbtn" type="button" id="pick-all" hidden>or get all 3</button>
         <input type="hidden" id="pick-field" name="fields[unspoken_freebie]" value="all 3">
         <div class="row">
@@ -176,73 +245,34 @@ footer .help{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);ma
   </section>
 
   <section id="planners">
-    <h2 class="big">planners for the mom brain.</h2>
-    <article class="plan">
-      <a href="/planners/adhd-mom/#loud-2027" class="plan-img"><img src="/planners/img/loud-2027-hero.jpg" alt="The ADHD Mom Planner on an iPad, Loud and Honest style" width="720" height="720" loading="lazy"></a>
-      <div class="plan-body">
-        <h3 class="big">the ADHD mom planner</h3>
-        <p>kid stuff, dinners, the hard days and a little room for you. for iPad + Android, 2027 or undated. no hourly boxes.</p>
-        <div class="plan-styles">
-          <a href="/planners/adhd-mom/#loud-2027"><img src="/planners/img/loud-p-cov0.jpg" alt="" width="900" height="625" loading="lazy">Loud and Honest</a>
-          <a href="/planners/adhd-mom/#berry-2027"><img src="/planners/img/berry-p-cov0.jpg" alt="" width="900" height="625" loading="lazy">Berry</a>
-          <a href="/planners/adhd-mom/#mono-2027"><img src="/planners/img/mono-p-cov1.jpg" alt="" width="900" height="625" loading="lazy">Monochrome</a>
-          <a href="/planners/adhd-mom/#garden-2027"><img src="/planners/img/garden-p-cov0.jpg" alt="" width="900" height="625" loading="lazy">Garden Lace</a>
-          <a href="/planners/adhd-mom/#simplicity-2027"><img src="/planners/img/simplicity-p-cov0.jpg" alt="" width="900" height="625" loading="lazy">Simplicity</a>
-          <a href="/planners/adhd-mom/#espresso-2027"><img src="/planners/img/espresso-p-cov0.jpg" alt="" width="900" height="625" loading="lazy">Espresso Studio</a>
-          <a href="/planners/adhd-mom/#vintage-2027"><img src="/planners/img/vintage-p-cov0.jpg" alt="" width="900" height="625" loading="lazy">Vintage Romance</a>
-          <a href="/planners/adhd-mom/#periwinkle-2027"><img src="/planners/img/periwinkle-p-cov0.jpg" alt="" width="900" height="625" loading="lazy">Periwinkle Pop</a>
-        </div>
-        <div class="price"><b>$9.99</b><span>instant download</span></div>
-        <a class="pill solid" href="/planners/adhd-mom/">see inside + pick your style</a>
-      </div>
-    </article>
+    <h2 class="big">little things that help.</h2>
+    <div class="grid2">
+      <a class="tile" href="/planners/adhd-mom/"><span class="pic"><img src="/planners/img/loud-2027-main-a.jpg" alt="The ADHD Mom Planner on an iPad" width="720" height="720" loading="lazy"></span><div class="meta"><div><h3>the ADHD mom planner</h3><p><b style="color:var(--ink)">$9.99</b> · iPad + Android</p></div><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a class="tile" href="https://buy.stripe.com/dRmcN7eB5fvegK46lX6Na01"><span class="pic"><span class="cover c-petal" aria-hidden="true"><b class="n">30</b><b>things i needed to hear</b><i>UNSPOKEN</i></span></span><div class="meta"><div><h3>30 things i needed to hear</h3><p><b style="color:var(--ink)">$3</b> · cards + lock screens</p></div><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    </div>
   </section>
 
   <section id="app">
-    <h2 class="big">for the hard days.</h2>
     <article class="app">
       <div class="top">
-        <svg class="star" style="right:26px;top:22px;transform:rotate(8deg)" width="26" height="26" viewBox="0 0 100 100" fill="#F2EEE9"><use href="#st"/></svg>
-        <svg class="star" style="right:58px;top:52px;transform:rotate(-12deg)" width="15" height="15" viewBox="0 0 100 100" fill="#D8B6B8"><use href="#st"/></svg>
+        <svg class="star" style="right:22px;top:20px;transform:rotate(8deg)" width="22" height="22" viewBox="0 0 100 100" fill="#F2EEE9"><use href="#st"/></svg>
+        <svg class="star" style="right:52px;top:46px;transform:rotate(-12deg)" width="13" height="13" viewBox="0 0 100 100" fill="#D8B6B8"><use href="#st"/></svg>
         <span class="badge">coming soon</span>
         <div class="name big">finding me again</div>
       </div>
       <div class="body">
-        <p>a private journal app for postpartum. no blank pages, just little prompts for the hard days and the good ones. made by a mom who's been there.</p>
-        <div class="price"><b>$29</b><span>launch week, then $39</span></div>
-        <form id="wait-form" action="https://app.kit.com/forms/10195710/subscriptions" method="post" style="display:flex;flex-direction:column;gap:10px">
-          <label for="wait-email">get in first</label>
-          <input id="wait-email" name="email_address" type="email" required autocomplete="email" placeholder="you@email.com">
-          <button class="pill solid" type="submit">save my spot</button>
+        <p>a private journal app for postpartum, with little prompts for the hard days and the good ones.</p>
+        <form id="wait-form" action="https://app.kit.com/forms/10195710/subscriptions" method="post" style="display:flex;flex-direction:column;gap:8px">
+          <label for="wait-email" class="sr">email</label>
+          <div class="inrow"><input id="wait-email" name="email_address" type="email" required autocomplete="email" placeholder="email for the waitlist"><button class="pill solid" type="submit">join</button></div>
           <p class="msg" role="status" hidden></p>
-          <p class="fine">free to join. no spam.</p>
         </form>
         <div id="wait-done" hidden>
-          <div class="big" style="font-size:24px">you're on the list</div>
-          <p style="margin-top:8px">check your email and tap the button to confirm. (peek in promotions, just in case.)</p>
+          <div class="big" style="font-size:22px">you're on the list</div>
+          <p style="margin-top:6px">we'll email you the day it opens.</p>
         </div>
       </div>
     </article>
-    <article class="item">
-      <div class="cover c-petal" aria-hidden="true"><b class="n">30</b><b>things i needed to hear</b><i>UNSPOKEN</i></div>
-      <div class="txt" style="gap:8px">
-        <h3>30 things i needed to hear</h3>
-        <p>printable cards + 6 lock screens. one for every day of the month.</p>
-        <a class="pill line" href="https://buy.stripe.com/dRmcN7eB5fvegK46lX6Na01">get them $3</a>
-      </div>
-    </article>
-  </section>
-
-  <section id="follow">
-    <h2 class="big">on the page lately.</h2>
-    <a class="feed" href="https://www.instagram.com/unspokenmotherhoodco/" aria-label="see the posts on instagram">
-      <div class="cover c-cream" aria-hidden="true"><b>my love language is you unloading the dishwasher without me asking</b><i>UNSPOKEN</i></div>
-      <div class="cover c-berry" aria-hidden="true">
-        <svg class="star" style="right:8px;top:9px;transform:rotate(8deg)" width="11" height="11" viewBox="0 0 100 100" fill="#D8B6B8"><use href="#st"/></svg>
-        <b>the mental load list:</b><span class="sw">swipe &rarr;</span><i>UNSPOKEN</i></div>
-      <div class="cover c-cream" aria-hidden="true"><b>so thankful for them. also thankful for nap time</b><i>UNSPOKEN</i></div>
-    </a>
-    <a class="pill line" href="https://www.instagram.com/unspokenmotherhoodco/">follow @unspokenmotherhoodco</a>
   </section>
 
   <div class="who">
@@ -252,8 +282,13 @@ footer .help{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);ma
   </div>
 
   <footer>
-    <a class="ig" href="https://www.instagram.com/unspokenmotherhoodco/">@unspokenmotherhoodco</a>
-    <div class="label">unspoken</div>
+    <div class="label">follow along</div>
+    <nav class="soc" aria-label="social links">
+      <a href="https://www.instagram.com/unspokenmotherhoodco/" aria-label="instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61596390585532" aria-label="facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
+      <a href="https://www.tiktok.com/@unspokenmotherhoodco" aria-label="tiktok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3h-3.1v12.3c0 1.5-1.2 2.6-2.6 2.6s-2.6-1.2-2.6-2.6 1.2-2.6 2.6-2.6c.3 0 .5 0 .8.1V9.6c-.3 0-.5-.1-.8-.1-3.2 0-5.7 2.6-5.7 5.7S7.8 21 10.9 21s5.7-2.6 5.7-5.7V9.1c1.2.9 2.7 1.4 4.3 1.4V7.4c-2.4 0-4.3-2-4.3-4.4z"/></svg></a>
+      <a href="https://www.pinterest.com/unspokenmotherhoodco/" aria-label="pinterest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.2 2.5c-5.3 0-8 3.8-8 7 0 1.9.7 3.6 2.3 4.2.3.1.5 0 .6-.3l.2-.9c.1-.3 0-.4-.2-.7-.5-.6-.8-1.3-.8-2.4 0-3.1 2.3-5.8 6-5.8 3.3 0 5.1 2 5.1 4.7 0 3.5-1.6 6.5-3.9 6.5-1.3 0-2.2-1-1.9-2.3.4-1.5 1.1-3.2 1.1-4.3 0-1-.5-1.8-1.6-1.8-1.3 0-2.3 1.3-2.3 3.1 0 1.1.4 1.9.4 1.9l-1.5 6.5c-.4 1.9-.1 4.3 0 4.5 0 .1.2.2.3.1.1-.1 1.4-1.8 1.9-3.4l.7-2.9c.4.7 1.4 1.3 2.6 1.3 3.4 0 5.7-3.1 5.7-7.2 0-3.1-2.6-6-6.7-6z"/></svg></a>
+    </nav>
     <p class="help">if it ever gets really dark, please don't wait. call or text 988, or the National Maternal Mental Health Hotline at 1-833-852-6262 (free, 24/7). in immediate danger, call 911.</p>
   </footer>
 </div>
@@ -264,9 +299,9 @@ footer .help{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);ma
   var title=document.getElementById('pick-title'),field=document.getElementById('pick-field'),all=document.getElementById('pick-all');
   function setPick(k,scroll){
     pick=NAMES[k]?k:'all';
-    document.querySelectorAll('.item.picked').forEach(function(el){el.classList.remove('picked')});
+    document.querySelectorAll('.picked').forEach(function(el){el.classList.remove('picked')});
     var sb=document.querySelector('#signup-form button[type=submit]');sb.textContent=pick==='all'?'send me the free stuff':'send it to me';
-    if(pick==='all'){title.textContent="want all 3? they're free.";field.value='all 3';all.hidden=true;}
+    if(pick==='all'){title.textContent="want all 3 lists? one email.";field.value='all 3';all.hidden=true;}
     else{title.textContent='get '+NAMES[pick];field.value=NAMES[pick];all.hidden=false;document.getElementById(pick).classList.add('picked');}
     if(scroll){var g=document.getElementById('get');g.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(function(){document.getElementById('fname').focus({preventScroll:true})},400);}
   }
@@ -299,7 +334,7 @@ footer .help{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);ma
   var sf=document.getElementById('signup-form');
   wire(sf,function(){showDone();sf.hidden=true;document.getElementById('done').hidden=false;},function(){return pick==='all'?'send me the free stuff':'send it to me'});
   var wf=document.getElementById('wait-form');
-  wire(wf,function(){wf.hidden=true;document.getElementById('wait-done').hidden=false;},'save my spot');
+  wire(wf,function(){wf.hidden=true;document.getElementById('wait-done').hidden=false;},'join');
 })();
 </script>
 </body>
