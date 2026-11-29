@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="gift tracker">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" id="manif" href="manifest-everyday.webmanifest">
+<link rel="apple-touch-icon" id="touchicon" href="icon-everyday-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -505,7 +505,7 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
       </div>
       <div class="safe" id="lookbox">
         <div class="big">the look</div>
-        <p>pick the colors you like. switch to christmas for the holidays.</p>
+        <p>pick the colors you like. switch to christmas for the holidays. your app icon matches the look you pick, so pick it before you add the tracker to your home screen.</p>
         <div class="lookpick" id="lookpick"></div>
       </div>
     </div>
@@ -936,6 +936,7 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
   function goDays(){S.daysOpen=true;save();renderYear();setTab('year');var db=el('daysbtn');if(db)db.scrollIntoView({block:'start'})}
   var LOOKS=[['','everyday',['#8A5A66','#8E9A92','#D8B6B8']],['xmas','christmas',['#A3343F','#3F6B4E','#C9A45C']],['garden','garden',['#5F7A5C','#A3B18A','#C9A3A6']],['espresso','espresso',['#6B4A3A','#A68A6D','#C7A27C']],['periwinkle','periwinkle',['#5B5FC7','#9AA3E0','#E39BB5']],['mono','monochrome',['#2F2F2F','#8A8A8A','#D6D6D6']]];
   function applyLook(){var bl=document.body.classList;LOOKS.forEach(function(l){if(l[0])bl.remove(l[0]==='xmas'?'xmas':'t-'+l[0])});if(S.look)bl.add(S.look==='xmas'?'xmas':'t-'+S.look);
+    var ic={'':'everyday',xmas:'christmas',garden:'garden',espresso:'espresso',periwinkle:'periwinkle',mono:'monochrome'}[S.look||'']||'everyday';var ti=el('touchicon'),mf=el('manif');if(ti)ti.href='icon-'+ic+'-180.png';if(mf)mf.href='manifest-'+ic+'.webmanifest';
     var lp=el('lookpick');if(lp&&!lp.firstChild)lp.innerHTML=LOOKS.map(function(l){return '<button type="button" data-look="'+l[0]+'" aria-pressed="false"><span class="sw3">'+l[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</span>'+l[1]+'</button>'}).join('');[].forEach.call(document.querySelectorAll('[data-look]'),function(b){b.setAttribute('aria-pressed',(b.getAttribute('data-look')||'')===(S.look||''))})}
   function render(){applyLook();renderUp();renderPeople();renderYear();renderMoney();setTab(S.tab,true)}
   function setTab(t,quiet){
