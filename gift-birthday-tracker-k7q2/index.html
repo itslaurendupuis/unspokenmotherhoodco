@@ -455,7 +455,15 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
 .cmenu button span{flex:1}
 .cmenu b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:99px;background:var(--berry);color:var(--cream);font-size:13px}
 .chev{flex:none;width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg);margin-right:4px}
-#daysbtn[aria-expanded=true] .chev{transform:rotate(45deg)}
+#daysbtn .big{flex:1}
+#daysbtn b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:99px;background:var(--berry);color:var(--cream);font-size:13px;font-weight:800}
+#daysbtn[aria-expanded=false] i{background:var(--ink)}
+#daysbtn[aria-expanded=false] i::after{border-color:var(--paper);transform:translate(-50%,-70%) rotate(45deg)}
+.idea button.t{border:0;background:none;padding:2px 0;font:inherit;font-size:14px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}
+.idea .ipr{font-weight:800;color:var(--berry)}
+.idea .pen{font-size:12px;font-weight:800;color:var(--berry);text-decoration:underline;margin-left:4px;white-space:nowrap}
+.iedit{display:flex;flex-direction:column;gap:8px;border:1.5px solid var(--ink);border-radius:10px;padding:12px;background:var(--paper)}
+.iedit .pill{min-height:44px}
 .plist{display:flex;flex-direction:column;gap:8px;border:1.5px dashed var(--line);border-radius:10px;padding:12px}
 .plist b{font-size:15px}.plist textarea{min-height:130px}
 .plrow{display:flex;gap:8px}.plrow .pill{flex:1;min-height:44px;white-space:nowrap}.plrow .pill:first-child{flex:1.6}
@@ -543,6 +551,22 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
         <p>pick the colors you like. switch to christmas for the holidays. your app icon matches the look you pick, so pick it before you add the tracker to your home screen.</p>
         <div class="lookpick" id="lookpick"></div>
       </div>
+      <div class="safe" id="daysbox">
+        <button type="button" class="sh" id="daysbtn" aria-expanded="false"><span class="big">holidays + special days</span><b id="daysn">0</b><i aria-hidden="true"></i></button>
+      <div id="dayswrap" class="list" hidden>
+        <p class="hand tip">turn on the ones you do, then pick who.</p>
+        <div class="days" id="days"></div>
+        <div class="paper">
+          <b style="font-size:16px">add your own</b>
+          <div class="addown">
+            <label class="lab">what is it<input class="field" id="no-name" type="text" placeholder="our anniversary" maxlength="40" autocomplete="off"></label>
+            <label class="lab">month<select class="field" id="no-m"></select></label>
+            <label class="lab">day<select class="field" id="no-d"></select></label>
+            <button class="pill go" type="button" id="no-add">add it</button>
+          </div>
+        </div>
+        </div>
+      </div>
       <div class="safe" id="safebox">
         <button type="button" class="sh" data-fold="s-safe" aria-expanded="true"><span class="big">keep it safe</span><i aria-hidden="true"></i></button>
         <p>your list lives on this phone only. nobody else can see it, not even me. save a backup now and then, so a new phone doesn't mean starting over.</p>
@@ -564,23 +588,9 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
       <div class="calkey" id="calkey"></div>
       <div class="list" id="months"></div>
       <div class="cmenu">
-        <button type="button" id="daysbtn" aria-expanded="false"><span>holidays + special days</span><b id="daysn">0</b><i class="chev" aria-hidden="true"></i></button>
         <button type="button" id="cal"><span>add every birthday to my phone's calendar</span><i class="chev" aria-hidden="true"></i></button>
       </div>
       <p class="msg" id="calmsg" aria-live="polite" style="margin:0 4px"></p>
-      <div id="dayswrap" class="list" hidden>
-      <p class="hand tip">turn on the ones you do, then pick who.</p>
-      <div class="days" id="days"></div>
-      <div class="paper">
-        <b style="font-size:16px">add your own</b>
-        <div class="addown">
-          <label class="lab">what is it<input class="field" id="no-name" type="text" placeholder="our anniversary" maxlength="40" autocomplete="off"></label>
-          <label class="lab">month<select class="field" id="no-m"></select></label>
-          <label class="lab">day<select class="field" id="no-d"></select></label>
-          <button class="pill go" type="button" id="no-add">add it</button>
-        </div>
-      </div>
-      </div>
     </div>
   </section>
 
@@ -670,7 +680,8 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
       if(!best)parts.forEach(function(p){if(/[a-z].*[-_+].*[a-z]/i.test(p)&&p.split(/[-_+]/).length>best.split(/[-_+]/).length)best=p});
       best=best.replace(/\.(html?|php|aspx?)$/i,'').replace(/[-_+]+/g,' ').replace(/\b(A|N|SKU)? ?\d{5,}\b/gi,'').replace(/\s+/g,' ').trim().toLowerCase();
       var w=best.split(' ').filter(Boolean);if(w.length<2)return '';return w.slice(0,9).join(' ')}catch(e){return ''}}
-  function parseIdea(v){var m=v.match(/(https?:\/\/\S+|www\.\S+)/i);if(!m)return {text:v,link:''};var l=safeUrl(m[1]);var t=v.replace(m[1],'').trim();return {text:t||(l?(nameFromUrl(l)||'something from '+store(l)):v),link:l}}
+  function parseIdea(v){var pr='',pm=v.match(/\$\s?(\d{1,5}(?:\.\d{1,2})?)/);if(pm){pr=pm[1];v=v.replace(pm[0],'').replace(/\s*[-,:\u2013]\s*$/,'').replace(/\s{2,}/g,' ').trim()}var r=parseIdea0(v);r.price=pr;return r}
+  function parseIdea0(v){var m=v.match(/(https?:\/\/\S+|www\.\S+)/i);if(!m)return {text:v,link:''};var l=safeUrl(m[1]);var t=v.replace(m[1],'').trim();return {text:t||(l?(nameFromUrl(l)||'something from '+store(l)):v),link:l}}
   function today(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
   var T=today();if(!S.year)S.year=T.getFullYear();
   var PCOL=[['#B07A5A','#F5EAE2'],['#6B7A8F','#E8ECF1'],['#C0868F','#F7E9EB'],['#7C8A5C','#ECEFE3'],['#8D7BA0','#EEEAF3'],['#B8944A','#F6EFDF'],['#5F8A8B','#E4EEEE'],['#5E3B45','#EDE3E6']];
@@ -928,12 +939,14 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
         '<button type="button" class="textbtn" data-delp="'+p.id+'">remove '+esc(p.name)+' from my people</button>';
     }
     var ups=upcoming(366).filter(function(o){return o.pids.indexOf(p.id)>-1}).slice(0,3);
-    h+=sect('up','coming up for '+esc(p.name))+(ups.length?ups.map(function(o){var n=giftsFor(o.key).filter(function(g){return g.pid===p.id&&real(g)}).length;return '<button type="button" class="mini" data-view="'+o.key+'" data-vpid="'+p.id+'"><b>'+esc(o.kind==='bday'?'birthday':o.title)+'</b><span class="rdy'+(n?'':' none')+'">'+(n?n+(n===1?' gift':' gifts'):'no gifts yet')+'</span><span class="ar" aria-hidden="true"></span><small>'+MON[o.date.getMonth()]+' '+o.date.getDate()+', '+(daysBetween(T,o.date)===0?'today':'in '+daysBetween(T,o.date)+' days')+'</small></button>'}).join(''):'<p class="empty">nothing coming up. add their birthday with edit, or pick them for a holiday in calendar.</p>')+'</div>';
+    h+=sect('up','coming up for '+esc(p.name))+(ups.length?ups.map(function(o){var n=giftsFor(o.key).filter(function(g){return g.pid===p.id&&real(g)}).length;return '<button type="button" class="mini" data-view="'+o.key+'" data-vpid="'+p.id+'"><b>'+esc(o.kind==='bday'?'birthday':o.title)+'</b><span class="rdy'+(n?'':' none')+'">'+(n?n+(n===1?' gift':' gifts'):'no gifts yet')+'</span><span class="ar" aria-hidden="true"></span><small>'+MON[o.date.getMonth()]+' '+o.date.getDate()+', '+(daysBetween(T,o.date)===0?'today':'in '+daysBetween(T,o.date)+' days')+'</small></button>'}).join(''):'<p class="empty">nothing coming up. add their birthday with edit, or pick them for a holiday in settings.</p>')+'</div>';
     var ideas=S.ideas.filter(function(i){return i.pid===p.id});
     h+=sect('ideas','gift ideas')+'<p class="hand" style="margin:-6px 0 0;font-size:18px">heard them mention something, or complain that something broke? put it here.</p>'+
-      ideas.map(function(i){var nx2=nextFor(p.id);return '<div class="idea"><span class="t secret">'+esc(i.text)+'</span>'+(linkA(i.link,'lnk')||'<span></span>')+(nx2?'<button type="button" class="use" data-useidea="'+i.id+'" data-key="'+nx2.key+'">use for '+esc(nx2.kind==='bday'?'birthday':nx2.title)+'</button>':'<span></span>')+'<button type="button" class="x" data-deli="'+i.id+'" aria-label="remove idea">&times;</button></div>'}).join('')+
+      ideas.map(function(i){var nx2=nextFor(p.id);
+        if(S.iedit===i.id)return '<div class="iedit"><label class="lab">what is it<input class="field secret" data-if="text" data-i="'+i.id+'" value="'+esc(i.text)+'" maxlength="80"></label><label class="lab">link<input class="field secret" data-if="link" data-i="'+i.id+'" value="'+esc(i.link)+'" type="url" inputmode="url" autocapitalize="off" placeholder="paste the link (optional)"></label><label class="lab">price<div class="money"><span>$</span><input class="field secret" data-if="price" data-i="'+i.id+'" value="'+esc(i.price||'')+'" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></div></label><button type="button" class="pill go" data-iedit="">done</button></div>';
+        return '<div class="idea"><button type="button" class="t secret" data-iedit="'+i.id+'" aria-label="change '+esc(i.text)+'">'+esc(i.text)+(num(i.price)?'<span class="ipr"> · '+$(num(i.price))+'</span>':'')+'<span class="pen" aria-hidden="true"> edit</span></button>'+(linkA(i.link,'lnk')||'<span></span>')+(nx2?'<button type="button" class="use" data-useidea="'+i.id+'" data-key="'+nx2.key+'">use for '+esc(nx2.kind==='bday'?'birthday':nx2.title)+'</button>':'<span></span>')+'<button type="button" class="x" data-deli="'+i.id+'" aria-label="remove idea">&times;</button></div>'}).join('')+
       '<div class="addp" style="grid-template-columns:minmax(0,1fr) auto"><input class="field" id="ni-'+p.id+'" placeholder="lego set, or paste a link" maxlength="300" aria-label="new idea"><button type="button" class="pill go" style="grid-column:auto;min-height:44px;padding:0 16px" data-addi="'+p.id+'">save</button></div>'+
-      (S.plOpen===p.id?'<div class="plist"><b>paste their whole list</b><p class="note" style="margin:0">one thing per line. links are fine, the name fills in by itself.</p><textarea class="field" id="pl-'+p.id+'" rows="6" placeholder="lego dino set&#10;https://www.target.com/p/...&#10;new pajamas, size 7"></textarea><div class="plrow"><button type="button" class="pill go" data-addall="'+p.id+'">add them all</button><button type="button" class="pill line" data-plist="">cancel</button></div></div>':'<button type="button" class="textbtn" data-plist="'+p.id+'">got their christmas list? paste the whole thing</button>')+
+      (S.plOpen===p.id?'<div class="plist"><b>paste their whole list</b><p class="note" style="margin:0">one thing per line. links are fine, the name fills in by itself.</p><textarea class="field" id="pl-'+p.id+'" rows="6" placeholder="lego dino set $50&#10;https://www.target.com/p/...&#10;new pajamas, size 7"></textarea><div class="plrow"><button type="button" class="pill go" data-addall="'+p.id+'">add them all</button><button type="button" class="pill line" data-plist="">cancel</button></div></div>':'<button type="button" class="textbtn" data-plist="'+p.id+'">got their christmas list? paste the whole thing</button>')+
       '<p class="msg" id="plmsg-'+p.id+'" aria-live="polite"></p></div>';
     h+=sect('loves','what they love right now')+'<textarea class="field secret" data-pf="loves" data-p="'+p.id+'" maxlength="300" placeholder="bluey, anything purple, dinosaurs">'+esc(p.loves)+'</textarea></div>';
     var br=Array.isArray(p.brands)?p.brands:[];
@@ -998,7 +1011,7 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
   function openView(k,pid,from){S.view=k;S.vp=pid||'';S.edit='';S.from=from||S.tab;save();render();if(S.tab!=='up')setTab('up');else window.scrollTo(0,0)}
   function openPerson(pid){S.pview=pid;S.pedit='';save();renderPeople();setTab('people')}
   function backLabel(){var f=S.from||'up';if(f==='people'&&S.pview&&pById(S.pview))return esc(pById(S.pview).name);return {up:'home',year:'calendar',money:'money',people:'my people'}[f]||'home'}
-  function goDays(){S.daysOpen=true;save();renderYear();setTab('year');var db=el('daysbtn');if(db)db.scrollIntoView({block:'start'})}
+  function goDays(){S.daysOpen=true;save();renderYear();setTab('set');var db=el('daysbtn');if(db)db.scrollIntoView({block:'start'})}
   var LOOKS=[['','everyday',['#8A5A66','#8E9A92','#D8B6B8']],['xmas','christmas',['#A3343F','#3F6B4E','#C9A45C']],['garden','garden',['#5F7A5C','#A3B18A','#C9A3A6']],['espresso','espresso',['#6B4A3A','#A68A6D','#C7A27C']],['periwinkle','periwinkle',['#5B5FC7','#9AA3E0','#E39BB5']],['mono','monochrome',['#2F2F2F','#8A8A8A','#D6D6D6']]];
   function applyLook(){var bl=document.body.classList;LOOKS.forEach(function(l){if(l[0])bl.remove(l[0]==='xmas'?'xmas':'t-'+l[0])});if(S.look)bl.add(S.look==='xmas'?'xmas':'t-'+S.look);
     var ic={'':'everyday',xmas:'christmas',garden:'garden',espresso:'espresso',periwinkle:'periwinkle',mono:'monochrome'}[S.look||'']||'everyday';var ti=el('touchicon'),mf=el('manif');if(ti)ti.href='icon-'+ic+'-180.png';if(mf)mf.href='manifest-'+ic+'.webmanifest';
@@ -1069,14 +1082,15 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
     if(t.hasAttribute('data-s')&&t.getAttribute('data-g')){var g2=S.gifts.filter(function(x){return x.id===t.getAttribute('data-g')})[0];if(g2){var ns=t.getAttribute('data-s');if(g2.status!==ns)celebrate(t,ns);g2.status=ns;save();render()}return}
     if((a=t.getAttribute('data-addg'))){var ng={id:id('g'),key:a,pid:t.getAttribute('data-pid'),what:'',link:'',price:'',status:'idea',hid:''};S.gifts.push(ng);S.edit=ng.id;save();renderUp();renderYear();var ins=document.querySelector('#detail [data-f=what][data-g="'+ng.id+'"]');if(ins)ins.focus();return}
     if((a=t.getAttribute('data-delg'))){if(!confirm('remove this gift?'))return;S.gifts=S.gifts.filter(function(x){return x.id!==a});save();render();return}
-    if((a=t.getAttribute('data-useidea'))){var idea=S.ideas.filter(function(x){return x.id===a})[0];if(idea){var key=t.getAttribute('data-key');S.gifts.push({id:id('g'),key:key,pid:idea.pid,what:idea.text,link:idea.link||'',price:'',status:'idea',hid:''});S.ideas=S.ideas.filter(function(x){return x.id!==a});save();openView(key,idea.pid,S.tab)}return}
+    if((a=t.getAttribute('data-useidea'))){var idea=S.ideas.filter(function(x){return x.id===a})[0];if(idea){var key=t.getAttribute('data-key');S.gifts.push({id:id('g'),key:key,pid:idea.pid,what:idea.text,link:idea.link||'',price:idea.price||'',status:'idea',hid:''});S.ideas=S.ideas.filter(function(x){return x.id!==a});save();openView(key,idea.pid,S.tab)}return}
+    if(t.hasAttribute('data-iedit')){var oi=S.ideas.filter(function(x){return x.id===S.iedit})[0];if(oi&&!String(oi.text||'').trim())oi.text=nameFromUrl(oi.link)||(oi.link?'something from '+store(oi.link):'gift idea');S.iedit=t.getAttribute('data-iedit');save();renderPeople();if(S.iedit){var ie=document.querySelector('[data-if=text][data-i="'+S.iedit+'"]');if(ie)ie.focus()}else renderUp();return}
     if(t.hasAttribute('data-plist')){S.plOpen=t.getAttribute('data-plist');save();renderPeople();var ta=el('pl-'+S.plOpen);if(ta)ta.focus();return}
     if((a=t.getAttribute('data-addall'))){var ta2=el('pl-'+a);var lines=(ta2?ta2.value:'').split(/\n+/).map(function(x){return x.replace(/^\s*([-*\u2022\u00b7\u25aa\u25e6]|\d+[.)])\s*/,'').trim()}).filter(Boolean);
       if(!lines.length){if(ta2)ta2.focus();return}
-      lines.forEach(function(v){var pi=parseIdea(v);S.ideas.push({id:id('i'),pid:a,text:pi.text.slice(0,80),link:pi.link})});S.plOpen='';save();renderPeople();renderUp();var pm=el('plmsg-'+a);if(pm)pm.textContent='added '+lines.length+(lines.length===1?' idea.':' ideas.');return}
+      lines.forEach(function(v){var pi=parseIdea(v);S.ideas.push({id:id('i'),pid:a,text:pi.text.slice(0,80),link:pi.link,price:pi.price})});S.plOpen='';save();renderPeople();renderUp();var pm=el('plmsg-'+a);if(pm)pm.textContent='added '+lines.length+(lines.length===1?' idea.':' ideas.');return}
     if((a=t.getAttribute('data-addb'))){var bi=el('nb-'+a),bv=bi?bi.value.trim():'',bp=pById(a);if(!bv||!bp){if(bi)bi.focus();return}bp.brands=Array.isArray(bp.brands)?bp.brands:[];bp.brands.push(bv.slice(0,40));save();renderPeople();var nb=el('nb-'+a);if(nb)nb.focus();return}
     if(t.hasAttribute('data-delb')){var dp=pById(t.getAttribute('data-p'));if(dp&&Array.isArray(dp.brands)){dp.brands.splice(+t.getAttribute('data-delb'),1);save();renderPeople()}return}
-    if((a=t.getAttribute('data-addi'))){var inp=el('ni-'+a);var v=inp.value.trim();if(!v)return inp.focus();var pi=parseIdea(v);S.ideas.push({id:id('i'),pid:a,text:pi.text.slice(0,80),link:pi.link});save();renderPeople();renderUp();var ni=el('ni-'+a);if(ni)ni.focus();return}
+    if((a=t.getAttribute('data-addi'))){var inp=el('ni-'+a);var v=inp.value.trim();if(!v)return inp.focus();var pi=parseIdea(v);S.ideas.push({id:id('i'),pid:a,text:pi.text.slice(0,80),link:pi.link,price:pi.price});save();renderPeople();renderUp();var ni=el('ni-'+a);if(ni)ni.focus();return}
     if((a=t.getAttribute('data-deli'))){S.ideas=S.ideas.filter(function(x){return x.id!==a});save();renderPeople();renderUp();return}
     if((a=t.getAttribute('data-delp'))){var p=pById(a);if(p&&confirm('remove '+p.name+' and their gifts?')){S.people=S.people.filter(function(x){return x.id!==a});S.gifts=S.gifts.filter(function(x){return x.pid!==a});S.ideas=S.ideas.filter(function(x){return x.pid!==a});S.pview='';S.pedit='';save();render()}return}
     if((a=t.getAttribute('data-hol'))){var h=S.hol[a]||{on:false,for:[]};h.on=!h.on;S.hol[a]=h;save();render();return}
@@ -1086,6 +1100,7 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
   document.addEventListener('input',function(e){
     var t=e.target,f=t.getAttribute('data-f'),pf=t.getAttribute('data-pf');
     if(f){var g=S.gifts.filter(function(x){return x.id===t.getAttribute('data-g')})[0];if(!g)return;g[f]=t.value;save();if(f==='price'||f==='pid'){renderMoney()}renderYear();return}
+    var iff=t.getAttribute('data-if');if(iff){var it=S.ideas.filter(function(x){return x.id===t.getAttribute('data-i')})[0];if(!it)return;it[iff]=iff==='link'?safeUrl(t.value):t.value;if(iff==='link'&&!String(it.text||'').trim()){var nm2=nameFromUrl(it.link);if(nm2){it.text=nm2;var tf=document.querySelector('[data-if=text][data-i="'+it.id+'"]');if(tf)tf.value=nm2}}save();return}
     if(pf){var p=pById(t.getAttribute('data-p'));if(!p)return;p[pf]=t.value;save();if(pf==='bud'){renderMoney()}if(pf==='m'||pf==='d'||pf==='y'||pf==='name'){renderUp();renderYear();renderMoney()}return}
     if(t.id==='ybud'){S.budget[S.year]=t.value;save();renderMoney();var yb=el('ybud');yb.focus();}
   });
