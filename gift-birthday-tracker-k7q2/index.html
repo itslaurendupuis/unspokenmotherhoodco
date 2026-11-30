@@ -562,6 +562,7 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
 .calpill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--t-wrap);color:var(--sageink);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .calpill:hover{filter:brightness(.97)}.calpill svg{flex:none}
 .dsum{display:flex;flex-direction:column;gap:3px;font-size:13.5px;line-height:1.4;font-weight:600;color:var(--ink)}.dsum b{font-weight:800}.dsum small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.addmini{align-self:flex-end;display:inline-flex;align-items:center;min-height:32px;padding:0 4px;border:0;background:none;font:inherit;font-size:13px;font-weight:800;color:var(--berry);cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}.pocc .rows+.addmini{margin-top:-4px}
 </style>
 </head>
 <body>
@@ -1187,7 +1188,7 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
         var gt=gs.filter(inTab);if(pt!=='all'&&!gt.length)return '';shown++;gs=pt==='all'?gs:gt;wr=gs.filter(function(g){return g.status==='wrapped'||g.status==='given'}).length;
         return '<div class="pocc"><button type="button" class="poh" data-view="'+o.key+'" data-vpid="'+p.id+'"><b>'+esc(o.kind==='bday'?'birthday':o.title)+'</b><small>'+MON[o.date.getMonth()]+' '+o.date.getDate()+' · '+(dd===0?'today':'in '+dd+(dd===1?' day':' days'))+'</small><span class="rdy'+(gs.length?(wr===gs.length?' all':''):' none')+'">'+(gs.length?(wr===gs.length?'all wrapped ✓':wr+' of '+gs.length+' wrapped'):'no gifts yet')+'</span></button>'+
           (gs.length?'<div class="rows">'+gs.map(function(g){return giftRow(g,p.id)}).join('')+'</div>':'')+
-          (pt==='all'?'<button type="button" class="addgift" data-view="'+o.key+'" data-vpid="'+p.id+'">+ add a gift</button>':'')+'</div>'}).join('')+(pt!=='all'&&!shown?'<p class="empty" style="margin:0">'+{idea:'nothing left to buy.',bought:'nothing waiting to be wrapped.',wrapped:'nothing wrapped yet.'}[pt]+'</p>':''):'<p class="empty">nothing coming up. add their birthday with edit, or pick them for a holiday in settings.</p>'))+'</div>';
+          (pt==='all'?'<button type="button" class="addmini" data-view="'+o.key+'" data-vpid="'+p.id+'">+ add a gift</button>':'')+'</div>'}).join('')+(pt!=='all'&&!shown?'<p class="empty" style="margin:0">'+{idea:'nothing left to buy.',bought:'nothing waiting to be wrapped.',wrapped:'nothing wrapped yet.'}[pt]+'</p>':''):'<p class="empty">nothing coming up. add their birthday with edit, or pick them for a holiday in settings.</p>'))+'</div>';
     var szk=[['shirt',p.shirt],['pants',p.pants],['shoes',p.shoes],['other',p.other]].filter(function(x){return x[1]}),brk=Array.isArray(p.brands)?p.brands:[];
     h+='<div class="gtk"><div class="gtkh"><h3 class="pgh">good to know</h3><button type="button" class="edit" data-pedit="'+p.id+'">edit</button></div>'+
       '<div class="gtkr"><span class="gtkl">sizes</span>'+(szk.length?'<div class="szs">'+szk.map(function(x){return '<span><small>'+x[0]+'</small>'+esc(x[1])+'</span>'}).join('')+'</div>':'<span class="empty">none yet. tap edit at the top.</span>')+'</div>'+
