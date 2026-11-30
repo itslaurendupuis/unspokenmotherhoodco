@@ -1,4 +1,4 @@
-const C='gift-tracker-v10';
+const C='gift-tracker-v11';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./manifest-everyday.webmanifest','./icon-everyday-192.png','./icon-everyday-512.png','./icon-everyday-180.png'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
