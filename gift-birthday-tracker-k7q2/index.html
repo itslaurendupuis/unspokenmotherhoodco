@@ -563,6 +563,16 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
 .calpill:hover{filter:brightness(.97)}.calpill svg{flex:none}
 .dsum{display:flex;flex-direction:column;gap:3px;font-size:13.5px;line-height:1.4;font-weight:600;color:var(--ink)}.dsum b{font-weight:800}.dsum small{font-size:12.5px;font-weight:600;color:var(--muted)}
 .addmini{align-self:flex-end;display:inline-flex;align-items:center;min-height:32px;padding:0 4px;border:0;background:none;font:inherit;font-size:13px;font-weight:800;color:var(--berry);cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}.pocc .rows+.addmini{margin-top:-4px}
+.dadd{display:flex;justify-content:flex-end}
+.addsolid{min-height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--berry);color:var(--cream);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.idrow{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.idlab{font-family:var(--hand);font-size:19px;font-weight:700;color:var(--berry);line-height:1.1}
+.idscroll{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none}.idscroll::-webkit-scrollbar{display:none}
+.icard{flex:none;width:92px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:0;background:none;padding:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.icimg{position:relative;display:block;width:92px;height:92px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line)}.icimg img{width:100%;height:100%;object-fit:cover;display:block}.icimg .iph svg{width:28px;height:28px}
+.icplus{position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:999px;background:var(--berry);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;font-weight:800}
+.icname{font-size:12.5px;font-weight:800;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.icard small{font-size:12px;font-weight:700;color:var(--muted)}
+.ppanel .budl{font-size:12.5px;font-weight:600;padding-top:10px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -916,8 +926,8 @@ body.t-mono{--berry:#2F2F2F;--sage:#8A8A8A;--petal:#EDEDED;--wb:#CFCFCF;--bg:#D6
     h+='<div class="ppanel">'+(o.pids.length>1?'':'')+
       (lg?'<div class="last">last time you gave: <b class="secret">'+esc(lg.items.join(', '))+'</b> <span class="hand">('+lg.year+')</span></div>':'')+
       (pg.length?'<div class="rows">'+pg.map(function(g){return S.edit===g.id?giftEdit(g,o):giftRow(g)}).join('')+'</div>':'<p class="nogift">no gifts for '+esc(p.name)+' yet.</p>')+
-      (ideas.length?'<div class="idchips"><span>from your ideas:</span>'+ideas.map(function(i){return '<button type="button" class="ichip secret" data-useidea="'+i.id+'" data-key="'+o.key+'">+ '+esc(i.text)+(i.link?' ↗':'')+'</button>'}).join('')+'</div>':'')+
-      '<button type="button" class="addgift" data-addg="'+o.key+'" data-pid="'+S.vp+'">+ add a gift for '+esc(p.name)+'</button>'+
+      '<div class="dadd"><button type="button" class="addsolid" data-addg="'+o.key+'" data-pid="'+S.vp+'">+ add a gift</button></div>'+
+      (ideas.length?'<div class="idrow"><span class="idlab">or pick one of '+esc(p.name)+'\'s ideas</span><div class="idscroll">'+ideas.map(function(i){var cc=pc(p);return '<button type="button" class="icard" data-useidea="'+i.id+'" data-key="'+o.key+'" aria-label="add '+esc(i.text)+'"><span class="icimg">'+(okImg(i)?'<img class="secret" src="'+i.img+'" alt="">':'<span class="iph" style="background:'+cc[1]+';color:'+cc[0]+'">'+GIFTSVG+'</span>')+'<b class="icplus" aria-hidden="true">+</b></span><span class="icname secret">'+esc(i.text)+'</span>'+(num(i.price)?'<small>'+$(num(i.price))+'</small>':'')+'</button>'}).join('')+'</div></div>':'')+
       (num(p.bud)?'<div class="budl">'+budLine(p,o.date.getFullYear())+'</div>':'')+
       '</div>'+
       '<div class="dotkey" style="justify-content:center" aria-label="color key"><span><i class="dot s-idea"></i>to buy</span><span><i class="dot s-bought"></i>bought</span><span><i class="dot s-wrapped"></i>wrapped</span><span><i class="dot s-given"></i>given</span></div>';
