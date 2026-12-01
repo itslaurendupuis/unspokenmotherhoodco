@@ -249,22 +249,27 @@ footer .mark{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:u
 
 /* gift tracker page additions (2026-12-01) */
 .hero .inner{padding-block:36px 44px}
-.phone{background:#241C1F;border-radius:34px;padding:9px;box-shadow:0 18px 40px rgba(47,36,40,.25);max-width:300px;margin:0 auto;position:relative}
+.phone{background:#241C1F;border-radius:34px;padding:9px;box-shadow:0 18px 40px rgba(47,36,40,.25);max-width:300px;margin:0 auto;position:relative;padding-top:30px}
 .phone img{display:block;width:100%;height:auto;border-radius:26px;aspect-ratio:1170/2532;object-fit:cover;object-position:top;background:var(--card)}
-.phone::after{content:"";position:absolute;top:16px;left:50%;width:30%;height:16px;margin-left:-15%;border-radius:99px;background:#241C1F}
+.phone::after{content:"";position:absolute;top:9px;left:50%;width:30%;height:13px;margin-left:-15%;border-radius:99px;background:#241C1F}
 .tourgrid{display:grid;gap:22px;align-items:center}
 @media (min-width:760px){.tourgrid{grid-template-columns:300px minmax(0,1fr);gap:36px}}
-.tourgrid .phone img{aspect-ratio:1170/2000}
 .tt h3{margin:0;font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
 .tt h3 .hand{display:block;font-size:24px;color:var(--berryink);letter-spacing:0;margin-top:4px;font-weight:700}
 .tt .ticks{margin-top:14px}
 .looks6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media (min-width:560px){.looks6{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.looks6 div{background:var(--card);border-radius:6px;padding:12px 6px 10px;display:grid;justify-items:center;gap:6px;font-size:13.5px;font-weight:800;text-align:center}
+.looks6 button{background:var(--card);border-radius:6px;padding:12px 6px 10px;display:grid;justify-items:center;gap:6px;font-size:13.5px;font-weight:800;text-align:center}
 .looks6 img{width:64px;height:64px;border-radius:15px;box-shadow:0 4px 10px rgba(47,36,40,.15)}
 .lookpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;max-width:520px;margin-left:auto;margin-right:auto}
-.lookpair .phone{border-radius:26px;padding:7px}.lookpair .phone img{border-radius:20px;aspect-ratio:1170/1900}
-.lookpair .phone::after{top:12px;height:12px}
+.lookpair .phone{border-radius:26px;padding:22px 7px 7px}.lookpair .phone img{border-radius:20px}
+.lookpair .phone::after{top:7px;height:9px}
+.phone video{display:block;width:100%;height:auto;aspect-ratio:780/1688;border-radius:26px;object-fit:cover;background:var(--card)}
+.vid .heroph{max-width:270px}
+.vid .watch{margin:12px 0 0;text-align:center;font-family:var(--hand);font-size:24px;font-weight:700;color:var(--berry)}
+.looks6 button{font:inherit;border:2px solid transparent;cursor:pointer;color:var(--ink)}
+.looks6 button[aria-pressed="true"]{border-color:var(--ink)}
+.looks6 button:focus-visible{outline:3px solid var(--berryink);outline-offset:2px}
 .lookpair p{margin:6px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
 </style>
 </head>
@@ -284,8 +289,9 @@ footer .mark{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:u
     <p class="fine">buy once, use every year · secure checkout by Stripe</p>
   </div>
   <div class="vid">
-    <video src="/gift-birthday-tracker/img/tour.mp4" poster="/gift-birthday-tracker/img/poster.jpg" autoplay muted loop playsinline aria-label="A short video tapping through the gift tracker"></video>
+    <div class="phone heroph"><video src="/gift-birthday-tracker/img/use.mp4" poster="/gift-birthday-tracker/img/use-poster.jpg" autoplay muted loop playsinline aria-label="A screen recording of someone using the gift tracker on a phone"></video></div>
     <div class="sticker" aria-hidden="true"><span><b>$5.99</b><span>buy once</span></span></div>
+    <p class="watch">watch it in use</p>
   </div>
 </div></header>
 <div class="ticker" aria-hidden="true"><div class="track">
@@ -313,11 +319,11 @@ footer .mark{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:u
 
 <section><div class="inner">
   <div class="h2row"><h2>pick your look</h2><span class="hand">six of them</span></div>
-  <p class="sub">pick one when you start and change it any time. your app icon matches the look you pick.</p>
-  <div class="looks6"><div><img src="/gift-birthday-tracker/img/icon-everyday.png" alt="" width="64" height="64">Everyday</div><div><img src="/gift-birthday-tracker/img/icon-christmas.png" alt="" width="64" height="64">Christmas</div><div><img src="/gift-birthday-tracker/img/icon-garden.png" alt="" width="64" height="64">Garden</div><div><img src="/gift-birthday-tracker/img/icon-espresso.png" alt="" width="64" height="64">Espresso</div><div><img src="/gift-birthday-tracker/img/icon-periwinkle.png" alt="" width="64" height="64">Periwinkle</div><div><img src="/gift-birthday-tracker/img/icon-monochrome.png" alt="" width="64" height="64">Monochrome</div></div>
-  <div class="lookpair">
-    <div><div class="phone"><img src="/gift-birthday-tracker/img/s-01-home-top.jpg" alt="The tracker home page in the everyday look" width="600" height="1298"></div><p>everyday</p></div>
-    <div><div class="phone"><img src="/gift-birthday-tracker/img/s-20-home-xmas.jpg" alt="The tracker home page in the Christmas look" width="600" height="1298"></div><p>christmas</p></div>
+  <p class="sub">tap a look to see it. pick one when you start and change it any time, and your app icon matches.</p>
+  <div class="looks6"><button type="button" aria-pressed="true" data-look="everyday"><img src="/gift-birthday-tracker/img/icon-everyday.png" alt="" width="64" height="64">Everyday</button><button type="button" aria-pressed="false" data-look="christmas"><img src="/gift-birthday-tracker/img/icon-christmas.png" alt="" width="64" height="64">Christmas</button><button type="button" aria-pressed="false" data-look="garden"><img src="/gift-birthday-tracker/img/icon-garden.png" alt="" width="64" height="64">Garden</button><button type="button" aria-pressed="false" data-look="espresso"><img src="/gift-birthday-tracker/img/icon-espresso.png" alt="" width="64" height="64">Espresso</button><button type="button" aria-pressed="false" data-look="periwinkle"><img src="/gift-birthday-tracker/img/icon-periwinkle.png" alt="" width="64" height="64">Periwinkle</button><button type="button" aria-pressed="false" data-look="monochrome"><img src="/gift-birthday-tracker/img/icon-monochrome.png" alt="" width="64" height="64">Monochrome</button></div>
+  <div class="lookpair" aria-live="polite">
+    <div><div class="phone"><img id="lkhome" src="/gift-birthday-tracker/img/look-everyday-home.jpg" alt="The tracker home page in the Everyday look" width="600" height="1298"></div><p>home</p></div>
+    <div><div class="phone"><img id="lkperson" src="/gift-birthday-tracker/img/look-everyday-person.jpg" alt="A person's page in the Everyday look" width="600" height="1298"></div><p>a person's page</p></div>
   </div>
 </div></section>
 
@@ -377,6 +383,9 @@ const gm=document.getElementById('gmain');document.querySelectorAll('.thumbs but
 const st=document.getElementById('sticky'),hero=document.querySelector('.hero'),buy=document.getElementById('buy');
 function sb(){const h=hero.getBoundingClientRect().bottom<0,b=buy.getBoundingClientRect();st.classList.toggle('show',h&&!(b.top<innerHeight&&b.bottom>0));}
 addEventListener('scroll',sb,{passive:true});sb();
+const lkh=document.getElementById('lkhome'),lkp=document.getElementById('lkperson'),lb=[...document.querySelectorAll('.looks6 button')];
+lb.forEach(b=>{const k=b.dataset.look,n=b.textContent.trim();[new Image(),new Image()].forEach((im,i)=>im.src='/gift-birthday-tracker/img/look-'+k+(i?'-person':'-home')+'.jpg');
+ b.addEventListener('click',()=>{lkh.src='/gift-birthday-tracker/img/look-'+k+'-home.jpg';lkh.alt='The tracker home page in the '+n+' look';lkp.src='/gift-birthday-tracker/img/look-'+k+'-person.jpg';lkp.alt="A person's page in the "+n+' look';lb.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));});});
 </script>
 </body>
 </html>
