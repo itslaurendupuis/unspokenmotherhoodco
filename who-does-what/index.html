@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>who does what: the mental load app for couples · unspoken motherhood co</title>
+<meta name="description" content="who does what is a mental load app for the two of you. you each sort 36 house jobs, see your split, hand off whole jobs and check in once a week. iPhone + Android, $5.99.">
+<link rel="canonical" href="https://unspokenmotherhoodco.com/who-does-what/">
+<meta property="og:title" content="who does what: the mental load app for couples">
+<meta property="og:description" content="you each sort 36 house jobs, see your split and hand off whole jobs. $5.99 for both of you.">
+<meta property="og:image" content="https://unspokenmotherhoodco.com/who-does-what/img/main.jpg">
+<meta property="og:url" content="https://unspokenmotherhoodco.com/who-does-what/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Caveat:wght@600;700&display=swap">
+<style>
+/* layout: the unspoken site's own look (same tokens, Inter Tight + Caveat), one long phone-first column.
+   dark hero with the planner video, a page tour inside an iPad frame, a low-battery band, the style picker as the buy box. */
+:root{
+  --vanilla:#F2EEE9; --card:#FBF8F4; --blush:#E3E8EB; --berry:#E2BE92; --berryink:#7A4E20; --fern:#4F6B5A;
+  --ink:#26282B; --night:#1B2830; --muted:#4F5559; --line:#D6D2CA; --petal:#E3E8EB; --draft:#FFF3CF;
+  --sans:'Inter Tight','Helvetica Neue',Arial,sans-serif; --hand:Caveat,'Bradley Hand',cursive;
+  --deep:#2E4A5A; color-scheme:light;
+}
+/* each planner style re-colors the page accents (logo stays unspoken berry) */
+
+/* style chooser (top) */
+.lookbar{padding-bottom:18px}
+.lookbar p{margin:0 0 8px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+/* swipe rows: one line of tiles, swipe sideways, next tile peeks */
+.looks,.styles{position:relative;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 4px;overscroll-behavior-x:contain}
+.looks::-webkit-scrollbar,.styles::-webkit-scrollbar{display:none}
+.looks>.opt,.styles>.opt{flex:0 0 auto;scroll-snap-align:start}
+.looks{max-width:760px;margin:0 auto}
+.looks>.opt{width:38%}
+.styles>.opt{width:40%}
+@media (min-width:560px){.looks>.opt{width:28%}}
+@media (min-width:760px){.looks>.opt{width:calc((100% - 56px)/8)}.styles>.opt{width:31%}}
+.swipehint{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+@media (min-width:760px){.lookbar .swipehint{display:none}}
+.looks .opt label{padding:6px 6px 10px;gap:6px}
+.looks img{display:block;width:100%;height:auto;aspect-ratio:2360/1640;object-fit:cover;border-radius:3px}
+
+/* brand board */
+.board{background:var(--card);border-radius:6px;padding:18px;display:grid;gap:18px}
+@media (min-width:760px){.board{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding:22px;gap:22px}}
+.board .cov{display:block;width:100%;height:auto;aspect-ratio:2360/1640;object-fit:cover;border-radius:4px;box-shadow:0 10px 24px rgba(38,40,43,.16)}
+.bl{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.morecov{display:none}
+@media (min-width:760px){.morecov{display:block;margin-top:18px}.morecov div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.morecov img{display:block;width:100%;height:auto;aspect-ratio:2360/1640;object-fit:cover;border-radius:4px;box-shadow:0 6px 14px rgba(38,40,43,.12)}}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.swatches div{display:grid;gap:4px;font-size:11.5px;font-weight:700;line-height:1.2;color:var(--muted)}
+.swatches i{display:block;aspect-ratio:1;border-radius:4px;border:1px solid rgba(38,40,43,.14)}
+.fonts{display:grid;gap:10px}
+.fonts div{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:8px}
+.fonts .smp{font-size:26px;line-height:1.15;color:var(--ink);overflow-wrap:anywhere}
+.fonts small{font-size:12.5px;color:var(--muted);font-weight:600}
+.stickers{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;padding:14px 8px 4px;border-top:1px solid var(--line)}
+.stickers img{display:block;height:auto;max-height:62px;max-width:150px;width:auto}
+.stickers img.tall{max-height:80px}
+.board .note{grid-column:1/-1;margin:0;font-size:14.5px;color:var(--muted);text-align:center}
+*{box-sizing:border-box}
+html,body{background:var(--vanilla);color:var(--ink)}
+body{font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--berryink)}
+:focus-visible{outline:3px solid var(--berryink);outline-offset:2px}
+.hand{font-family:var(--hand);font-weight:700}
+.inner{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.draftbar{background:var(--draft);color:var(--ink);font-size:13px;font-weight:700;text-align:center;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* top */
+.top{display:flex;flex-direction:column;align-items:center;gap:10px;padding-block:22px 18px}
+.top a.logo-link{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--ink)}
+.logo{font-size:30px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.logo-sub{font-size:20px;color:#8A5A66;line-height:1}
+.nav{display:flex;gap:18px;font-size:14px;font-weight:700}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* hero */
+.hero{background:var(--deep);color:var(--card)}
+.hero .inner{padding-block:36px 40px;display:grid;gap:26px;align-items:center}
+@media (min-width:760px){.hero .inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--berry)}
+.hero h1{margin:8px 0 0;font-size:clamp(46px,11vw,64px);font-weight:900;letter-spacing:-.045em;line-height:.9;text-wrap:balance}
+.hero h1 .hand{display:block;margin-top:8px;font-size:clamp(30px,7vw,40px);letter-spacing:0;line-height:1;color:var(--berry)}
+.hero p{margin:16px 0 0;font-size:17px;line-height:1.45;color:var(--blush);max-width:36ch}
+.herobtns{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.hyear{display:inline-flex;gap:4px;padding:4px;margin-top:22px;border-radius:999px;background:rgba(255,255,255,.12)}
+.hyear input{position:absolute;opacity:0;pointer-events:none}
+.hyear label{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:800;color:var(--card);cursor:pointer}
+.hyear input:checked+label{background:var(--card);color:var(--ink)}
+.hyear input:focus-visible+label{outline:3px solid var(--berry);outline-offset:2px}
+.seeall{color:var(--card);font-weight:700;font-size:14.5px;text-underline-offset:4px}
+.lookbuy{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;padding-top:4px}
+.lookbuy a.more{font-size:14px;font-weight:700}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-family:inherit;font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer}
+.pill.berry{background:var(--berry);color:var(--ink)}
+.pill.solid{background:var(--berryink);color:var(--card)}
+.pill.line{background:transparent;border:2px solid var(--ink);color:var(--ink);min-height:46px}
+.hero .fine{margin-top:12px;font-size:13px;color:var(--berry)}
+.vid{position:relative;max-width:420px;width:100%;justify-self:center}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:6px;background:var(--night)}
+.sticker{position:absolute;right:-6px;top:-18px;width:104px;height:104px;border-radius:50%;background:var(--berry);color:var(--ink);display:grid;place-items:center;text-align:center;transform:rotate(9deg);line-height:1;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.sticker b{display:block;font-size:30px;font-weight:900;letter-spacing:-.04em}
+.sticker span{display:block;font-family:var(--hand);font-size:19px;margin-top:2px}
+
+/* ticker */
+.ticker{overflow:hidden;background:var(--berry);color:var(--ink)}
+.ticker .track{display:flex;width:max-content;animation:tick 40s linear infinite}
+.ticker span{white-space:nowrap;padding:9px 0;font-family:var(--hand);font-weight:700;font-size:21px}
+.ticker span::after{content:"\2713";margin:0 18px;color:var(--berryink)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}}
+
+section{padding-block:52px 4px}
+h2{margin:0;font-size:clamp(30px,7vw,40px);font-weight:900;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+.h2row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.h2row .hand{font-size:clamp(24px,5.5vw,30px);color:var(--berryink);line-height:1}
+.sub{margin:0 0 18px;color:var(--muted);font-size:16px;max-width:56ch}
+
+/* if you've ever */
+.ifever{background:var(--card);border-radius:6px;padding:24px 22px;display:grid;gap:12px;font-size:18px;line-height:1.45}
+.ifever p{margin:0}
+.ifever .end{font-weight:800}
+
+/* tour */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px;margin:0 -2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-size:14px;font-weight:800;padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.ipad{background:var(--night);border-radius:22px;padding:12px;box-shadow:0 18px 40px rgba(38,40,43,.22)}
+.ipad img{display:block;width:100%;height:auto;aspect-ratio:2360/1640;object-fit:cover;border-radius:10px;background:var(--card)}
+.tourtext{display:grid;gap:10px;margin-top:20px}
+@media (min-width:760px){.tourtext{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}}
+.tourtext h3{margin:0;font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.tourtext h3 .hand{display:block;font-size:24px;color:var(--berryink);letter-spacing:0;margin-top:4px;font-weight:700}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ticks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:15.5px}
+.ticks li::before{content:"\2713";color:var(--berryink);font-size:18px;line-height:1.3}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.minis figure{margin:0;display:grid;gap:4px}
+.minis img{display:block;width:100%;height:auto;aspect-ratio:1400/973;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.minis figcaption{font-size:12.5px;font-weight:700;color:var(--muted)}
+
+/* low battery band */
+.low{background:var(--night);color:var(--card);margin-top:52px}
+.low .inner{padding-block:48px;display:grid;gap:26px;align-items:center}
+@media (min-width:760px){.low .inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.low h2 .hand{display:block;color:var(--berry);font-size:.8em;letter-spacing:0;margin-top:6px}
+.low p{margin:14px 0 0;color:var(--blush);font-size:16.5px}
+.low img{display:block;width:100%;height:auto;border-radius:6px}
+.nope{display:grid;gap:8px;margin-top:20px}
+.nope p{margin:0;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-weight:700;color:var(--card)}
+.nope span{color:var(--berry);font-weight:900;text-align:center}
+.quotes{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.quotes span{font-family:var(--hand);font-size:20px;line-height:1.1;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--berry)}
+
+/* everything inside */
+.gets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.gets{grid-template-columns:1fr}}
+.get{background:var(--card);border-radius:6px;padding:16px 16px 14px;display:grid;gap:4px;align-content:start}
+.get b{font-size:17px;font-weight:900;letter-spacing:-.02em}
+.get p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.45}
+
+/* stickers + covers */
+.sc{display:grid;gap:14px}
+@media (min-width:760px){.sc{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.sc .ipad{padding:10px;border-radius:18px}
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start}
+.covers img{display:block;width:100%;height:auto;aspect-ratio:2360/1640;object-fit:cover;border-radius:4px}
+.covers p{grid-column:1/-1;margin:2px 0 0;font-size:14.5px;color:var(--muted)}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.counts div{background:var(--card);border-radius:6px;padding:12px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.counts b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* dated vs undated */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.two div{background:var(--card);border-radius:6px;padding:18px;display:grid;gap:6px;align-content:start}
+.two b{font-size:22px;font-weight:900;letter-spacing:-.03em}
+.two p{margin:0;font-size:15px;color:var(--muted)}
+.two .hand{font-size:22px;color:var(--berryink);line-height:1}
+
+/* buy */
+.buy{background:var(--blush);margin-top:52px}
+.buy .inner{padding-block:44px 48px}
+.buygrid{display:grid;gap:22px;align-items:start}
+@media (min-width:760px){.buygrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gallery{display:grid;gap:8px}
+.main{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px;background:var(--card)}
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:4px;background:none;cursor:pointer;overflow:hidden}
+.thumbs button[aria-pressed="true"]{border-color:var(--berryink)}
+.thumbs img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.picker{display:grid;gap:18px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.years{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;padding:12px 6px 10px;border-radius:6px;background:var(--card);border:2px solid transparent;cursor:pointer;text-align:center;font-size:13.5px;font-weight:800;line-height:1.15}
+.opt label small{font-weight:500;color:var(--muted);font-size:12px}
+.opt input:checked+label{border-color:var(--ink)}
+.opt input:focus-visible+label{outline:3px solid var(--berryink);outline-offset:2px}
+.sw{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(38,40,43,.2);overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.years .opt label{align-items:flex-start;text-align:left;padding:12px 14px;gap:2px;font-size:16px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font-size:40px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.price span{font-size:14px;color:var(--muted);font-weight:700}
+.buybtn{width:100%;min-height:56px;font-size:16px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--card)}
+.buy .fine{margin:0;font-size:13px;color:var(--muted)}
+
+/* how + need */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{background:var(--card);border-radius:6px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-size:13px;font-weight:800}
+.steps b{display:block}
+.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.need{grid-template-columns:1fr}}
+.need div{background:var(--card);border-radius:6px;padding:16px 14px;display:grid;justify-items:center;gap:8px;text-align:center;font-weight:700;line-height:1.3}
+.need div small{font-weight:500;color:var(--muted);font-size:13px}
+.need .ic{width:46px;height:46px;border-radius:50%;background:var(--berry);display:grid;place-items:center}
+.need svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* faq */
+details{background:var(--card);border-radius:6px;padding:14px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:800;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +";color:var(--berryink)}
+details[open] summary::after{content:" \2212"}
+details p{margin:8px 0 0;color:#3E3035}
+
+.endbuy{display:grid;justify-items:center;gap:8px;text-align:center;margin-top:26px}
+.endbuy .fine{margin:0;font-size:13px;color:var(--muted)}
+footer{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-block:44px 120px}
+footer .ig{font-size:15px;font-weight:800;text-decoration:none}
+footer .mark{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+
+/* sticky bar (phones) */
+.stickybuy{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--card);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 10px 24px rgba(28,21,23,.3);text-decoration:none;transform:translateY(160%);transition:transform .25s ease}
+.stickybuy.show{transform:none}
+.stickybuy span{font-weight:800;font-size:14.5px}
+.stickybuy b{background:var(--berry);color:var(--ink);border-radius:999px;padding:11px 16px;font-size:14px;white-space:nowrap}
+@media (min-width:760px){.stickybuy{left:0;right:0;margin:0 auto;width:440px}}
+@media (prefers-reduced-motion:reduce){.stickybuy{transition:none}}
+@media (prefers-reduced-motion:no-preference){.pill{transition:transform .15s}.pill:active{transform:scale(.97)}}
+
+/* gift tracker page additions (2026-12-01) */
+.hero .inner{padding-block:36px 44px}
+.phone{background:#1F2A31;border-radius:34px;padding:9px;box-shadow:0 18px 40px rgba(38,40,43,.25);max-width:300px;margin:0 auto;position:relative;padding-top:30px}
+.phone img{display:block;width:100%;height:auto;border-radius:26px;aspect-ratio:1170/2532;object-fit:cover;object-position:top;background:var(--card)}
+.phone::after{content:"";position:absolute;top:9px;left:50%;width:30%;height:13px;margin-left:-15%;border-radius:99px;background:#1F2A31}
+.tourgrid{display:grid;gap:22px;align-items:center}
+@media (min-width:760px){.tourgrid{grid-template-columns:300px minmax(0,1fr);gap:36px}}
+.tt h3{margin:0;font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.tt h3 .hand{display:block;font-size:24px;color:var(--berryink);letter-spacing:0;margin-top:4px;font-weight:700}
+.tt .ticks{margin-top:14px}
+.looks6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (min-width:560px){.looks6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.looks6 button{background:var(--card);border-radius:6px;padding:12px 6px 10px;display:grid;justify-items:center;gap:6px;font-size:13.5px;font-weight:800;text-align:center}
+.looks6 img{width:64px;height:64px;border-radius:15px;box-shadow:0 4px 10px rgba(38,40,43,.15)}
+.lookpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;max-width:520px;margin-left:auto;margin-right:auto}
+.lookpair .phone{border-radius:26px;padding:22px 7px 7px}.lookpair .phone img{border-radius:20px}
+.lookpair .phone::after{top:7px;height:9px}
+.phone video{display:block;width:100%;height:auto;aspect-ratio:780/1688;border-radius:26px;object-fit:cover;background:var(--card)}
+.vid .heroph{max-width:270px}
+.vid .watch{margin:12px 0 0;text-align:center;font-family:var(--hand);font-size:24px;font-weight:700;color:var(--berry)}
+.looks6 button{font:inherit;border:2px solid transparent;cursor:pointer;color:var(--ink)}
+.looks6 button[aria-pressed="true"]{border-color:var(--ink)}
+.looks6 button:focus-visible{outline:3px solid var(--berryink);outline-offset:2px}
+.lookpair p{margin:6px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="inner top">
+  <a class="logo-link" href="/"><span class="logo">unspoken</span><span class="logo-sub hand">motherhood co</span></a>
+  <nav class="nav" aria-label="Site"><a href="/#free">free stuff</a><a href="/planners/">planners</a><a href="/gift-birthday-tracker/">gift tracker</a><a href="/who-does-what/" aria-current="page">who does what</a></nav>
+</div>
+
+<header class="hero"><div class="inner">
+  <div>
+    <span class="kicker">an app for both of your phones · iPhone + Android</span>
+    <h1>who does what <span class="hand">the mental load app for the two of you</span></h1>
+    <p>you each sort 36 house jobs on your own phone. then you see your split, settle the jobs you see differently, and hand off whole jobs, the remembering part too.</p>
+    <div class="herobtns"><a class="pill berry buylink" href="https://buy.stripe.com/00weVe0Bycmvgxb3X07Vm01">get who does what · $5.99</a><a class="seeall" href="#tour">see inside first ↓</a></div>
+    <p class="fine">one purchase for both of you · secure checkout by Stripe</p>
+  </div>
+  <div class="vid">
+    <div class="phone heroph"><video src="/who-does-what/img/use.mp4" poster="/who-does-what/img/use-poster.jpg" autoplay muted loop playsinline aria-label="A screen recording of a couple's split, hand-offs and check-in in the who does what app"></video></div>
+    <div class="sticker" aria-hidden="true"><span><b>$5.99</b><span>for both of you</span></span></div>
+    <p class="watch">watch it in use</p>
+  </div>
+</div></header>
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>36 house jobs</span><span>sorted by both of you</span><span>the remembering part too</span><span>hand off whole jobs</span><span>10 minutes a week</span><span>no account</span><span>works without wifi</span>
+  <span>36 house jobs</span><span>sorted by both of you</span><span>the remembering part too</span><span>hand off whole jobs</span><span>10 minutes a week</span><span>no account</span><span>works without wifi</span>
+</div></div>
+
+<section><div class="inner">
+  <div class="ifever">
+    <p>if you've ever been asked "just tell me what you need help with"…</p>
+    <p>if the dishes got done but you were still the one who noticed the sink was full…</p>
+    <p>if the dentist, the party gift and the field trip form only happen because you remembered them…</p>
+    <p>if you've tried to explain the mental load and it turned into a fight…</p>
+    <p class="end">who does what puts all of it on a list you can both see.</p>
+  </div>
+</div></section>
+
+<section id="tour"><div class="inner">
+  <div class="h2row"><h2>take a look inside</h2><span class="hand">tap through it</span></div>
+  <div class="tabs" role="tablist" aria-label="Pages in the app"><button type="button" role="tab" aria-selected="true" data-i="0">you each sort</button><button type="button" role="tab" aria-selected="false" data-i="1">see your split</button><button type="button" role="tab" aria-selected="false" data-i="2">settle the differences</button><button type="button" role="tab" aria-selected="false" data-i="3">the whole job</button><button type="button" role="tab" aria-selected="false" data-i="4">hand off whole jobs</button><button type="button" role="tab" aria-selected="false" data-i="5">10 minutes a week</button><button type="button" role="tab" aria-selected="false" data-i="6">the check-in</button><button type="button" role="tab" aria-selected="false" data-i="7">two phones</button><button type="button" role="tab" aria-selected="false" data-i="8">watch it change</button></div>
+  <div class="tourgrid">
+    <div class="phone"><img id="tourimg" src="/who-does-what/img/s-sort.jpg" alt="" width="600" height="1298"></div>
+    <div class="tt" id="tourtext"></div>
+  </div>
+</div></section>
+
+<section><div class="inner">
+  <div class="h2row"><h2>pick your look</h2><span class="hand">six of them</span></div>
+  <p class="sub">tap a look to see it. you each pick your own on your phone and can change it any time, and the app icon matches.</p>
+  <div class="looks6"><button type="button" aria-pressed="true" data-look="everyday"><img src="/who-does-what/img/icon-everyday.png" alt="" width="64" height="64">Everyday</button><button type="button" aria-pressed="false" data-look="navy"><img src="/who-does-what/img/icon-navy.png" alt="" width="64" height="64">Navy</button><button type="button" aria-pressed="false" data-look="forest"><img src="/who-does-what/img/icon-forest.png" alt="" width="64" height="64">Forest</button><button type="button" aria-pressed="false" data-look="espresso"><img src="/who-does-what/img/icon-espresso.png" alt="" width="64" height="64">Espresso</button><button type="button" aria-pressed="false" data-look="monochrome"><img src="/who-does-what/img/icon-monochrome.png" alt="" width="64" height="64">Monochrome</button><button type="button" aria-pressed="false" data-look="christmas"><img src="/who-does-what/img/icon-christmas.png" alt="" width="64" height="64">Christmas</button></div>
+  <div class="lookpair" aria-live="polite">
+    <div><div class="phone"><img id="lkhome" src="/who-does-what/img/look-everyday-home.jpg" alt="The who does what home page in the Everyday look" width="600" height="1298"></div><p>your split</p></div>
+    <div><div class="phone"><img id="lkperson" src="/who-does-what/img/look-everyday-hand.jpg" alt="The hand off page in the Everyday look" width="600" height="1298"></div><p>hand off</p></div>
+  </div>
+</div></section>
+
+<section><div class="inner">
+  <div class="h2row"><h2>everything inside</h2></div>
+  <div class="gets"><div class="get"><b>36 house jobs, ready to go</b><p>Food, house, kids, school, money + plans and people, with every part of each job written out.</p></div><div class="get"><b>Add your own jobs</b><p>Anything your house has that the list doesn't, like the dog or the pool.</p></div><div class="get"><b>Your split, in one ring</b><p>It counts both of your answers, with a gray slice for the jobs you still need to talk about.</p></div><div class="get"><b>A talk-about list</b><p>The jobs you each answered differently, so you can settle them one at a time.</p></div><div class="get"><b>Whole-job hand-offs</b><p>Up to 3 at a time, and the remembering part goes with the job.</p></div><div class="get"><b>A weekly check-in</b><p>10 minutes on the day you pick, one card at a time.</p></div><div class="get"><b>Progress over time</b><p>Your split after every check-in, so you can see it moving.</p></div><div class="get"><b>A picture to share</b><p>Your split with no names on it, for your story or the group chat.</p></div><div class="get"><b>Two phones, no account</b><p>You send a file to each other and your answers come together.</p></div><div class="get"><b>Six looks</b><p>Each one comes with its own matching app icon.</p></div><div class="get"><b>Works without wifi</b><p>After the first time you open it.</p></div><div class="get"><b>Backups</b><p>Save one any time and bring it back on a new phone.</p></div></div>
+</div></section>
+
+<section id="buy" class="buy"><div class="inner">
+  <div class="buygrid">
+    <div class="gallery">
+      <img class="main" id="gmain" src="/who-does-what/img/main.jpg" alt="The who does what app on two phones" width="1200" height="1200">
+      <div class="thumbs"><button type="button" aria-pressed="true" data-src="/who-does-what/img/main.jpg"><img src="/who-does-what/img/main.jpg" alt="" width="200" height="200"></button><button type="button" aria-pressed="false" data-src="/who-does-what/img/g-sort.jpg"><img src="/who-does-what/img/g-sort.jpg" alt="" width="200" height="200"></button><button type="button" aria-pressed="false" data-src="/who-does-what/img/g-talk.jpg"><img src="/who-does-what/img/g-talk.jpg" alt="" width="200" height="200"></button><button type="button" aria-pressed="false" data-src="/who-does-what/img/g-hand.jpg"><img src="/who-does-what/img/g-hand.jpg" alt="" width="200" height="200"></button><button type="button" aria-pressed="false" data-src="/who-does-what/img/g-check.jpg"><img src="/who-does-what/img/g-check.jpg" alt="" width="200" height="200"></button></div>
+    </div>
+    <div class="picker">
+      <div><h2>who does what</h2><p class="sub" style="margin:10px 0 0">the mental load app for the two of you.</p></div>
+      <div class="price"><b>$5.99</b><span>one purchase, both of your phones</span></div>
+      <a class="pill solid buybtn buylink" href="https://buy.stripe.com/00weVe0Bycmvgxb3X07Vm01">get who does what · $5.99</a>
+      <div class="facts"><span>iPhone + Android</span><span>both phones</span><span>no app store</span><span>no account</span><span>works without wifi</span><span>6 looks</span></div>
+      <p class="fine">secure checkout by Stripe. right after you pay you get your private link, a QR code and a PDF with the setup steps.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="inner">
+  <div class="h2row"><h2>how you get it</h2></div>
+  <ol class="steps">
+    <li><span><b>pay with Stripe</b>a quick, secure checkout.</span></li>
+    <li><span><b>get your link right away</b>you land on a page with your private link, a QR code and a PDF to save.</span></li>
+    <li><span><b>open it on both phones</b>add it to each home screen and it opens like an app from then on, even without wifi.</span></li>
+    <li><span><b>sort your jobs</b>you each answer on your own, then send your answers to each other.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="inner">
+  <div class="h2row"><h2>still deciding?</h2></div>
+  <details><summary>Can my husband use it on his phone?</summary><p>Yes. One purchase covers both of you. He opens the same link on his phone, and you send your answers to each other from the app.</p></details><details><summary>Is it an app?</summary><p>It works like one. You open your link, add it to your home screen, and it opens with one tap. There's no app store.</p></details><details><summary>Does it work on our phones?</summary><p>Yes, on iPhone in Safari and on Android in Chrome. One of you can have an iPhone and the other an Android.</p></details><details><summary>Can my partner see my answers while I sort?</summary><p>No. You each sort on your own phone, and you only see each other's answers after you send them.</p></details><details><summary>Is it private?</summary><p>Yes. Your answers stay on your phones. There's no account, and nothing is sent anywhere unless you send it to each other.</p></details><details><summary>What if a job doesn't fit our house?</summary><p>Tap "we don't have this one" and it drops off. You can also add your own jobs and change the parts of any job.</p></details><details><summary>Do we need wifi?</summary><p>Only the first time you open it. After that it works anywhere.</p></details><details><summary>What if we get new phones?</summary><p>Save a backup in settings, then bring it back on the new phone.</p></details><details><summary>Is it a printable?</summary><p>No. It's interactive, so you tap and type. The PDF you get only has your link and the setup steps.</p></details>
+  <div class="endbuy"><a class="pill solid buylink" href="https://buy.stripe.com/00weVe0Bycmvgxb3X07Vm01">get who does what · $5.99</a><p class="fine">questions? message me on Instagram <a href="https://www.instagram.com/unspokenmotherhoodco/">@unspokenmotherhoodco</a></p></div>
+</div></section>
+
+<footer class="inner">
+  <a class="ig" href="https://www.instagram.com/unspokenmotherhoodco/">@unspokenmotherhoodco</a>
+  <span class="mark">unspoken motherhood co</span>
+</footer>
+
+<a class="stickybuy buylink" id="sticky" href="https://buy.stripe.com/00weVe0Bycmvgxb3X07Vm01"><span>who does what</span><b>get it · $5.99</b></a>
+
+<script>
+const T=[{"img": "s-sort", "t": "you each sort", "h": "you each sort, on your own", "s": "no peeking", "li": ["36 house jobs in 6 groups, one at a time", "for each one you tap me, both of us, or your partner's name", "tap \"we don't have this one\" and it drops off your list"]}, {"img": "s-home", "t": "see your split", "h": "see your split", "s": "who carries what right now", "li": ["a ring shows the split from both of your answers", "see what each of you thinks, side by side", "jobs you answered differently go on a talk-about list"]}, {"img": "s-talk", "t": "settle the differences", "h": "you each said something different", "s": "tap one and settle it", "li": ["the talk-about list shows what each of you said", "tap a job and pick who owns it from now on", "the ring updates as you go"]}, {"img": "s-job", "t": "the whole job", "h": "every part of the job", "s": "including the remembering", "li": ["each job lists its parts, like planning the week and checking what you already have", "add or remove parts so it matches your house", "pick who owns all of it from now on"]}, {"img": "s-hand", "t": "hand off whole jobs", "h": "hand off whole jobs", "s": "start to finish", "li": ["hand off up to 3 jobs at a time", "tick off the parts as they get done that week", "after 2 check-ins in a row where it held, it's theirs for good"]}, {"img": "s-check", "t": "10 minutes a week", "h": "10 minutes, once a week", "s": "same day, same time", "li": ["pick your check-in day in settings", "talk through each hand-off, what's coming up this week, and one thing you noticed the other one did", "past check-ins stay saved"]}, {"img": "s-ci", "t": "the check-in", "h": "the check-in", "s": "one card at a time", "li": ["did they own all of it this week? yes, it came back halfway, or it didn't come up", "a progress bar shows how many cards are left", "finish later if someone needs you"]}, {"img": "s-two", "t": "two phones", "h": "use it on two phones", "s": "no account needed", "li": ["send your answers to your partner as a file", "they open it in their app and both phones come together", "send them again after every check-in"]}, {"img": "s-share", "t": "watch it change", "h": "watch it change", "s": "after every check-in", "li": ["a bar for each check-in shows your split moving", "save a picture of your split for your story or group chat", "no names on it, ever"]}];
+const P='/who-does-what/img/';
+const img=document.getElementById('tourimg'),tt=document.getElementById('tourtext'),tabs=[...document.querySelectorAll('.tabs button')];
+function show(i){const t=T[i];img.src=P+t.img+'.jpg';img.alt=t.h;
+ tt.innerHTML='<h3>'+t.h+'<span class="hand">'+t.s+'</span></h3><ul class="ticks">'+t.li.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+ tabs.forEach((b,j)=>b.setAttribute('aria-selected',j===i?'true':'false'));}
+tabs.forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(0);
+T.forEach(t=>{const p=new Image();p.src=P+t.img+'.jpg';});
+const gm=document.getElementById('gmain');document.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{gm.src=b.dataset.src;document.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));}));
+const st=document.getElementById('sticky'),hero=document.querySelector('.hero'),buy=document.getElementById('buy');
+function sb(){const h=hero.getBoundingClientRect().bottom<0,b=buy.getBoundingClientRect();st.classList.toggle('show',h&&!(b.top<innerHeight&&b.bottom>0));}
+addEventListener('scroll',sb,{passive:true});sb();
+const lkh=document.getElementById('lkhome'),lkp=document.getElementById('lkperson'),lb=[...document.querySelectorAll('.looks6 button')];
+lb.forEach(b=>{const k=b.dataset.look,n=b.textContent.trim();[new Image(),new Image()].forEach((im,i)=>im.src=P+'look-'+k+(i?'-hand':'-home')+'.jpg');
+ b.addEventListener('click',()=>{lkh.src=P+'look-'+k+'-home.jpg';lkh.alt='The who does what home page in the '+n+' look';lkp.src=P+'look-'+k+'-hand.jpg';lkp.alt='The hand off page in the '+n+' look';lb.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));});});
+</script>
+</body>
+</html>
