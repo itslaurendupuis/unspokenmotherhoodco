@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--cream);color:var(--ink)}
 body{font-family:'Public Sans','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:600px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-right,0px)) 56px max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:36px}
+.wrap{max-width:580px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-right,0px)) 56px max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:36px}
 a{color:var(--berry)}
 a:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
 .big{font-weight:800;line-height:.95;letter-spacing:-.015em;text-wrap:balance}
@@ -84,6 +84,23 @@ article li::before{content:"";position:absolute;left:14px;top:17px;width:14px;he
 .soc a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .soc a:hover{color:var(--berry);border-color:var(--berry)}
 .soc svg{width:19px;height:19px;display:block}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.toc .label{margin-bottom:2px}
+.toc a{font-size:15.5px;font-weight:700;color:var(--ink);text-decoration:none;display:flex;justify-content:space-between;gap:10px}
+.toc a span{color:var(--berry)}
+.toc a:hover{color:var(--berry)}
+article h2{scroll-margin-top:16px}
+figure{margin:6px 0;display:flex;flex-direction:column;gap:10px}
+.shot{border-radius:6px;display:flex;justify-content:center;padding:26px 16px 0;overflow:hidden}
+.shot.ph img{width:min(52%,210px);height:auto;border:6px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;display:block;background:var(--ink)}
+.st-petal{background:repeating-conic-gradient(#F0E3E3 0 25%,#F6ECEC 0 50%) 0 0/30px 30px}
+.st-sage{background:repeating-conic-gradient(#DDE3DE 0 25%,#E7ECE8 0 50%) 0 0/30px 30px}
+figcaption{font-size:14px;line-height:1.45;color:var(--muted);padding:0 2px}
+figcaption a{font-weight:800}
+.signup .paper{display:block;width:min(62%,240px);height:auto;margin:4px auto 6px;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(47,36,40,.2);border-radius:2px}
+.about{display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--wb);padding:4px 0 4px 16px}
+.about .big{font-size:22px}
+.about p{font-size:15.5px;line-height:1.5;color:var(--muted)}
 footer{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 footer a{font-size:15px;font-weight:800;text-decoration:none}
 </style>
@@ -103,11 +120,19 @@ footer a{font-size:15px;font-weight:800;text-decoration:none}
     <div class="when">december 1, 2026 · about a 5 minute read</div>
   </div>
 
+  <nav class="toc" aria-label="in this post">
+    <div class="label">in this post</div>
+    <a href="#list">the list of invisible christmas jobs <span>&darr;</span></a>
+    <a href="#why">why the christmas mental load wears you out <span>&darr;</span></a>
+    <a href="#help">5 things that help <span>&darr;</span></a>
+    <a href="#get">the free mental load list <span>&darr;</span></a>
+  </nav>
+
   <article>
     <p>every december there's a whole second job that nobody sees. the gifts show up under the tree, the elf moves every night, the teacher gets a card, and everyone acts like it all just happened on its own.</p>
     <p>it didn't happen on its own. somebody remembered every bit of it, planned it, paid for it, hid it and wrapped it, usually after everyone else went to bed. if that somebody is you, this list is for you.</p>
 
-    <h2 class="big">what the christmas mental load looks like</h2>
+    <h2 class="big" id="list">the invisible christmas jobs, all in one list</h2>
 
     <h3>before december even starts</h3>
     <ul>
@@ -124,6 +149,10 @@ footer a{font-size:15px;font-weight:800;text-decoration:none}
       <li>you count the gifts so the kids come out even and nobody feels left out.</li>
       <li>you return the thing that came in the wrong size and order it again.</li>
     </ul>
+    <figure>
+      <a class="shot ph st-petal" href="https://unspokenmotherhoodco.com/gift-tracker/"><img src="https://unspokenmotherhoodco.com/free/shots/gift-tracker.jpg" alt="the free christmas gift tracker open on a phone" width="360" height="779" loading="lazy"></a>
+      <figcaption>the <a href="https://unspokenmotherhoodco.com/gift-tracker/">free christmas gift tracker</a> keeps who you're buying for, what it cost and where you hid it, all on your phone.</figcaption>
+    </figure>
 
     <h3>the magic</h3>
     <ul>
@@ -149,11 +178,11 @@ footer a{font-size:15px;font-weight:800;text-decoration:none}
       <li>you take the tree down in january, usually by yourself.</li>
     </ul>
 
-    <h2 class="big">why it wears you out</h2>
+    <h2 class="big" id="why">why the christmas mental load wears you out</h2>
     <p>most of this work happens in your head, and thinking doesn't look like work from the outside. nobody sees you lying awake at 2am trying to remember if you ordered the teacher gift. they see the gift show up on the right day and figure it was easy.</p>
     <p>that's why december can leave you exhausted even when your days don't look that full. the list is running in the background all month, and you're the only one who can see it.</p>
 
-    <h2 class="big">a few things that help</h2>
+    <h2 class="big" id="help">5 things that help with the christmas mental load</h2>
     <div class="help">
       <div><b>get it out of your head</b><p>write every christmas job down in one place so your brain can stop holding all of it. the free <a href="#get">mental load list</a> is one page you can fill in and hand to whoever asks what they can do.</p></div>
       <div><b>keep the gifts in one spot</b><p>the free <a href="https://unspokenmotherhoodco.com/gift-tracker/">christmas gift tracker</a> keeps who you're buying for, what it cost and where you hid it, right on your phone.</p></div>
@@ -161,9 +190,14 @@ footer a{font-size:15px;font-weight:800;text-decoration:none}
       <div><b>hand off one whole job</b><p>pick one job, like the teacher gifts, the cards or the wrapping, and give the whole thing to someone else from start to finish. if you still have to remind them about every step, you're still carrying it.</p></div>
       <div><b>let one thing go this year</b><p>the cards can go out late, the elf can stay in one spot for two days, and store bought cookies count.</p></div>
     </div>
+    <figure>
+      <a class="shot ph st-sage" href="https://unspokenmotherhoodco.com/invisible-work/"><img src="https://unspokenmotherhoodco.com/free/shots/invisible.jpg" alt="the free invisible work calculator open on a phone" width="360" height="779" loading="lazy"></a>
+      <figcaption>the <a href="https://unspokenmotherhoodco.com/invisible-work/">invisible work calculator</a> adds up the hours of everything nobody saw this week, and it's free.</figcaption>
+    </figure>
 
     <div class="signup" id="get">
       <div class="big">get the free mental load list</div>
+      <img class="paper" src="https://unspokenmotherhoodco.com/free/shots/mental-load.jpg" alt="the mental load list printable page" width="520" height="673" loading="lazy">
       <p>it's one page with everything you carry in your head. fill it in and hand it to whoever asks what they can do.</p>
       <form id="signup-form" action="https://app.kit.com/forms/10214036/subscriptions" method="post">
         <input type="hidden" name="fields[unspoken_freebie]" value="the mental load list">
@@ -188,6 +222,11 @@ footer a{font-size:15px;font-weight:800;text-decoration:none}
       <div class="big">send this to someone</div>
       <p>send it to the mom who's carrying all of it this year, or to the person in your house who thinks christmas just happens.</p>
       <a class="pill light" href="https://www.instagram.com/unspokenmotherhoodco/">follow us on instagram &rarr;</a>
+    </div>
+    <div class="about">
+      <div class="label">who's writing this</div>
+      <div class="big">just a mom who's tired of acting like this is easy.</div>
+      <p>unspoken motherhood co is for the stuff moms think but never say out loud. we post on <a href="https://www.instagram.com/unspokenmotherhoodco/">instagram</a> every day, and everything free lives on the <a href="https://unspokenmotherhoodco.com/">home page</a>.</p>
     </div>
   </article>
 
