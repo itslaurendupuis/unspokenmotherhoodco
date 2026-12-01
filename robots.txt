@@ -1,0 +1,5 @@
+# every public page can be searched; the private app, thank-you and buyer pages carry their own noindex tag
+User-agent: *
+Disallow: /free/gift-tracker-13qxff.pdf
+
+Sitemap: https://unspokenmotherhoodco.com/sitemap.xml
