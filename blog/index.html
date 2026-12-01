@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>the blog · unspoken motherhood co</title>
+<meta name="description" content="honest posts about the invisible side of motherhood: the mental load, the hard days and the stuff moms think but never say out loud.">
+<link rel="canonical" href="https://unspokenmotherhoodco.com/blog/">
+<meta property="og:title" content="the blog · unspoken motherhood co">
+<meta property="og:description" content="honest posts about the invisible side of motherhood.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{--cream:#F2EEE9;--card:#FBF8F4;--petal:#F0E3E3;--wb:#D8B6B8;--berry:#8A5A66;--sage:#8E9A92;--ink:#2F2428;--muted:#5A4A50;--line:rgba(47,36,40,.12);color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink)}
+body{font-family:'Public Sans','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-right,0px)) 56px max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:36px}
+a{color:var(--berry)}
+a:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.big{font-weight:800;line-height:.95;letter-spacing:-.015em;text-wrap:balance}
+.label{font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--berry)}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--berry);white-space:nowrap}
+header .back{font-size:14px;font-weight:700;color:var(--ink)}
+.top{display:flex;flex-direction:column;gap:16px}
+.cover{background:var(--berry);color:var(--cream);border-radius:6px;padding:34px 26px 40px;position:relative;overflow:hidden}
+.cover .k{display:inline-block;background:var(--wb);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.cover h1{margin:0;font-size:clamp(34px,8.6vw,52px)}
+.when{font-size:13px;font-weight:700;color:var(--muted)}
+article{display:flex;flex-direction:column;gap:18px}
+article p{margin:0;font-size:17px;line-height:1.6;color:var(--ink)}
+article h2{margin:22px 0 2px;font-size:32px}
+article h3{margin:12px 0 0;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--berry)}
+article ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+article li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px 12px 40px;font-size:16px;line-height:1.5;position:relative}
+article li::before{content:"";position:absolute;left:14px;top:17px;width:14px;height:14px;border-radius:4px;border:2px solid var(--wb)}
+.help{display:flex;flex-direction:column;gap:10px;counter-reset:h}
+.help div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 16px 16px 58px;position:relative;counter-increment:h}
+.help div::before{content:counter(h);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--cream);font-weight:800;font-size:14px;display:grid;place-items:center}
+.help b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.help p{font-size:15.5px;line-height:1.5;color:var(--muted)}
+.help a{font-weight:800}
+.share{background:var(--sage);border-radius:6px;padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.share .big{font-size:26px;color:#FBF8F4}
+.share p{color:#FBF8F4;font-size:16px}
+.free{display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--ink);padding-top:22px}
+.free h2{margin:0;font-size:28px}
+.free a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-weight:800;text-decoration:none}
+.free a span{font-size:13px;font-weight:700;color:var(--berry);white-space:nowrap}
+footer{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+footer a{font-size:15px;font-weight:800;text-decoration:none}
+.hero{display:flex;flex-direction:column;gap:14px;padding:8px 4px 0}
+.hero h1{margin:0;font-size:54px}
+.hero p{margin:0;font-size:17px;line-height:1.45;color:var(--muted);max-width:34ch}
+.posts{display:flex;flex-direction:column;gap:14px}
+.post{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.post .c{background:var(--berry);color:var(--cream);padding:22px 20px 26px}
+.post .c .big{font-size:28px}
+.post .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.post .b p{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+.post .b span{font-size:15px;font-weight:800;color:var(--berry)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="https://unspokenmotherhoodco.com/">unspoken <span>motherhood co</span></a>
+    <a class="back" href="https://unspokenmotherhoodco.com/">free stuff</a>
+  </header>
+  <div class="hero">
+    <div class="label">the blog</div>
+    <h1 class="big">the stuff nobody says out loud.</h1>
+    <p>honest posts about the invisible side of motherhood, written by a mom who gets it.</p>
+  </div>
+  <section class="posts" aria-label="all posts">
+    <a class="post" href="https://unspokenmotherhoodco.com/blog/christmas-mental-load/">
+      <div class="c"><h2 class="big">the christmas mental load: the invisible work moms do in december</h2></div>
+      <div class="b"><p>the gifts, the elf, the teacher presents and the hiding spots. all the christmas work nobody sees.</p><span>read it &rarr;</span></div>
+    </a>
+  </section>
+  <footer>
+    <div class="label">follow along</div>
+    <a href="https://www.instagram.com/unspokenmotherhoodco/">@unspokenmotherhoodco</a>
+  </footer>
+</div>
+</body>
+</html>
