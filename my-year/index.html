@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>my year as a mom: count it and make your card · unspoken motherhood co</title>
+<meta name="description" content="count the lunches, the laundry and the nights you got up, tick what this year held, and get a card of your year as a mom to share. free, nothing to sign up for.">
+<link rel="canonical" href="https://unspokenmotherhoodco.com/my-year/">
+<meta property="og:title" content="what did your year as a mom actually look like?">
+<meta property="og:description" content="count it, tick it, and get a card of your year to share.">
+<meta property="og:image" content="https://unspokenmotherhoodco.com/my-year/card-example.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--cream:#F2EEE9;--card:#FBF8F4;--petal:#F0E3E3;--wb:#D8B6B8;--berry:#8A5A66;--sage:#8E9A92;--ink:#2F2428;--muted:#5A4A50;--line:rgba(47,36,40,.12);color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--cream);color:var(--ink)}
+body{font-family:'Public Sans','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right,0px)) 120px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:40px}
+a{color:var(--berry)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.big{font-weight:800;line-height:.95;letter-spacing:-.015em;text-wrap:balance}
+.label{font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--berry)}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--berry);white-space:nowrap}
+header .back{font-size:14px;font-weight:700;color:var(--ink)}
+.hero{display:flex;flex-direction:column;gap:18px;padding:8px 4px 0}
+.hero h1{margin:0;font-size:50px}
+.hero p{margin:0;font-size:17px;line-height:1.45;color:var(--muted);max-width:34ch}
+#list{display:flex;flex-direction:column;gap:32px}
+.group{display:flex;flex-direction:column;gap:8px}
+.group h2{margin:0 4px 6px;font-size:28px}
+.job{display:flex;align-items:center;gap:8px;min-height:58px;padding:6px 8px 6px 0;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.job.on{background:var(--petal);border-color:transparent}
+.job .main{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:6px 0 6px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;align-self:stretch}
+.job input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px}
+.job .box{flex:0 0 26px;height:26px;border-radius:6px;border:2px solid rgba(47,36,40,.3);background:var(--cream);display:flex;align-items:center;justify-content:center}
+.job .box svg{opacity:0;width:16px;height:16px}
+.job.on .box{background:var(--berry);border-color:var(--berry)}
+.job.on .box svg{opacity:1}
+.job input:focus-visible~.box{outline:3px solid var(--berry);outline-offset:2px}
+.job .t{flex:1;min-width:0;font-size:15.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.time{flex:0 0 auto;display:flex;align-items:center;gap:2px}
+.time .h{min-width:46px;text-align:center;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.job.on .time .h{font-size:13px;font-weight:800;color:var(--ink)}
+.time button{width:30px;height:30px;border-radius:999px;border:1.5px solid rgba(47,36,40,.25);background:var(--card);color:var(--ink);font:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+.job.on .time button{display:flex}
+.job .x{width:30px;height:30px;border:0;background:none;color:var(--muted);font:inherit;font-size:20px;cursor:pointer;padding:0}
+.note{margin:-20px 4px 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.own{background:var(--card);border:1.5px dashed rgba(47,36,40,.25);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.own label{font-size:13px;font-weight:700}
+.own .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.own input,.own select,.cardopts select{height:46px;padding:0 12px;border:1.5px solid rgba(47,36,40,.18);border-radius:6px;background:var(--cream);color:var(--ink);font:inherit;font-size:16px;min-width:0}
+.own .pill{min-height:46px;font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--cream);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .sum{display:flex;flex-direction:column;gap:2px}
+.bar .sum small{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--wb)}
+.bar .sum b{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.pill.go{background:var(--berry);color:var(--cream)}
+.bar .pill.go{background:var(--wb);color:var(--ink)}
+.pill.go:disabled{opacity:.45;cursor:default}
+.pill.line{min-height:46px;padding:0 18px;border:2px solid var(--ink);color:var(--ink);font-size:15px;background:transparent}
+.result{display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px;outline:none}
+.result .num{margin:0;font-size:64px}
+.result .num em{font-style:normal;color:var(--berry)}
+.result p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.result .lead{font-size:19px;font-weight:700;line-height:1.35;color:var(--ink)}
+.cardwrap{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:14px}
+.cardwrap img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 6px 18px rgba(47,36,40,.14)}
+.cardopts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.opt>span{flex:0 0 64px;font-size:13px;font-weight:700}
+.seg{display:flex;gap:6px}
+.seg button{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(47,36,40,.25);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.colors{display:flex;gap:10px}
+.colors button{width:36px;height:36px;border-radius:999px;border:2px solid var(--line);cursor:pointer;padding:0}
+.colors button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.cardopts select{height:38px;font-size:15px;background:var(--card)}
+.btns{display:flex;flex-direction:column;gap:10px}
+.btns .pill{width:100%}
+.msg{margin:0;font-size:14px;font-weight:700;color:var(--ink)}
+.more{background:var(--petal);border-radius:6px;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.more .big{font-size:24px}
+.more p{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+.more .pill{align-self:flex-start}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.more input{height:46px;padding:0 12px;border:1.5px solid rgba(47,36,40,.18);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fine{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
+.textbtn{align-self:flex-start;padding:6px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
+footer{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+footer .ig{font-size:15px;font-weight:800;text-decoration:none}
+footer .label{color:var(--muted)}
+footer .help{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);max-width:340px}
+@media (max-width:360px){.hero h1{font-size:42px}.result .num{font-size:54px}.time .h{min-width:40px}}
+@media (prefers-reduced-motion:no-preference){.pill{transition:transform .15s}.pill:active{transform:scale(.97)}.job{transition:background .15s}}
+
+.counts{display:flex;flex-direction:column;gap:8px}
+.cnt{display:flex;align-items:center;gap:10px;min-height:62px;padding:8px 8px 8px 14px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.cnt.on{background:var(--petal);border-color:transparent}
+.cnt .t{flex:1;min-width:0;font-size:15.5px;font-weight:600;line-height:1.3}
+.cnt .t small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:40px;height:40px;border-radius:999px;border:1.5px solid rgba(47,36,40,.25);background:var(--card);color:var(--ink);font:inherit;font-size:20px;font-weight:800;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.step button.add{background:var(--berry);border-color:var(--berry);color:var(--cream)}
+.step .val{width:60px;height:40px;padding:0 2px;border:1.5px solid transparent;border-radius:6px;background:transparent;color:var(--ink);text-align:center;font:inherit;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.step .val:focus{border-color:var(--berry);background:var(--cream)}
+.hint{margin:-6px 0 4px;font-size:14px;line-height:1.5;color:var(--muted)}
+.guess{display:inline;margin:0;padding:0;border:0;background:none;color:var(--berry);font:inherit;font-size:14px;font-weight:800;text-decoration:underline;cursor:pointer}
+.pep{background:var(--petal);border-radius:6px;padding:18px 18px 12px;display:flex;flex-direction:column;gap:8px}
+.pep .big{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+.pep .textbtn{align-self:flex-start;margin:0;padding:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/">unspoken <span>motherhood co</span></a>
+    <a class="back" href="/">more free stuff</a>
+  </header>
+
+  <div class="hero">
+    <div class="label">my year as a mom</div>
+    <h1 class="big">what did your year as a mom actually look like?</h1>
+    <p>count the stuff nobody keeps track of, tick what this year held, and it makes you a card of your year. rough guesses are fine. nobody's checking.</p>
+  </div>
+
+  <section class="group">
+    <h2 class="big">count it</h2>
+    <p class="hint">tap a number to type it, or <button class="guess" type="button" id="guess">guess for me</button> and fix the ones that are off.</p>
+    <div class="counts" id="counts"></div>
+  </section>
+
+  <section class="group">
+    <h2 class="big">this year i also</h2>
+    <div id="ticks" style="display:flex;flex-direction:column;gap:8px"></div>
+  </section>
+
+  <div class="own">
+    <div class="big" style="font-size:24px">something i missed?</div>
+    <label for="own-text">what else did this year hold?</label>
+    <div class="row">
+      <input id="own-text" type="text" maxlength="60" placeholder="ex: learned to braid hair">
+      <button class="pill go" type="button" id="own-add">add it</button>
+    </div>
+  </div>
+  <p class="note">nothing you type leaves your phone.</p>
+
+  <section class="result" id="result" hidden tabindex="-1" aria-live="polite">
+    <div class="label">your year</div>
+    <h2 class="num big" id="r-num"></h2>
+    <p class="lead" id="r-lead"></p>
+    <p id="r-compare"></p>
+    <div class="pep" aria-live="polite">
+      <div class="label">a little note for you</div>
+      <p class="big" id="r-note"></p>
+      <button class="textbtn" type="button" id="note-next">read another one</button>
+    </div>
+    <div class="cardwrap">
+      <img id="r-img" alt="">
+      <div class="cardopts">
+        <div class="opt"><span>card</span>
+          <div class="seg" role="group" aria-label="card style">
+            <button type="button" data-s="nums" aria-pressed="true">my numbers</button>
+            <button type="button" data-s="list" aria-pressed="false">my year</button>
+          </div>
+        </div>
+        <div class="opt"><span>color</span>
+          <div class="colors" role="group" aria-label="card color">
+            <button type="button" data-c="berry" aria-label="berry" style="background:#8A5A66" aria-pressed="true"></button>
+            <button type="button" data-c="cream" aria-label="cream" style="background:#F2EEE9" aria-pressed="false"></button>
+            <button type="button" data-c="sage" aria-label="sage" style="background:#8E9A92" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="opt"><label for="momof" style="flex:0 0 64px;font-size:13px;font-weight:700">add</label>
+          <select id="momof">
+            <option value="">nothing</option>
+            <option value="1">mom of 1</option><option value="2">mom of 2</option><option value="3">mom of 3</option><option value="4">mom of 4</option><option value="5">mom of 5</option><option value="6+">mom of 6+</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="pill go" type="button" id="save">save my card</button>
+      <button class="pill line" type="button" id="send">send my year to someone</button>
+      <p class="msg" id="r-msg" role="status" hidden></p>
+    </div>
+    <button class="textbtn" type="button" id="again">start over</button>
+    <div class="more" id="more">
+      <form id="ml-form" action="https://app.kit.com/forms/10214036/subscriptions" method="post" style="display:flex;flex-direction:column;gap:10px">
+        <div class="big">want the free mental load list too?</div>
+        <p>everything moms keep track of, on one page you can print or hand to the person who keeps asking what they can do.</p>
+        <input type="hidden" name="fields[unspoken_freebie]" value="my year as a mom card">
+        <div class="mrow">
+          <label for="ml-name" class="sr">first name</label>
+          <input id="ml-name" name="fields[first_name]" type="text" autocomplete="given-name" placeholder="first name">
+          <label for="ml-email" class="sr">email</label>
+          <input id="ml-email" name="email_address" type="email" required autocomplete="email" placeholder="email">
+        </div>
+        <button class="pill go" type="submit" style="width:100%">send me the list</button>
+        <p class="msg" id="ml-msg" role="status" hidden></p>
+        <p class="fine">no spam. unsubscribe anytime.</p>
+      </form>
+      <div id="ml-done" hidden>
+        <div class="big" style="margin-bottom:8px">it's yours</div>
+        <p style="margin-bottom:12px">tap to download it.</p>
+        <a class="pill go" href="/free/Mental-Load-List.pdf" download>the mental load list (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a class="ig" href="https://www.instagram.com/unspokenmotherhoodco/">@unspokenmotherhoodco</a>
+    <div class="label">unspoken</div>
+  </footer>
+</div>
+
+<div class="bar" id="bar">
+  <div class="in">
+    <div class="sum"><small id="yr-label">my year</small><b id="total">0 things</b></div>
+    <button class="pill go" type="button" id="see" disabled>make my card</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // [id, what, small line, step, a middle-of-the-road guess for a year with little kids at home]
+  var COUNTS=[
+    ['lunch','lunches and snacks packed','school, daycare, the car, the park',10,400],
+    ['laundry','loads of laundry','washed, dried, maybe folded',5,250],
+    ['nights','nights i got up with someone','bad dreams, sick kids, the early riser',5,100],
+    ['dr','doctor and dentist visits','plus the ones you booked and moved',1,12],
+    ['sick','sick days at home','theirs, and the ones you worked through',1,15],
+    ['bday','birthday parties','theirs and everybody else\'s',1,10],
+    ['melt','meltdowns i got through','theirs, and maybe one of yours',10,150],
+    ['shoes','times i said "shoes on"','a rough guess is fine',50,1000],
+    ['coffee','cups of coffee i reheated','and still didn\'t finish',10,200]
+  ];
+  var TICKS=[
+    'brought a baby home','survived the newborn stage','potty trained someone','got someone sleeping through the night',
+    'sent someone to school for the first time','went back to work','stayed home with them','worked and parented at the same time',
+    'moved houses','took care of my parents too','did a lot of it on my own','got through a really hard season',
+    'asked for help when i needed it','let some things go','found a little bit of me again','made it to december'
+  ];
+  var KEY='unspoken-my-year-v1';
+  var now=new Date(),YEAR=now.getMonth()===0?now.getFullYear()-1:now.getFullYear();
+  document.getElementById('yr-label').textContent='my '+YEAR;
+  var tick='<svg viewBox="0 0 24 24" fill="none" stroke="#F2EEE9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+  function num(n){return n.toLocaleString('en-US');}
+
+  var vals={},own=[],on={};
+  var cwrap=document.getElementById('counts'),twrap=document.getElementById('ticks');
+  cwrap.innerHTML=COUNTS.map(function(c){
+    return '<div class="cnt" id="c-'+c[0]+'"><span class="t" id="w-'+c[0]+'">'+esc(c[1])+'<small>'+esc(c[2])+'</small></span>'
+      +'<span class="step"><button type="button" data-k="'+c[0]+'" data-d="-1" aria-label="fewer '+esc(c[1])+'">&minus;</button>'
+      +'<input class="val" id="v-'+c[0]+'" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" value="0" aria-labelledby="w-'+c[0]+'">'
+      +'<button type="button" class="add" data-k="'+c[0]+'" data-d="1" aria-label="more '+esc(c[1])+'">+</button></span></div>';
+  }).join('');
+  function tickRow(id,text,isOwn){
+    return '<div class="job" id="row-'+id+'"><label class="main" for="'+id+'"><input type="checkbox" id="'+id+'"><span class="box">'+tick+'</span><span class="t">'+esc(text)+'</span></label>'+(isOwn?'<button type="button" class="x" aria-label="remove">×</button>':'')+'</div>';
+  }
+  twrap.innerHTML=TICKS.map(function(t,i){return tickRow('t'+i,t,false)}).join('');
+
+  function cfg(k){for(var i=0;i<COUNTS.length;i++)if(COUNTS[i][0]===k)return COUNTS[i];}
+  function paintCount(k){var f=document.getElementById('v-'+k);if(document.activeElement!==f)f.value=num(vals[k]||0);document.getElementById('c-'+k).classList.toggle('on',(vals[k]||0)>0);}
+  cwrap.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k'),c=cfg(k);
+    vals[k]=Math.max(0,Math.min(99999,(vals[k]||0)+(+b.getAttribute('data-d'))*c[3]));paintCount(k);update();
+  });
+  cwrap.addEventListener('input',function(e){
+    var f=e.target;if(!f.classList||!f.classList.contains('val'))return;var k=f.id.slice(2);
+    var v=parseInt(f.value.replace(/[^0-9]/g,''),10);vals[k]=isNaN(v)?0:Math.min(99999,v);
+    document.getElementById('c-'+k).classList.toggle('on',vals[k]>0);update();
+  });
+  cwrap.addEventListener('focusin',function(e){var f=e.target;if(f.classList&&f.classList.contains('val')){if(f.value==='0')f.value='';else f.value=String(vals[f.id.slice(2)]||'');setTimeout(function(){try{f.select()}catch(x){}},0);}});
+  cwrap.addEventListener('focusout',function(e){var f=e.target;if(f.classList&&f.classList.contains('val'))setTimeout(function(){paintCount(f.id.slice(2))},0);});
+  cwrap.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('val'))e.target.blur();});
+  document.getElementById('guess').addEventListener('click',function(){
+    COUNTS.forEach(function(c){if(!vals[c[0]])vals[c[0]]=c[4];paintCount(c[0]);});update();
+  });
+  function allTicks(){
+    var list=[];TICKS.forEach(function(t,i){if(document.getElementById('t'+i).checked)list.push(t)});
+    own.forEach(function(o){if(document.getElementById(o.id).checked)list.push(o.text)});return list;
+  }
+  function picked(){return COUNTS.filter(function(c){return (vals[c[0]]||0)>0});}
+  twrap.addEventListener('change',function(e){var r=document.getElementById('row-'+e.target.id);if(r)r.classList.toggle('on',e.target.checked);update();});
+  twrap.addEventListener('click',function(e){
+    var b=e.target.closest('button.x');if(!b)return;var row=b.closest('.job'),id=row.id.slice(4);
+    own=own.filter(function(o){return o.id!==id});row.remove();update();
+  });
+  var ownN=0,ownText=document.getElementById('own-text');
+  function addOwn(text,checked){var id='o'+(ownN++);own.push({id:id,text:text});twrap.insertAdjacentHTML('beforeend',tickRow(id,text,true));var c=document.getElementById(id);c.checked=checked!==false;document.getElementById('row-'+id).classList.toggle('on',c.checked);}
+  function addFromForm(){var t=ownText.value.trim();if(!t){ownText.focus();return;}addOwn(t,true);ownText.value='';update();}
+  document.getElementById('own-add').addEventListener('click',addFromForm);
+  ownText.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addFromForm();}});
+
+  var totalEl=document.getElementById('total'),see=document.getElementById('see');
+  function count(){return picked().length+allTicks().length;}
+  function update(){var n=count();totalEl.textContent=n+(n===1?' thing':' things');see.disabled=n===0;save();}
+
+  // the card (same drawing code as the invisible work calculator)
+  var COLORS={berry:{bg:'#8A5A66',fg:'#F2EEE9',sub:'#D8B6B8',star:'#D8B6B8',star2:'#F2EEE9'},cream:{bg:'#F2EEE9',fg:'#2F2428',sub:'#8A5A66',star:'#D8B6B8',star2:'#D8B6B8'},sage:{bg:'#8E9A92',fg:'#FBF8F4',sub:'#FBF8F4',star:'#F2EEE9',star2:'#F2EEE9'}};
+  var color='berry',style='nums',cardBlob=null,momof=document.getElementById('momof');
+  function star(ctx,x,y,s,rot,fill){
+    var p=[[50,0],[61,35],[98,35],[68,57],[79,91],[50,70],[21,91],[32,57],[2,35],[39,35]];
+    ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s/100,s/100);ctx.translate(-50,-50);
+    ctx.beginPath();p.forEach(function(q,i){i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.restore();
+  }
+  function wrap(ctx,words,max){
+    var lines=[],cur='';
+    words.split(' ').forEach(function(w){var t=cur?cur+' '+w:w;if(ctx.measureText(t).width>max&&cur){lines.push(cur);cur=w;}else cur=t;});
+    if(cur)lines.push(cur);
+    if(lines.length>1&&lines[lines.length-1].indexOf(' ')<0){var prev=lines[lines.length-2].split(' ');if(prev.length>2){lines[lines.length-1]=prev.pop()+' '+lines[lines.length-1];lines[lines.length-2]=prev.join(' ');}}
+    return lines;
+  }
+  function spaced(ctx,px){if('letterSpacing' in ctx)ctx.letterSpacing=px+'px';}
+  function effStyle(){
+    if(style==='nums'&&!picked().length)return 'list';
+    if(style==='list'&&!allTicks().length)return 'nums';
+    return style;
+  }
+  function drawCard(){
+    var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
+    var ctx=c.getContext('2d'),k=COLORS[color],st=effStyle();
+    ctx.fillStyle=k.bg;ctx.fillRect(0,0,W,H);
+    if(color==='cream'){ctx.strokeStyle='rgba(47,36,40,.12)';ctx.lineWidth=4;ctx.strokeRect(2,2,W-4,H-4);}
+    star(ctx,930,150,64,.14,k.star);star(ctx,860,230,38,-.18,k.star2);
+    ctx.textBaseline='alphabetic';
+    var top=(momof.value?'MOM OF '+momof.value+' · ':'')+'MY '+YEAR;
+    ctx.fillStyle=k.sub;ctx.font='800 30px "Public Sans"';spaced(ctx,9);ctx.fillText(top,96,150);spaced(ctx,0);
+    ctx.fillStyle=k.fg;ctx.font='800 88px "Public Sans"';spaced(ctx,-1.3);ctx.fillText(st==='nums'?'this year i:':'this year i also:',96,265);spaced(ctx,0);
+    var blocks=[],total=0,fs,rest=0;
+    if(st==='nums'){
+      var rows=picked().map(function(c){return {n:num(vals[c[0]]),t:c[1].replace('times you said','said')}});
+      rest=0;
+      if(rows.length>6){
+        var nr=Math.ceil(rows.length/2),ch=740/nr,colW=(W-192-48)/2,nfs=Math.min(80,Math.round(ch*.42)),lfs=30;
+        rows.forEach(function(r,i){
+          var cx=96+(i%2)*(colW+48),cy=330+Math.floor(i/2)*ch;
+          ctx.font='800 '+nfs+'px "Public Sans"';ctx.fillStyle=k.fg;spaced(ctx,-.02*nfs);ctx.fillText(r.n,cx,cy+nfs*.9);spaced(ctx,0);
+          ctx.font='600 '+lfs+'px "Public Sans"';ctx.fillStyle=k.sub;
+          var ls=wrap(ctx,r.t,colW).slice(0,2);
+          ls.forEach(function(l,j){ctx.fillText(l,cx,cy+nfs*.9+lfs*1.25+j*lfs*1.15);});
+        });
+        rows=[];
+      }
+      for(fs=78;fs>=46;fs-=2){
+        total=rows.length*fs*1.5;if(rest>0)total+=fs*1.2;if(total<=720)break;
+      }
+      var y=330+Math.max(0,(720-total)/2)+fs;
+      rows.forEach(function(r){
+        ctx.font='800 '+fs+'px "Public Sans"';ctx.fillStyle=k.fg;spaced(ctx,-.02*fs);ctx.fillText(r.n,96,y);var w=ctx.measureText(r.n+' ').width;spaced(ctx,0);
+        ctx.font='600 '+Math.round(fs*.56)+'px "Public Sans"';ctx.fillStyle=k.sub;
+        var ls=wrap(ctx,r.t,W-96-96-w);ctx.fillText(ls[0]+(ls.length>1?'…':''),96+w,y);
+        y+=fs*1.5;
+      });
+      if(rest>0){ctx.fillStyle=k.sub;ctx.font='700 '+Math.round(fs*.6)+'px "Public Sans"';ctx.fillText('+ '+rest+' more',96,y-fs*.3);}
+    }else{
+      var items=allTicks(),show=items.slice(0,8);rest=items.length-show.length;
+      for(fs=72;fs>=36;fs-=2){
+        ctx.font='700 '+fs+'px "Public Sans"';total=0;
+        blocks=show.map(function(t){var ls=wrap(ctx,t,W-96-170);total+=ls.length*fs*1.12+fs*.55;return ls;});
+        if(rest>0)total+=fs*1.3;
+        if(total<=720)break;
+      }
+      var y2=330+Math.max(0,(720-total)/2)+fs;
+      blocks.forEach(function(ls){
+        var bx=96,by=y2-fs*.78,bs=fs*.82;
+        ctx.fillStyle=k.sub;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx,by,bs,bs,bs*.22);else ctx.rect(bx,by,bs,bs);ctx.fill();
+        ctx.strokeStyle=k.bg;ctx.lineWidth=bs*.13;ctx.lineCap='round';ctx.lineJoin='round';
+        ctx.beginPath();ctx.moveTo(bx+bs*.22,by+bs*.52);ctx.lineTo(bx+bs*.42,by+bs*.72);ctx.lineTo(bx+bs*.79,by+bs*.3);ctx.stroke();
+        ctx.fillStyle=k.fg;ctx.font='700 '+fs+'px "Public Sans"';
+        ls.forEach(function(l,i){ctx.fillText(l,96+bs+28,y2+i*fs*1.12);});
+        y2+=ls.length*fs*1.12+fs*.55;
+      });
+      if(rest>0){ctx.fillStyle=k.sub;ctx.font='700 '+fs+'px "Public Sans"';ctx.fillText('+ '+rest+' more',96,y2+fs*.2);}
+    }
+    ctx.fillStyle=k.fg;ctx.font='800 64px "Public Sans"';spaced(ctx,-1);
+    ctx.fillText('and i did all of it.',96,1150);spaced(ctx,0);
+    ctx.font='800 26px "Public Sans"';ctx.fillStyle=k.sub;spaced(ctx,8);
+    ctx.textAlign='center';ctx.fillText('UNSPOKEN',W/2,H-90);spaced(ctx,0);
+    ctx.font='600 26px "Public Sans"';ctx.fillText('unspokenmotherhoodco.com',W/2,H-50);
+    ctx.textAlign='left';
+    return c;
+  }
+  var img=document.getElementById('r-img');
+  function render(){
+    var c=drawCard();img.src=c.toDataURL('image/png');
+    img.alt=effStyle()==='nums'
+      ?'card: my '+YEAR+'. '+picked().map(function(x){return num(vals[x[0]])+' '+x[1]}).join(', ')+'. and i did all of it.'
+      :'card: my '+YEAR+'. this year i also '+allTicks().join(', ')+'. and i did all of it.';
+    cardBlob=null;c.toBlob(function(b){cardBlob=b},'image/png');
+    save();
+  }
+  function pressGroup(sel,attr,val){document.querySelectorAll(sel).forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute(attr)===val)});}
+  document.querySelectorAll('.colors button').forEach(function(b){b.addEventListener('click',function(){color=b.getAttribute('data-c');pressGroup('.colors button','data-c',color);render();});});
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){style=b.getAttribute('data-s');pressGroup('.seg button','data-s',style);render();});});
+  momof.addEventListener('change',render);
+
+  var res=document.getElementById('result'),msg=document.getElementById('r-msg');
+  var NOTES=[
+    "you didn't do it perfectly. you did it every single day, and that's the part that counts.",
+    "nobody clapped for the lunches. they still mattered.",
+    "you were tired for most of it and you showed up anyway.",
+    "the house was messy and the kids were loved. both can be true.",
+    "you don't have to earn rest. you already did a whole year.",
+    "some days the win was just getting everyone fed. that counts too.",
+    "a year of small things is still a big thing.",
+    "you were somebody's safe place all year. that's not nothing.",
+    "in case nobody told you this year, you did good.",
+    "you carried a lot this year. you're allowed to set some of it down.",
+    "the days you think you messed up are not the days they'll remember.",
+    "you kept going on the days you didn't want to. that's the whole job."
+  ];
+  var noteI=Math.floor(Math.random()*NOTES.length),noteEl=document.getElementById('r-note');
+  function showNote(){noteEl.textContent=NOTES[noteI%NOTES.length];}
+  document.getElementById('note-next').addEventListener('click',function(){noteI++;showNote();});
+  function say(t){msg.textContent=t;msg.hidden=false;}
+  see.addEventListener('click',function(){
+    var n=count(),ticks=allTicks().length;
+    document.getElementById('r-num').innerHTML='<em>'+n+'</em> '+(n===1?'thing':'things');
+    document.getElementById('r-lead').textContent='that\'s your '+YEAR+', and most of it nobody saw.';
+    var lunch=vals.lunch||0,laundry=vals.laundry||0;
+    document.getElementById('r-compare').textContent=(lunch||laundry)
+      ?'that\'s '+[lunch?num(lunch)+' lunches':'',laundry?num(laundry)+' loads of laundry':''].filter(Boolean).join(' and ')+(ticks?', plus '+ticks+(ticks===1?' big thing':' big things')+' this year held':'')+'. you did all of that.'
+      :'that\'s a whole year of showing up, even on the days it didn\'t feel like enough.';
+    showNote();
+    msg.hidden=true;res.hidden=false;see.textContent='update my card';
+    document.fonts.load('800 100px "Public Sans"').then(render,render);
+    res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    res.focus({preventScroll:true});
+  });
+
+  document.getElementById('save').addEventListener('click',function(){
+    var name='my-year-as-a-mom-'+YEAR+'.png';
+    function download(){var a=document.createElement('a');a.href=img.src;a.download=name;document.body.appendChild(a);a.click();a.remove();say('saved. check your downloads.');}
+    if(cardBlob&&navigator.canShare){
+      var f=new File([cardBlob],name,{type:'image/png'});
+      if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){say('done.')}).catch(function(e){if(e&&e.name!=='AbortError')download();});return;}
+    }
+    download();
+  });
+  document.getElementById('send').addEventListener('click',function(){
+    var lines=picked().map(function(c){return '- '+num(vals[c[0]])+' '+c[1]}).concat(allTicks().map(function(t){return '- '+t}));
+    var text='my '+YEAR+' as a mom:\n'+lines.join('\n')+'\n\nand i did all of it.\n\nmake yours: https://unspokenmotherhoodco.com/my-year/';
+    if(navigator.share){navigator.share({text:text}).catch(function(){});return;}
+    if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){say('copied. paste it in a text.')},function(){say('that didn\'t work. try again.')});}
+  });
+  document.getElementById('again').addEventListener('click',function(){
+    vals={};COUNTS.forEach(function(c){paintCount(c[0])});
+    TICKS.forEach(function(t,i){var c=document.getElementById('t'+i);c.checked=false;document.getElementById('row-t'+i).classList.remove('on');});
+    own.forEach(function(o){var r=document.getElementById('row-'+o.id);if(r)r.remove();});own=[];
+    momof.value='';update();res.hidden=true;see.textContent='make my card';window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  var mf=document.getElementById('ml-form');
+  mf.addEventListener('submit',function(e){
+    if(!window.fetch)return;
+    e.preventDefault();
+    var b=mf.querySelector('button[type=submit]'),m=document.getElementById('ml-msg');
+    b.disabled=true;b.textContent='sending…';m.hidden=true;
+    fetch(mf.action,{method:'POST',body:new FormData(mf),headers:{Accept:'application/json'}})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){
+        if(res.ok&&(!res.j.status||res.j.status==='success'||res.j.status==='quarantined')){mf.hidden=true;document.getElementById('ml-done').hidden=false;}
+        else throw new Error();
+      })
+      .catch(function(){b.disabled=false;b.textContent='send me the list';m.textContent="that didn't go through. check your email and try again.";m.hidden=false;});
+  });
+
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify({vals:vals,ticks:TICKS.map(function(t,i){return document.getElementById('t'+i).checked}),own:own.map(function(o){return {text:o.text,on:document.getElementById(o.id).checked}}),momof:momof.value,style:style,color:color}));}catch(e){}
+  }
+  try{
+    var s=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(s){
+      if(s.vals)COUNTS.forEach(function(c){var v=+s.vals[c[0]];if(v>0){vals[c[0]]=Math.min(99999,v);paintCount(c[0]);}});
+      if(s.ticks)s.ticks.forEach(function(v,i){var c=document.getElementById('t'+i);if(c&&v){c.checked=true;document.getElementById('row-t'+i).classList.add('on');}});
+      if(s.own)s.own.forEach(function(o){if(o&&o.text)addOwn(String(o.text).slice(0,60),!!o.on);});
+      if(s.momof!=null)momof.value=s.momof;
+      if(COLORS[s.color]){color=s.color;pressGroup('.colors button','data-c',color);}
+      if(s.style==='nums'||s.style==='list'){style=s.style;pressGroup('.seg button','data-s',style);}
+    }
+  }catch(e){}
+  //PREVIEW_HOOK
+  update();
+})();
+</script>
+</body>
+</html>
