@@ -275,20 +275,12 @@ footer .soc svg{width:19px;height:19px}
       <div class="top">
         <svg class="star" style="right:22px;top:20px;transform:rotate(8deg)" width="22" height="22" viewBox="0 0 100 100" fill="#F2EEE9"><use href="#st"/></svg>
         <svg class="star" style="right:52px;top:46px;transform:rotate(-12deg)" width="13" height="13" viewBox="0 0 100 100" fill="#D8B6B8"><use href="#st"/></svg>
-        <span class="badge">coming soon</span>
+        <span class="badge">open now</span>
         <div class="name big">finding me again</div>
       </div>
       <div class="body">
         <p>a private journal app for postpartum, with little prompts for the hard days and the good ones.</p>
-        <form id="wait-form" action="https://app.kit.com/forms/10195710/subscriptions" method="post" style="display:flex;flex-direction:column;gap:8px">
-          <label for="wait-email" class="sr">email</label>
-          <div class="inrow"><input id="wait-email" name="email_address" type="email" required autocomplete="email" placeholder="email for the waitlist"><button class="pill solid" type="submit">join</button></div>
-          <p class="msg" role="status" hidden></p>
-        </form>
-        <div id="wait-done" hidden>
-          <div class="big" style="font-size:22px">you're on the list</div>
-          <p style="margin-top:6px">we'll email you the day it opens.</p>
-        </div>
+        <a class="pill solid" href="https://itslaurendupuis.com/journal/" style="align-self:flex-start">take a look inside &rarr;</a>
       </div>
     </article>
   </section>
@@ -358,8 +350,6 @@ footer .soc svg{width:19px;height:19px}
   }
   var sf=document.getElementById('signup-form');
   wire(sf,function(){showDone();sf.hidden=true;document.getElementById('done').hidden=false;},function(){return pick==='all'?'send me the free stuff':'send it to me'});
-  var wf=document.getElementById('wait-form');
-  wire(wf,function(){wf.hidden=true;document.getElementById('wait-done').hidden=false;},'join');
 })();
 </script>
 </body>
