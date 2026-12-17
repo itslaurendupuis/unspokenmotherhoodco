@@ -1,0 +1,37 @@
+/* unspoken look 2026-12-17: cream linen, espresso, clementine. Instrument Serif headings, Hanken Grotesk text.
+   Loaded after each page's own styles, so colors and fonts change here for the whole site. Product pages (trackers, planners, who does what) keep their own looks. */
+:root{--cream:#F6F2EB;--card:#FFFCF7;--petal:#F0E3D4;--wb:#E2C7A8;--berry:#AE4A12;--sage:#D6C0AE;--ink:#2B201B;--muted:#5C4E45;--line:rgba(43,32,27,.14);--clem:#E76F2B;
+--vanilla:#F6F2EB;--blush:#F0E3D4;--berryink:#AE4A12;--fern:#D6C0AE;--night:#2B201B}
+html{background:#F6F2EB}body{font-family:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;background:#F6F2EB url(/img/linen.jpg) 0 0/540px auto}
+.big,h1,h2,.hero h1,.name.big,.logo,.callout p,.ptype h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.018em;line-height:1.03}
+h1.big,h1{line-height:1}
+/* orange box behind the last words */
+.hl{display:inline-block;position:relative;background:var(--clem);color:#FFF9F0;font-style:italic;padding:.02em .24em .13em;margin-top:.1em;line-height:1.02;white-space:nowrap}
+.hl:before,.hl:after{content:'';position:absolute;width:.2em;height:.2em;border-radius:50%;background:var(--ink)}.hl:before{left:-.1em;top:-.1em}.hl:after{right:-.1em;bottom:-.1em}
+.logo{font-size:30px!important;letter-spacing:-.02em}.logo span{font:600 14px/1 'Hanken Grotesk',sans-serif;letter-spacing:0}
+.label,.kind,.group,.stage .kind,.mcard .kind,.tbl th,footer .mark{letter-spacing:0!important;text-transform:none!important;font-weight:700;font-size:14px}
+.kind,.stage .kind{background:var(--petal);color:var(--ink)}.mcard .kind{background:none;color:var(--berry)}
+/* buttons */
+.pill,.btn,.showmore{font-family:'Hanken Grotesk',sans-serif;font-weight:700}
+.pill.go,.pill.solid,.btn{background:var(--clem);color:var(--ink)}
+.pill.line{background:transparent;color:var(--ink)}.btn.light{background:var(--card);color:var(--ink)}.btn.line{background:transparent;color:var(--ink)}.btn.onberry{background:transparent;color:#FFF9F0;box-shadow:inset 0 0 0 2px #FFF9F0}.btn.pin{background:#E60023;color:#fff}
+.seg button{font-family:'Hanken Grotesk',sans-serif}
+/* dark espresso blocks in place of berry ones */
+.score,.frompin,.c-berry{background:var(--ink);color:#FBF6EE}.score .num{font-family:'Instrument Serif',serif;font-weight:400;color:#F98F4C}.score .num small{color:#FBF6EE}.score p{color:#FBF6EE}
+.bar .pill.go{background:var(--clem);color:var(--ink)}
+.arr{background:var(--clem);color:var(--ink)}
+.hn{background:var(--clem);color:var(--ink);font-weight:700}
+.result .num em{color:var(--berry)}
+/* flat sand and linen where the checks were */
+.st-petal,.st-wb{background:#EBD9C3!important}.st-sage{background:#E5DCD1!important}.st-cream{background:#F0E8DC!important}.st-ink{background:#2B201B!important}
+.k-stone{background:#EBDFD1!important}.k-sage{background:#E1D0BD!important}
+.callout{border-left-color:var(--clem)}
+/* the serif runs narrow, so headings go up a size */
+.title h1{font-size:clamp(44px,10.5vw,68px)}article h2{font-size:clamp(34px,8vw,44px)}.more h2{font-size:34px}.callout p{font-size:31px}.signup .big{font-size:30px}.save .big,.about .big{font-size:29px}
+.bpost .c{font-size:22px!important;line-height:1.1!important}.ptype h2{font-size:34px}h1{font-size:44px}
+.hero h1:has(.hl){font-size:min(52px,calc((100vw - 40px) / 7.6))}
+.post .c,.bcard .c,a.p .c{background:var(--ink);color:#FBF6EE}
+/* planners page: serif italic in place of the handwriting */
+.hand{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}.h2row .hand{font-size:44px}.logo-sub{font-size:24px}
+.step button.add,.cnt button.add{background:var(--clem);border-color:var(--clem);color:var(--ink)}
+.job.on .box,.job input:checked~.bx,.seg button[aria-pressed=true]{background:var(--clem);border-color:var(--clem)}.seg button[aria-pressed=true]{color:var(--ink)}
