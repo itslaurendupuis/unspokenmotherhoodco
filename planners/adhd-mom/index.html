@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>the ADHD mom planner · unspoken motherhood co</title>
 <link rel="canonical" href="https://unspokenmotherhoodco.com/planners/adhd-mom/">
-<meta name="description" content="the ADHD mom planner: a digital planner for the mom brain that's holding everything. 8 styles, 2027 or undated, for iPad and Android. $9.99 instant download.">
+<meta name="description" content="the ADHD mom planner: a digital planner for the mom brain that's holding everything. 9 styles, 2027 or undated, for iPad and Android. $9.99 instant download.">
 <meta property="og:title" content="the ADHD mom planner · unspoken motherhood co">
-<meta property="og:description" content="for the mom brain that's holding everything. 8 styles, 2027 or undated. $9.99 instant download.">
+<meta property="og:description" content="for the mom brain that's holding everything. 9 styles, 2027 or undated. $9.99 instant download.">
 <meta property="og:image" content="https://unspokenmotherhoodco.com/planners/img/garden-2027-hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Caveat:wght@600;700&family=Oswald:wght@500&family=League+Spartan:wght@400;600&family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Pinyon+Script&family=Playfair+Display:ital@1&family=Cinzel:wght@500&family=Jost:wght@400;500&family=Allison&family=Cormorant+Garamond:wght@500;600&family=Fraunces:ital,wght@1,600;1,800&family=Gloria+Hallelujah&family=Space+Mono:wght@400;700&family=Inter:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Caveat:wght@600;700&family=Oswald:wght@500&family=League+Spartan:wght@400;600&family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Pinyon+Script&family=Playfair+Display:ital@1&family=Cinzel:wght@500&family=Jost:wght@400;500&family=Allison&family=Cormorant+Garamond:wght@500;600&family=Fraunces:ital,wght@1,600;1,800&family=Gloria+Hallelujah&family=Space+Mono:wght@400;700&family=Inter:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 /* layout: the unspoken site's own look (same tokens, Inter Tight + Caveat), one long phone-first column.
    dark hero with the planner video, a page tour inside an iPad frame, a low-battery band, the style picker as the buy box. */
@@ -29,6 +29,7 @@ body[data-style="espresso"]{--deep:#3B2A20;--night:#2A1E17;--berry:#D6CEC5;--ber
 body[data-style="vintage"]{--deep:#5B1A1F;--night:#3A1316;--berry:#E8DCCB;--berryink:#7A2730;--blush:#EDE3D3;--line:#E2D6C4}
 body[data-style="periwinkle"]{--deep:#3F5BA8;--night:#1F1F2B;--berry:#F2CDD8;--berryink:#4A66B0;--blush:#E5EBF6;--line:#D3DBEC}
 body[data-style="loud"]{--deep:#1C1517;--night:#2A2023;--berry:#F1E4E6;--berryink:#8A5A66;--blush:#E8DCE0;--line:#DCCFD2}
+body[data-style="quiet"]{--deep:#2E2B28;--night:#1B1917;--berry:#E4DCD2;--berryink:#6B4A36;--blush:#EDE7DF;--line:#D9D1C7}
 
 /* style chooser (top) */
 .lookbar{padding-bottom:18px}
@@ -273,6 +274,7 @@ footer .mark{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:u
     <div class="opt"><input type="radio" name="look" id="lk-vintage" value="vintage"><label for="lk-vintage"><img src="/planners/img/vintage-p-cov0.jpg" alt="" width="900" height="625">Vintage Romance</label></div>
     <div class="opt"><input type="radio" name="look" id="lk-periwinkle" value="periwinkle"><label for="lk-periwinkle"><img src="/planners/img/periwinkle-p-cov0.jpg" alt="" width="900" height="625">Periwinkle Pop</label></div>
     <div class="opt"><input type="radio" name="look" id="lk-loud" value="loud"><label for="lk-loud"><img src="/planners/img/loud-p-cov0.jpg" alt="" width="900" height="625">Loud and Honest</label></div>
+    <div class="opt"><input type="radio" name="look" id="lk-quiet" value="quiet"><label for="lk-quiet"><img src="/planners/img/quiet-p-cov1.jpg" alt="" width="900" height="625">Quiet Neutral</label></div>
   </div>
   <span class="swipehint" aria-hidden="true">swipe for more styles →</span>
 </div>
@@ -438,6 +440,7 @@ footer .mark{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:u
           <div class="opt"><input type="radio" name="style" id="st-vintage" value="vintage"><label for="st-vintage"><span class="sw"><i style="background:#5B1A1F"></i><i style="background:#F3ECDD"></i></span>Vintage Romance<small>wine + parchment</small></label></div>
           <div class="opt"><input type="radio" name="style" id="st-periwinkle" value="periwinkle"><label for="st-periwinkle"><span class="sw"><i style="background:#5C7CC4"></i><i style="background:#F2CDD8"></i></span>Periwinkle Pop<small>periwinkle + pink</small></label></div>
           <div class="opt"><input type="radio" name="style" id="st-loud" value="loud"><label for="st-loud"><span class="sw"><i style="background:#1C1517"></i><i style="background:#E8DCE0"></i></span>Loud and Honest<small>blush + black</small></label></div>
+          <div class="opt"><input type="radio" name="style" id="st-quiet" value="quiet"><label for="st-quiet"><span class="sw"><i style="background:#E4DCD2"></i><i style="background:#2E2B28"></i></span>Quiet Neutral<small>greige + charcoal</small></label></div>
         </div>
         <span class="swipehint" aria-hidden="true">swipe for more →</span>
       </fieldset>
@@ -482,7 +485,7 @@ footer .mark{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:u
   <details><summary>do I need an Apple Pencil?</summary><p>no. a stylus makes handwriting easier, but you can type in text boxes in GoodNotes and Notability too.</p></details>
   <details><summary>can I use it on my phone?</summary><p>it's made for a tablet turned sideways. it will open on a phone, but the pages are small, so a tablet is the way to go.</p></details>
   <details><summary>do I have to have ADHD?</summary><p>no. it's made for the busy mom brain, diagnosed, wondering or just stretched thin. it's a planner, not a medical tool.</p></details>
-  <details><summary>what's different between the styles?</summary><p>only the look. Berry, Monochrome, Garden Lace, Simplicity, Espresso Studio, Vintage Romance, Periwinkle Pop and Loud and Honest have the same pages inside. the sticker count is different for each style, and Berry comes with 6 covers instead of 3.</p></details>
+  <details><summary>what's different between the styles?</summary><p>only the look. Berry, Monochrome, Garden Lace, Simplicity, Espresso Studio, Vintage Romance, Periwinkle Pop, Loud and Honest and Quiet Neutral have the same pages inside. the sticker count is different for each style, and Berry comes with 6 covers instead of 3.</p></details>
   <details><summary>can I get a refund?</summary><p>because it's a digital download you get right away, sales are final. if anything isn't working, reply to your download email and I'll help.</p></details>
   <details><summary>can I share it?</summary><p>it's for your personal use, so please don't share or resell the files.</p></details>
   <div class="endbuy"><a class="pill solid buylink buytxt" href="https://buy.stripe.com/14A00lakP1EobpKcKl6Na0a">get the Espresso Studio planner · $9.99</a><p class="fine">instant download · <a href="#buy">compare styles</a></p></div>
@@ -545,7 +548,8 @@ footer .mark{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:u
          espresso:{name:"Espresso Studio",st:334,pages:{"2027":607,undated:604}},
          vintage:{name:"Vintage Romance",st:334,pages:{"2027":607,undated:604}},
          periwinkle:{name:"Periwinkle Pop",st:334,pages:{"2027":607,undated:604}},
-         loud:{name:"Loud and Honest",st:334,pages:{"2027":607,undated:604}}};
+         loud:{name:"Loud and Honest",st:334,pages:{"2027":607,undated:604}},
+         quiet:{name:"Quiet Neutral",st:334,pages:{"2027":607,undated:604}}};
   var LINKS={"berry-2027":"https://buy.stripe.com/14A7sNakP3MwbpKbGh6Na02","berry-undated":"https://buy.stripe.com/28E8wRakP5UE9hCfWx6Na03",
     "mono-2027":"https://buy.stripe.com/9B6cN71Oj4QAdxS9y96Na04","mono-undated":"https://buy.stripe.com/4gMfZjfF9erafG06lX6Na05",
     "garden-2027":"https://buy.stripe.com/00w7sN50v96QdxSaCd6Na06","garden-undated":"https://buy.stripe.com/3cIcN78cH3Mw3XidOp6Na07",
@@ -553,7 +557,8 @@ footer .mark{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:u
     "espresso-2027":"https://buy.stripe.com/14A00lakP1EobpKcKl6Na0a","espresso-undated":"https://buy.stripe.com/28E28t64z96QdxS11D6Na0b",
     "vintage-2027":"https://buy.stripe.com/28E6oJ50v5UE0L6dOp6Na0c","vintage-undated":"https://buy.stripe.com/cNi28tboT1EoeBW8u56Na0d",
     "periwinkle-2027":"https://buy.stripe.com/3cI00ldx14QAbpK25H6Na0e","periwinkle-undated":"https://buy.stripe.com/eVq7sN8cH5UEgK411D6Na0f",
-    "loud-2027":"https://buy.stripe.com/28EdRbeB5gzi9hC4dP6Na0g","loud-undated":"https://buy.stripe.com/00w7sN2Sn3Mw8dy4dP6Na0h"};
+    "loud-2027":"https://buy.stripe.com/28EdRbeB5gzi9hC4dP6Na0g","loud-undated":"https://buy.stripe.com/00w7sN2Sn3Mw8dy4dP6Na0h",
+    "quiet-2027":"https://buy.stripe.com/7sY28t8cHerabpKdOp6Na0k","quiet-undated":"https://buy.stripe.com/bJefZj64zgzigK49y96Na0l"};
   var shots=[["hero","the planner"],["weekly","weekly"],["daily","daily"],["stickers","stickers"],["covers","covers"]];
   var cur="hero";
   function sel(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}
@@ -607,6 +612,12 @@ footer .mark{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:u
       fonts:[["friday","Inter Tight Black","big bold headings","font-family:'Inter Tight';font-weight:900;font-size:30px;letter-spacing:-.04em;color:#1C1517"],
              ["january first","Caveat","handwritten script","font-family:Caveat;font-weight:700;font-size:27px;color:#8A5A66"],
              ["top 3 must-dos","Inter Tight","labels + text","font-family:'Inter Tight';font-weight:600;font-size:17px"]],
+      note:"334 stickers, including striped tape and bows, plus 3 covers."},
+    quiet:{vibe:"soft greige and warm white pages, charcoal tabs and brown italic headings. quiet, simple and easy on a busy brain.",cov:"cov1",
+      colors:[["charcoal","#2E2B28"],["brown","#6B4A36"],["sand","#E4DCD2"],["greige","#EDE7DF"],["warm white","#FBF9F5"]],
+      fonts:[["Friday,","Instrument Serif","tall serif headings","font-family:'Instrument Serif';font-size:32px;color:#2E2B28"],
+             ["January 1","Instrument Serif italic","brown italic accents","font-family:'Instrument Serif';font-style:italic;font-size:32px;color:#6B4A36"],
+             ["top 3 must-dos","Inter","labels + text","font-family:Inter;font-weight:600;font-size:17px"]],
       note:"334 stickers, including striped tape and bows, plus 3 covers."}};
   var STK=["ph1","ph2","x0","lab1","ic1","x1","ph3","lab2"];
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
