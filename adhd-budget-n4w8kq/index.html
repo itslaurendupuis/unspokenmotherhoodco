@@ -42,6 +42,7 @@ em{font-style:italic;color:var(--caramel)}
 .top h1{font-size:28px;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .qa{display:none}
 body.new .top,body.new .tabs,body.new .fab,body.new .side{display:none!important}
+body.new .shell{display:block!important}
 .main{padding:14px 14px 130px;max-width:1280px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;font-size:12.5px;font-weight:600;color:var(--mut);min-height:58px;text-align:center}
@@ -198,6 +199,7 @@ input:focus,select:focus{border-color:var(--ink);outline:0}
 /* account + reminders (2026-12-18) */
 .err{color:var(--late);font-weight:700;margin:4px 0 8px}.err:empty{display:none}
 .linkb{color:var(--cocoa);text-decoration:underline;font-weight:700;min-height:36px}
+@media(min-width:960px){.welcome{max-width:680px;margin-top:9vh}.welcome .hint,.welcome .fld input{font-size:17px}.welcome .fld span{font-size:16px}.welcome .pill{font-size:14px;padding:5px 12px}.welcome .btn{font-size:17px;min-height:54px}.welcome .hand{font-size:18px}}
 
 </style>
 </head>
