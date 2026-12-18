@@ -284,7 +284,7 @@ S=(SAMPLE?null:load())||(SAMPLE&&window.BP_SAMPLE(fresh,iso,T,add,uid))||fresh()
 var API='https://us-central1-finding-me-again.cloudfunctions.net/budgetApi',
   FBCFG={apiKey:'AIzaSyDksOdAooScJQRwBNF47jhVKbvG7469hsE',authDomain:'finding-me-again.firebaseapp.com',projectId:'finding-me-again',appId:'1:315486592620:web:c052cb65bf048765a2c249'},
   VAPID='BJOFFjsOKQ19ii3HHmOowPsWcEyrRiG4EGinG-VZudACUSTUH49PzkOV7D41jW5e8_c8Vpj6AOP9UAACFbHizLw',
-  ARR=['pay','bills','spends','cats','kids','debts','jars','wish','biz'],MAPS=['paid','ovr','checks','bankUse'],SCAL=['sun','dmode','extra','roll','cushion','bankBeta'];
+  ARR=['pay','bills','spends','cats','kids','debts','jars','wish','biz'],MAPS=['paid','ovr','checks','bankUse','bankOnAt'],SCAL=['sun','dmode','extra','roll','cushion','bankBeta'];
 var SNAP=null,SY={busy:0,again:0,err:'',t:0,dirty:0};
 
 function snapOf(s){var o={};ARR.forEach(function(a){(s[a]||[]).forEach(function(it){o['a|'+a+'|'+it.id]=JSON.stringify(it)})});
@@ -502,7 +502,7 @@ function bankApply(tx,banks){var accts={},all=[];(banks||[]).forEach(function(b)
   // 3. spending
   S.biz=S.biz||[];
   outs.forEach(function(o){var t=o.t,u=useOf(t.a);if(used[t.id]||t.d<from||u==='off')return;if(t.type==='transfer'||MOVE.test(o.txt))return;
-    var id='tx_'+t.id,dl=S.del||{};if(byId(S.spends,id)||byId(S.biz,id)||dl['a|spends|'+id]||dl['a|biz|'+id])return;
+    var id='tx_'+t.id,dl=S.del||{},on0=num((S.bankOnAt||{})[t.a]);if(byId(S.spends,id)||byId(S.biz,id)||(dl['a|spends|'+id]||0)>on0||(dl['a|biz|'+id]||0)>on0)return; /* deleted before the account was last switched on = removed by the switch, not by her */
     var note=(t.cp||t.desc).replace(/\s+/g,' ').slice(0,40);
     if(u==='biz'){S.biz.push({id:id,amt:o.v,kind:bizKind(o.txt),note:note,d:t.d,bank:1});n.biz=(n.biz||0)+1;return}
     S.spends.push({id:id,amt:o.v,cat:catFor(t),note:note,d:t.d,kid:'',bank:1});n.spends++});
@@ -561,7 +561,7 @@ document.addEventListener('change',function(e){var id=e.target.getAttribute&&e.t
   if(u==='biz'){fromS.forEach(function(x){S.biz.push({id:x.id,amt:x.amt,kind:bizKind(x.note),note:x.note,d:x.d,bank:1})});S.biz=S.biz.concat(fromB);moved=fromS.length}
   if(u==='on'){fromB.forEach(function(x){S.spends.push({id:x.id,amt:x.amt,cat:catFor({desc:x.note,cp:''}),note:x.note,d:x.d,kid:'',bank:1})});S.spends=S.spends.concat(fromS);moved=fromB.length}
   var gone=u==='off'?fromS.length+fromB.length:0;S.bankUse[id]=u;
-  if(u!=='off'){['spends','biz'].forEach(function(a){var dp='a|'+a+'|'+pre;for(var k in (S.del||{}))if(k.indexOf(dp)===0)delete S.del[k]});S.bankAt=0}
+  if(u!=='off'){S.bankOnAt=S.bankOnAt||{};S.bankOnAt[id]=Date.now();S.bankAt=0}
   save();render();toast(u==='off'?'Its purchases won\'t count'+(gone?', and I took out the '+gone+' it already added':'')+'. Bills still tick off.':(u==='biz'?'Its purchases go to Business now':'Its purchases count as ours now')+(moved?' ('+moved+' moved)':'')+'. Checking the bank…');if(u!=='off')bankSync(false)});
 document.addEventListener('submit',function(e){var f=e.target.closest('form[data-f="bktok"]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();bankSave()},true);
 
