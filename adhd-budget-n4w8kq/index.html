@@ -445,10 +445,10 @@ var SFIN_URL='https://beta-bridge.simplefin.org/';
 var BIZKINDS=[['supplies','Supplies'],['shipping','Shipping'],['apps','Apps and fees'],['ads','Ads'],['payroll','Payroll'],['ours','Paid for us (bills and cards)'],['other','Other']];
 var BIZKEY=[[/PAYROLL|GUSTO|\bADP\b/,'payroll'],
   [/COMENITY|CAPITAL ONE|DISCOVER|CHASE CARD|CARDMEMBER|SYNCB|BEST BUY|NORDSTROM|\bALLY\b|ROCKET|TOYOTA|PROGRESSIVE|AT&T|CITY OF|SLEMCO|STARLINK|\bADT\b|\bIRS\b|DEPT ?(OF )?REV|SOFI|PRIMERICA|DEPT EDUCATION|NELNET|EDFINANCIAL/,'ours'],
-  [/USPS|RITE ?FULFILLMENT|\bUPS\b|FEDEX|SHIPSTATION|PIRATE ?SHIP|STAMPS\.COM|SHIPPO|DHL/,'shipping'],
+  [/USPS|\bUPS\b|FEDEX|SHIPSTATION|PIRATE ?SHIP|STAMPS\.COM|SHIPPO|DHL/,'shipping'],
   [/FACEBK|FACEBOOK|\bMETA\b|GOOGLE ?ADS|GOOGLE \*ADS|PINTEREST|TIKTOK ?ADS|ETSY ADS|AMAZON ADS|AMZN ADV/,'ads'],
   [/ETSY|SHOPIFY|CANVA|ADOBE|KLAVIYO|SQUARESPACE|GODADDY|HOVER|INTUIT|QUICKBOOKS|APIFY|CHATGPT|OPENAI|ANTHROPIC|CLAUDE|DROPBOX|GOOGLE ?\*?(GSUITE|WORKSPACE)|PAYPAL FEE|JUDGE\.?ME/,'apps'],
-  [/JDS|ULINE|PRINTIFY|AMAZON|AMZN|LASER|THERMOFLASK|POLAR CAMEL|WALMART|SAM'?S|HOBBY LOBBY|MICHAELS|STAPLES|OFFICE DEPOT|\bLOWE|HOME DEPOT/,'supplies']];
+  [/JDS|RITE ?FULFILLMENT|ULINE|PRINTIFY|AMAZON|AMZN|LASER|THERMOFLASK|POLAR CAMEL|WALMART|SAM'?S|HOBBY LOBBY|MICHAELS|STAPLES|OFFICE DEPOT|\bLOWE|HOME DEPOT/,'supplies']];
 function bizKind(txt,amt){var up=String(txt||'').toUpperCase();if(/INTUIT/.test(up)&&!/PAYROLL/.test(up)&&num(amt)>=100)return 'payroll';for(var i=0;i<BIZKEY.length;i++)if(BIZKEY[i][0].test(up))return BIZKEY[i][1];return 'other'}
 function bizName(k){for(var i=0;i<BIZKINDS.length;i++)if(BIZKINDS[i][0]===k)return BIZKINDS[i][1];return 'Other'}
 function useOf(id){var u=(S.bankUse||{})[id];return u==='off'||u==='biz'?u:'on'}
@@ -506,7 +506,7 @@ function bankApply(tx,banks){var accts={},all=[];(banks||[]).forEach(function(b)
   outs.forEach(function(o){var t=o.t,u=useOf(t.a);if(used[t.id]||t.d<from||u==='off')return;if(t.type==='transfer'||MOVE.test(o.txt))return;
     var id='tx_'+t.id,dl=S.del||{},on0=num((S.bankOnAt||{})[t.a]);if(byId(S.spends,id)||byId(S.biz,id)||(dl['a|spends|'+id]||0)>on0||(dl['a|biz|'+id]||0)>on0)return; /* deleted before the account was last switched on = removed by the switch, not by her */
     var note=(t.cp||t.desc).replace(/\s+/g,' ').slice(0,40);
-    if(u==='biz'){S.biz.push({id:id,amt:o.v,kind:bizKind(o.txt,o.v),kv:2,note:note,d:t.d,bank:1});n.biz=(n.biz||0)+1;return}
+    if(u==='biz'){S.biz.push({id:id,amt:o.v,kind:bizKind(o.txt,o.v),kv:3,note:note,d:t.d,bank:1});n.biz=(n.biz||0)+1;return}
     S.spends.push({id:id,amt:o.v,cat:catFor(t),note:note,d:t.d,kid:'',bank:1});n.spends++});
   return n}
 function bankSync(loud){if(!bankOn()||!S.acct||!S.acct.hid||BK.busy)return Promise.resolve();BK.busy=1;if(!S.bankFrom)S.bankFrom=TMK+'-01';
@@ -515,7 +515,7 @@ function bankSync(loud){if(!bankOn()||!S.acct||!S.acct.hid||BK.busy)return Promi
       if(r.banks.some(function(b){return b.broken}))setTimeout(function(){toast('A bank needs attention in SimpleFIN. It\'s in Settings.')},2800)},
     function(e){BK.err=e&&e.msg||'The bank didn\'t answer.';if(loud)toast(BK.err)})
   .then(function(){BK.busy=0;soft()})}
-function bizRekind(){var n=0;(S.biz||[]).forEach(function(x){if(x.kv!==2&&x.bank){x.kind=bizKind(x.note,x.amt);x.kv=2;n++}});return n}
+function bizRekind(){var n=0;(S.biz||[]).forEach(function(x){if(x.kv!==3&&x.bank&&!x.man){x.kind=bizKind(x.note,x.amt);x.kv=3;n++}});return n}
 function bankAuto(){if(bizRekind())save();if(/[#&]bank\b/.test(location.hash)){S.bankBeta=true;save();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   if(!bankOn()||!S.acct||!S.acct.hid)return;if(!S.bankAt||Date.now()-S.bankAt>3*3600e3)setTimeout(function(){bankSync(false)},1500);
   else if(!BK.loaded){BK.loaded=1;api('bankList').then(function(r){S.banks=r.banks;writeLocal();soft()},function(){})}}
@@ -549,9 +549,9 @@ function bizSheet(id){var it=byId(S.biz||[],id);if(!it)return;OPEN={k:'biz',id:i
     '<button type="button" class="btn ghost" data-act="toours" style="margin-top:16px">This was ours, not the business</button><button type="button" class="btn ghost" data-act="bizdel">Delete</button>')}
 function bankClick(a,b){
   if(a==='bizedit'){bizSheet(b.dataset.id);return true}
-  if(a==='bizkind'){var bi=OPEN&&byId(S.biz||[],OPEN.id);if(bi){bi.kind=b.dataset.id;bi.kv=2;save();close();render();toast('Changed.')}return true}
+  if(a==='bizkind'){var bi=OPEN&&byId(S.biz||[],OPEN.id);if(bi){bi.kind=b.dataset.id;bi.kv=3;bi.man=1;save();close();render();toast('Changed.')}return true}
   if(a==='toours'){var bo=OPEN&&byId(S.biz||[],OPEN.id);if(bo){S.biz.splice(S.biz.indexOf(bo),1);S.spends.push({id:bo.id,amt:bo.amt,cat:catFor({desc:bo.note,cp:''}),note:bo.note,what:bo.what||'',d:bo.d,kid:'',bank:bo.bank?1:0});save();close();render();toast('Moved to your spending.')}return true}
-  if(a==='tobiz'){var so=OPEN&&byId(S.spends,OPEN.id);if(so){S.biz=S.biz||[];S.spends.splice(S.spends.indexOf(so),1);S.biz.push({id:so.id,amt:so.amt,kind:bizKind(so.note,so.amt),kv:2,note:so.note,what:so.what||'',d:so.d,bank:so.bank?1:0});save();close();render();toast('Moved to Business.')}return true}
+  if(a==='tobiz'){var so=OPEN&&byId(S.spends,OPEN.id);if(so){S.biz=S.biz||[];S.spends.splice(S.spends.indexOf(so),1);S.biz.push({id:so.id,amt:so.amt,kind:bizKind(so.note,so.amt),kv:3,note:so.note,what:so.what||'',d:so.d,bank:so.bank?1:0});save();close();render();toast('Moved to Business.')}return true}
   if(a==='bizdel'){var bd=OPEN&&byId(S.biz||[],OPEN.id);if(bd){var at=S.biz.indexOf(bd);S.biz.splice(at,1);save();close();render();toast('Deleted.',function(){S.biz.splice(at,0,bd);save();render()})}return true}
   if(a==='bank-add'){bankConnect();return true}
   if(a==='bank-sync'){b.disabled=true;b.textContent='Checking…';bankSync(true);return true}
@@ -561,7 +561,7 @@ function bankClick(a,b){
 document.addEventListener('change',function(e){var id=e.target.getAttribute&&e.target.getAttribute('data-bank-use');if(!id)return;S.bankUse=S.bankUse||{};S.biz=S.biz||[];
   var u=e.target.value,pre='tx_'+id+':',mine=function(x){return x.bank&&x.id.indexOf(pre)===0},moved=0;
   var fromS=S.spends.filter(mine),fromB=S.biz.filter(mine);S.spends=S.spends.filter(function(x){return !mine(x)});S.biz=S.biz.filter(function(x){return !mine(x)});
-  if(u==='biz'){fromS.forEach(function(x){S.biz.push({id:x.id,amt:x.amt,kind:bizKind(x.note,x.amt),kv:2,note:x.note,d:x.d,bank:1})});S.biz=S.biz.concat(fromB);moved=fromS.length}
+  if(u==='biz'){fromS.forEach(function(x){S.biz.push({id:x.id,amt:x.amt,kind:bizKind(x.note,x.amt),kv:3,note:x.note,d:x.d,bank:1})});S.biz=S.biz.concat(fromB);moved=fromS.length}
   if(u==='on'){fromB.forEach(function(x){S.spends.push({id:x.id,amt:x.amt,cat:catFor({desc:x.note,cp:''}),note:x.note,d:x.d,kid:'',bank:1})});S.spends=S.spends.concat(fromS);moved=fromB.length}
   var gone=u==='off'?fromS.length+fromB.length:0;S.bankUse[id]=u;
   if(u!=='off'){S.bankOnAt=S.bankOnAt||{};S.bankOnAt[id]=Date.now();S.bankAt=0}
