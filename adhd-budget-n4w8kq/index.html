@@ -201,6 +201,11 @@ input:focus,select:focus{border-color:var(--ink);outline:0}
 .linkb{color:var(--cocoa);text-decoration:underline;font-weight:700;min-height:36px}
 @media(min-width:960px){.welcome{max-width:680px;margin-top:9vh}.welcome .hint,.welcome .fld input{font-size:17px}.welcome .fld span{font-size:16px}.welcome .pill{font-size:14px;padding:5px 12px}.welcome .btn{font-size:17px;min-height:54px}.welcome .hand{font-size:18px}}
 
+/* bank connection */
+.bank{border-top:1px solid var(--line);padding:12px 0 6px;margin-top:6px}
+.bank .ct{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.bank .chk .mut{font-size:13px}
+
 </style>
 </head>
 <body>
@@ -274,7 +279,7 @@ S=(SAMPLE?null:load())||(SAMPLE&&window.BP_SAMPLE(fresh,iso,T,add,uid))||fresh()
 var API='https://us-central1-finding-me-again.cloudfunctions.net/budgetApi',
   FBCFG={apiKey:'AIzaSyDksOdAooScJQRwBNF47jhVKbvG7469hsE',authDomain:'finding-me-again.firebaseapp.com',projectId:'finding-me-again',appId:'1:315486592620:web:c052cb65bf048765a2c249'},
   VAPID='BJOFFjsOKQ19ii3HHmOowPsWcEyrRiG4EGinG-VZudACUSTUH49PzkOV7D41jW5e8_c8Vpj6AOP9UAACFbHizLw',
-  ARR=['pay','bills','spends','cats','kids','debts','jars','wish'],MAPS=['paid','ovr','checks'],SCAL=['sun','dmode','extra','roll','cushion'];
+  ARR=['pay','bills','spends','cats','kids','debts','jars','wish'],MAPS=['paid','ovr','checks','bankUse'],SCAL=['sun','dmode','extra','roll','cushion','bankBeta'];
 var SNAP=null,SY={busy:0,again:0,err:'',t:0,dirty:0};
 
 function snapOf(s){var o={};ARR.forEach(function(a){(s[a]||[]).forEach(function(it){o['a|'+a+'|'+it.id]=JSON.stringify(it)})});
@@ -416,9 +421,90 @@ function startSync(){SNAP=snapOf(S);
   if(S.joinCode&&S.acct&&S.acct.hid)ask('Join the shared budget? It takes the place of what\'s on this phone now. A copy of this phone\'s budget is kept.','Join it',function(){api('join',{code:S.joinCode}).then(function(r){S.joinCode='';useRemote(r);go('home');toast('You\'re in. This is the shared budget.')},function(e){S.joinCode='';writeLocal();toast(e.msg||'That link didn\'t work.')})});
   else if(S.joinCode&&S.started&&!S.acct){S.tab='set';toast('Make your account or sign in to join the shared budget.')}
   if(S.acct&&S.acct.hid){syncNow();queuePush()}
+  bankAuto();
   setInterval(function(){if(document.visibilityState==='visible'&&S.acct&&S.acct.hid)syncNow()},40000);
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S.acct&&S.acct.hid)syncNow()});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S.acct&&S.acct.hid){syncNow();bankAuto()}});
   window.addEventListener('online',function(){if(S.acct&&S.acct.hid)syncNow()})}
+
+/* BANK CONNECTION (added 2026-12-18, Teller)
+   Only shows for budgets that turned it on (open the app once with #bank at the end of the address).
+   The bank login happens in Teller's own window; the app never sees the password. The server keeps the
+   bank token locked and sends back only transactions. What the app does with them:
+   - ticks a bill paid when its payment shows up (name on the statement + amount close + date close)
+   - adds money to a savings jar when its transfer shows up
+   - adds card and debit purchases to Spending with a category guess (only from accounts set to count,
+     never transfers, card payments or bill payments; a purchase she deleted never comes back) */
+var TELLER_APP='',TELLER_ENV='development';
+var BK={busy:0,err:'',loaded:0};
+function bankOn(){return !!(S.bankBeta||(S.banks&&S.banks.length))}
+function tellerLoad(){if(window.TellerConnect)return Promise.resolve();if(tellerLoad.p)return tellerLoad.p;
+  tellerLoad.p=new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.teller.io/connect/connect.js';s.onload=ok;s.onerror=function(){tellerLoad.p=null;no({msg:'The bank window could not load. Check your internet and try again.'})};document.head.appendChild(s)});return tellerLoad.p}
+function bankConnect(enrollmentId){if(!TELLER_APP)return toast('The bank connection is almost ready. Check back soon.');if(!S.acct||!S.acct.hid)return toast('Make your account first, then connect your bank.');
+  tellerLoad().then(function(){var o={applicationId:TELLER_APP,environment:TELLER_ENV,products:['transactions'],selectAccount:'disabled',
+      onSuccess:function(en){toast('Connecting…');api('bankAdd',{accessToken:en.accessToken,enrollmentId:en.enrollment&&en.enrollment.id,institution:en.enrollment&&en.enrollment.institution&&en.enrollment.institution.name})
+        .then(function(r){S.banks=r.banks;writeLocal();render();return bankSync(true)},function(e){toast(e.msg||'That didn\'t connect. Try again.')})},
+      onExit:function(){}};
+    if(enrollmentId)o.enrollmentId=enrollmentId;window.TellerConnect.setup(o).open()},function(e){toast(e.msg)})}
+/* words that say which bill a bank line belongs to */
+var BWORDS_SKIP=/^(the|our|my|card|payment|bill|plan|tax|loan|car|student|subscription|min|insurance|phone|phones|internet|electric|security)$/i;
+function billWords(x){if(x.bank)return String(x.bank).split(',').map(function(w){return w.trim().toUpperCase()}).filter(Boolean);
+  var w=String(x.t||'').replace(/\(.*?\)/g,' ').split(/\s+/).filter(function(w){return w.length>=3&&!BWORDS_SKIP.test(w)});return w.length?[w[0].toUpperCase()]:[]}
+function hasWord(text,words){return words.some(function(w){return w&&text.indexOf(w)>=0})}
+var MOVE=/online transfer|transfer (to|from)|payment to chase card|chase credit crd|credit crd|e-?payment|autopay|auto pymt|payment thank you|mobile pmt|mobile pymt|crd epay|zelle|venmo|cash app/i;
+var CATMAP={groceries:/grocer/,fuel:/gas|fuel/,dining:/eating|food|dining/,bar:/eating|fun/,home:/house|home/,utilities:/house|home/,health:/personal|health/,clothing:/personal|cloth/,
+  entertainment:/fun/,sport:/fun|kid/,shopping:/house|shop/,general:/house/,electronics:/fun|house/,education:/kid|school/,phone:/house/,service:/house/,transport:/gas|car/,transportation:/gas|car/,charity:/gift/};
+function catFor(t){var r=CATMAP[t.cat];if(!r)return '';var c=S.cats.filter(function(c){return r.test(c.t.toLowerCase())})[0];return c?c.id:''}
+/* which way is "money out" on a card account: the opposite of how its payments look */
+function outSign(acct,list){if(acct.type!=='credit')return -1;var pays=list.filter(function(t){return t.a===acct.id&&/payment|thank you|autopay|pymt|pmt/i.test(t.desc)});
+  if(pays.length){var neg=pays.filter(function(t){return t.amt<0}).length;return neg>=pays.length/2?1:-1}return -1}
+function bankApply(tx,banks){var accts={},all=[];(banks||[]).forEach(function(b){(b.accounts||[]).forEach(function(a){accts[a.id]={id:a.id,type:a.type,name:a.name,inst:b.inst}})});
+  S.bankUse=S.bankUse||{};Object.keys(accts).forEach(function(id){if(!S.bankUse[id])S.bankUse[id]=/business|biz/i.test(accts[id].name+' '+accts[id].inst)?'off':'on'});
+  var sign={};Object.keys(accts).forEach(function(id){sign[id]=outSign(accts[id],tx)});
+  var from=S.bankFrom||(TMK+'-01'),n={bills:0,spends:0,jars:0},used={};
+  var outs=tx.filter(function(t){return t.st==='posted'&&accts[t.a]&&t.amt*sign[t.a]>0}).map(function(t){return {t:t,v:Math.round(Math.abs(t.amt)*100)/100,txt:(t.desc+' '+t.cp).toUpperCase()}});
+  // 1. bills
+  var due=flows(add(from,-10),add(TD,10)).filter(function(x){return x.k==='bill'});
+  due.forEach(function(f){var key=f.id+'|'+f.d,was=S.paid[key];if(typeof was==='string'){used[was]=1;return}var bl=byId(S.bills,f.id);if(!bl)return;var words=billWords(bl),best=null;
+    outs.forEach(function(o){if(used[o.t.id])return;var dd=diff(f.d,o.t.d);if(dd<-8||dd>6)return;var close=Math.abs(o.v-f.amt)<=Math.max(2,f.amt*0.25),exact=Math.abs(o.v-f.amt)<0.011;
+      if((hasWord(o.txt,words)&&close)||(exact&&f.amt>=20&&!words.length)){var sc=Math.abs(o.v-f.amt)+Math.abs(dd);if(!best||sc<best.sc)best={o:o,sc:sc}}});
+    if(!best)return;used[best.o.t.id]=1;if(was)return; /* ticked by hand already: just claim its payment */
+    S.paid[key]=best.o.t.id;if(Math.abs(best.o.v-f.amt)>=1&&S.ovr[key]==null)S.ovr[key]=best.o.v;n.bills++});
+  // 2. savings jars
+  S.jars.forEach(function(j){if(!j.bank)return;var words=billWords({bank:j.bank}),amt=num(j.bamt);j.log=j.log||[];
+    outs.forEach(function(o){if(used[o.t.id]||o.t.d<from||!hasWord(o.txt,words))return;if(amt&&Math.abs(o.v-amt)>0.011)return;used[o.t.id]=1;
+      if(j.log.some(function(l){return l.tx===o.t.id}))return;j.log.push({d:o.t.d,amt:o.v,tx:o.t.id});j.saved=Math.round((num(j.saved)+o.v)*100)/100;n.jars++})});
+  // 3. spending
+  outs.forEach(function(o){var t=o.t;if(used[t.id]||t.d<from||S.bankUse[t.a]==='off')return;if(t.type==='transfer'||MOVE.test(o.txt))return;
+    var id='tx_'+t.id;if(byId(S.spends,id)||(S.del&&S.del['a|spends|'+id]))return;
+    S.spends.push({id:id,amt:o.v,cat:catFor(t),note:(t.cp||t.desc).replace(/\s+/g,' ').slice(0,40),d:t.d,kid:'',bank:1});n.spends++});
+  return n}
+function bankSync(loud){if(!bankOn()||!S.acct||!S.acct.hid||BK.busy)return Promise.resolve();BK.busy=1;if(!S.bankFrom)S.bankFrom=TMK+'-01';
+  return api('bankTx',{start:add(S.bankFrom<add(TD,-40)?add(TD,-40):S.bankFrom,-10)}).then(function(r){S.banks=r.banks;var n=bankApply(r.tx||[],r.banks);S.bankAt=Date.now();BK.err='';save();
+      if(loud||n.bills||n.spends||n.jars)toast(n.bills||n.spends||n.jars?'From the bank: '+[n.bills?n.bills+(n.bills>1?' bills paid':' bill paid'):'',n.spends?n.spends+(n.spends>1?' purchases':' purchase'):'',n.jars?n.jars+' savings':''].filter(Boolean).join(', ')+'.':'All caught up with the bank.');
+      if(r.banks.some(function(b){return b.broken}))toast('One bank needs you to log in again. It\'s in Settings.')},
+    function(e){BK.err=e&&e.msg||'The bank didn\'t answer.';if(loud)toast(BK.err)})
+  .then(function(){BK.busy=0;soft()})}
+function bankAuto(){if(/[#&]bank\b/.test(location.hash)){S.bankBeta=true;save();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  if(!bankOn()||!S.acct||!S.acct.hid)return;if(!S.bankAt||Date.now()-S.bankAt>3*3600e3)setTimeout(function(){bankSync(false)},1500);
+  else if(!BK.loaded){BK.loaded=1;api('bankList').then(function(r){S.banks=r.banks;writeLocal();soft()},function(){})}}
+function vBank(){if(!bankOn()||(SAMPLE&&!S.real))return '';var h='<div class="card"><h3>Your <em>bank</em></h3>';
+  if(!S.acct||!S.acct.hid)return h+'<p class="hint">Connecting a bank needs your account, so make it above first.</p></div>';
+  var bs=S.banks||[];
+  if(!bs.length)h+='<p class="hint">Connect your bank and I\'ll tick off bills when they\'re paid, add your purchases to Spending, and fill your savings jars. You log in on your bank\'s own screen. I never see your password, and I can\'t move money.</p>';
+  else h+='<p class="hint">'+(S.bankAt?'Last checked '+esc(rel(iso(new Date(S.bankAt))))+' at '+new Date(S.bankAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.':'Not checked yet.')+(BK.err?' ('+esc(BK.err)+')':'')+'</p>'+
+    bs.map(function(b){return '<div class="bank"><div class="ct"><b>'+esc(b.inst)+'</b>'+(b.broken?'<button type="button" class="btn sm" data-act="bank-fix" data-id="'+esc(b.id)+'">Log in again</button>':'')+'</div>'+
+      (b.accounts||[]).map(function(a){var on=(S.bankUse||{})[a.id]!=='off';return '<label class="chk"><input type="checkbox" data-bank-use="'+esc(a.id)+'"'+(on?' checked':'')+'>'+esc(a.name)+(a.last4?' ••'+esc(a.last4):'')+' <span class="mut">'+(on?'· its purchases count':'· purchases not counted')+'</span></label>'}).join('')+
+      '<button type="button" class="linkb" data-act="bank-rm" data-id="'+esc(b.id)+'">Disconnect '+esc(b.inst)+'</button></div>'}).join('')+
+    '<p class="hint">Uncheck an account (like a business one) to keep its purchases out of Spending. Its bill payments still tick off your bills.</p>';
+  return h+'<div class="fb"><button type="button" class="btn sm" data-act="bank-add">'+(bs.length?'Connect another bank':'Connect my bank')+'</button>'+(bs.length?'<button type="button" class="btn sm ghost" data-act="bank-sync">Check the bank now</button>':'')+'</div></div>'}
+function bankClick(a,b){
+  if(a==='bank-add'){bankConnect();return true}
+  if(a==='bank-fix'){bankConnect(b.dataset.id);return true}
+  if(a==='bank-sync'){b.disabled=true;b.textContent='Checking…';bankSync(true);return true}
+  if(a==='bank-rm'){var bk=(S.banks||[]).filter(function(x){return x.id===b.dataset.id})[0];if(!bk)return true;
+    ask('Disconnect '+bk.inst+'? What it already added stays in your budget.','Disconnect',function(){api('bankRemove',{id:bk.id}).then(function(r){S.banks=r.banks;writeLocal();render();toast('Disconnected.')},function(e){toast(e.msg||'Try again.')})});return true}
+  return false}
+document.addEventListener('change',function(e){var id=e.target.getAttribute&&e.target.getAttribute('data-bank-use');if(!id)return;S.bankUse=S.bankUse||{};S.bankUse[id]=e.target.checked?'on':'off';save();render();toast(e.target.checked?'Its purchases will count.':'Its purchases won\'t count. Bills still tick off.')});
 
 if(SAMPLE){var real=load();if(real&&real.real)S=real}
 S.mk=TMK;
@@ -442,7 +528,7 @@ function flows(a,b){var out=[];S.pay.forEach(function(p){payDates(p,a,b).forEach
   return out.sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:x.k===y.k?0:x.k==='pay'?-1:1})}
 function ov(id,d,base){var k=id+'|'+d;return S.ovr[k]!=null?num(S.ovr[k]):base}
 function activeDebts(){return S.debts.filter(function(d){return num(d.bal)>0})}
-function activeJars(){return S.jars.filter(function(j){return num(j.saved)<num(j.goal)})}
+function activeJars(){return S.jars.filter(function(j){return !num(j.goal)||num(j.saved)<num(j.goal)})}
 function plan(mk,depth){depth=depth||0;var a=mk+'-01',z=mEnd(mk),f=flows(a,z),pays=f.filter(function(x){return x.k==='pay'}),bills=f.filter(function(x){return x.k==='bill'});
   var inc=sum(pays,function(x){return x.amt}),bt=sum(bills,function(x){return x.amt}),jt=sum(activeJars(),function(j){return num(j.mo)}),
     ad=activeDebts(),dt=ad.length?sum(ad,function(d){return num(d.min)})+num(S.extra):0;
@@ -529,8 +615,8 @@ function flowRow(x){var ch=x.ch?' · <span class="pill">changed this time</span>
   if(x.k==='pay')return '<div class="row pay">'+main('payday, '+esc(rel(x.d)),'+'+money(x.amt,1))+'</div>';
   var late=!x.paid&&x.d<TD;return '<div class="row'+(x.paid?' done':'')+'"><button type="button" class="tick" aria-pressed="'+x.paid+'" data-act="paid" data-id="'+x.id+'" data-d="'+x.d+'" aria-label="paid: '+esc(x.t)+'"></button>'+main((late?'<span class="pill late">was due '+esc(rel(x.d))+'</span>':esc(rel(x.d)))+(x.auto?' · autopay':''),money(x.amt))+'</div>'}
 function catBar(c,mk){var sp=catSpent(c.id,mk),l=num(c.lim);return '<div class="cbar'+(l&&sp>l?' over':'')+'"><div class="ct"><b>'+esc(c.t)+'</b><span>'+money(sp)+(l?' of '+money(l,1):'')+'</span></div>'+(l?bar(sp/l,sp>l):'')+'</div>'}
-function jarCard(j){var p=num(j.goal)?num(j.saved)/num(j.goal):0;return '<button type="button" class="jar'+(p>=1?' full':'')+'" data-act="jar" data-id="'+j.id+'">'+ring(p,Math.round(p*100)+'%')+'<b>'+esc(j.t)+'</b><i>'+money(num(j.saved),1)+' of '+money(num(j.goal),1)+'</i></button>'}
-function spendRow(x){var k=x.kid&&kid(x.kid);return row(esc(x.note||cat(x.cat).t),esc(cat(x.cat).t)+(k?' · '+esc(k.t):'')+' · '+esc(rel(x.d)),money(num(x.amt)),{act:'editspend',id:x.id})}
+function jarCard(j){var g=num(j.goal),p=g?num(j.saved)/g:0;return '<button type="button" class="jar'+(g&&p>=1?' full':'')+'" data-act="jar" data-id="'+j.id+'">'+ring(g?p:1,g?Math.round(p*100)+'%':'saved')+'<b>'+esc(j.t)+'</b><i>'+money(num(j.saved),1)+(g?' of '+money(g,1):' so far')+'</i></button>'}
+function spendRow(x){var k=x.kid&&kid(x.kid);return row(esc(x.note||cat(x.cat).t),esc(cat(x.cat).t)+(k?' · '+esc(k.t):'')+' · '+esc(rel(x.d))+(x.bank?' · from the bank':''),money(num(x.amt)),{act:'editspend',id:x.id})}
 
 /* BILLS */
 function vBills(){var v=sub('bills','pay'),h=exampleBar()+seg('bills',[['pay','By paycheck'],['cal','Calendar'],['all','All bills'],['in','Paychecks']]);
@@ -605,7 +691,7 @@ function vGoals(){var v=sub('goals','debt'),h=exampleBar()+seg('goals',[['debt',
   return h}
 
 /* SETTINGS */
-function vSet(){var h=exampleBar()+'<div class="narrow">'+vAcct()+vPush();
+function vSet(){var h=exampleBar()+'<div class="narrow">'+vAcct()+vPush()+vBank();
   h+='<form class="card" data-f="name"><label class="fld"><span>Your first name</span><input id="sname" value="'+esc(S.name)+'" autocomplete="off"></label><label class="fld"><span>My week starts on</span><select id="ssun"><option value="1"'+(S.sun?' selected':'')+'>Sunday</option><option value="0"'+(!S.sun?' selected':'')+'>Monday</option></select></label><button class="btn sm" type="submit">Save</button></form>';
   h+='<div class="card"><h3>Kids</h3><p class="hint">So kid costs can be split up by kid.</p>'+S.kids.map(function(k){return '<div class="row" style="padding:4px 0;min-height:48px"><span class="rm"><b>'+esc(k.t)+'</b></span><button type="button" class="x" data-act="delkid" data-id="'+k.id+'" aria-label="remove '+esc(k.t)+'">×</button></div>'}).join('')+
     '<form class="fb" data-f="kid" style="margin:8px 0 0"><input id="kidname" placeholder="first name" aria-label="kid\'s name" autocomplete="off" style="flex:1"><button class="btn sm" type="submit">Add</button></form></div>';
@@ -613,7 +699,7 @@ function vSet(){var h=exampleBar()+'<div class="narrow">'+vAcct()+vPush();
   h+='<div class="card"><h3>Backups</h3><p class="hint">'+(S.acct&&S.acct.hid?'Your budget is saved in your account too. A backup file is an extra copy you keep yourself.':'Right now everything stays on this device. Make an account above to save it online, or save a backup file now and then.')+'</p><p class="hint">'+(S.lastBackup?'Last backup: '+esc(fmt(S.lastBackup)):'No backup saved yet.')+'</p><div class="fb"><button type="button" class="btn sm" data-act="backup">Save a backup</button><button type="button" class="btn sm ghost" data-act="restore">Bring back a backup</button><button type="button" class="btn sm ghost" data-act="csv">Copy my spending for a spreadsheet</button></div></div>';
   h+='<div class="card soft"><h3>Put it on your <em>home screen</em></h3><p class="hint"><b>iPhone:</b> open it in Safari, tap the share button, then "Add to Home Screen".<br><b>Android:</b> open it in Chrome, tap the three dots, then "Add to Home screen".</p><p class="hint">On iPhone, Safari can clear saved websites you haven\'t opened in 7 days. Adding it to your home screen keeps it safe.</p></div>';
   h+='<div class="card"><h3>Start over</h3><p class="hint">This clears every number in this app on this device.</p><button type="button" class="btn sm ghost" data-act="wipe">Clear everything</button></div>';
-  return h+'</div><p class="foot">No bank login. No ads. Account optional. Works without wifi.</p>'}
+  return h+'</div><p class="foot">'+(bankOn()?'Bank connection optional.':'No bank login.')+' No ads. Account optional. Works without wifi.</p>'}
 
 /* WELCOME */
 function vWelcome(){return '<div class="welcome"><span class="kick">adhd budget</span><h1>One number. <em>No shame.</em></h1><p class="hand">for the mom who avoids opening the bank app</p>'+
@@ -624,9 +710,9 @@ function vWelcome(){return '<div class="welcome"><span class="kick">adhd budget<
 /* SHEETS */
 var FORMS={
   pay:{t:'paycheck',f:[['t','Name','text','my job'],['amt','Amount that lands in the bank','$'],['freq','How often','sel',[['2weeks','every 2 weeks'],['weekly','every week'],['twice','twice a month'],['monthly','once a month']]],['next','Next payday','date','',function(v){return v.freq!=='twice'}],['d1','First payday of the month (day)','num','1',function(v){return v.freq==='twice'}],['d2','Second payday of the month (day)','num','15',function(v){return v.freq==='twice'}]]},
-  bill:{t:'bill',f:[['t','Name','text','phone bill'],['amt','Amount','$'],['freq','How often','sel',[['monthly','every month'],['yearly','once a year'],['once','just once']]],['day','Day of the month it\'s due','num','15',function(v){return v.freq==='monthly'}],['date','Date it\'s due','date','',function(v){return v.freq!=='monthly'}],['auto','It pays itself (autopay)','chk'],['sub','It\'s a subscription','chk'],['kid','For one of the kids','kid']]},
+  bill:{t:'bill',f:[['t','Name','text','phone bill'],['amt','Amount','$'],['freq','How often','sel',[['monthly','every month'],['yearly','once a year'],['once','just once']]],['day','Day of the month it\'s due','num','15',function(v){return v.freq==='monthly'}],['date','Date it\'s due','date','',function(v){return v.freq!=='monthly'}],['auto','It pays itself (autopay)','chk'],['sub','It\'s a subscription','chk'],['kid','For one of the kids','kid'],['bank','Name on the bank statement (optional)','text','ROCKET MORTGAGE',function(){return bankOn()}]]},
   debt:{t:'debt',f:[['t','Name','text','credit card'],['bal','What you still owe','$'],['min','Smallest payment each month','$'],['rate','Interest rate (%)','num','24.9']]},
-  jar:{t:'jar',f:[['t','Name','text','Christmas 2027'],['goal','Goal','$'],['saved','Already in it','$'],['mo','Put in each month','$'],['by','Want it by (optional)','month']]},
+  jar:{t:'jar',f:[['t','Name','text','Christmas 2027'],['goal','Goal (optional)','$'],['saved','Already in it','$'],['mo','Put in each month','$'],['by','Want it by (optional)','month'],['bank','Name on the bank statement (optional)','text','PRIMERICA',function(){return bankOn()}],['bamt','Amount each time (optional)','$','',function(){return bankOn()}]]},
   cat:{t:'category',f:[['t','Name','text','groceries'],['lim','Limit each month','$'],['kid','Kid costs go here','chk']]}};
 var LIST={pay:'pay',bill:'bills',debt:'debts',jar:'jars',cat:'cats'};
 var OPEN=null;
@@ -659,7 +745,7 @@ function spendSheet(id,pre){var it=id?byId(S.spends,id):null,c=it?it.cat:pre&&pr
 function kidChips(){var w=el('skids');if(!w)return;var c=cat(OPEN.cat);w.innerHTML=S.kids.length&&(c.kid||OPEN.kid)?'<p class="lab" style="margin:14px 0 8px">for which kid</p><div class="chips">'+S.kids.map(function(k){return '<button type="button" class="chip" data-act="skid" data-id="'+k.id+'" aria-pressed="'+(OPEN.kid===k.id)+'">'+esc(k.t)+'</button>'}).join('')+'</div>':''}
 function moneySheet(kind,id){var it=byId(kind==='jar'?S.jars:S.debts,id);if(!it)return;OPEN={k:kind+'add',id:id};
   sheet('<div class="shead"><h2>'+(kind==='jar'?ti(it.t):'Paid on '+ti(it.t))+'</h2><button type="button" class="x" data-act="close" aria-label="close">×</button></div>'+
-    (kind==='jar'?'<p class="hint">'+money(num(it.saved))+' of '+money(num(it.goal),1)+' saved.'+(jarNeed(it)?' About '+money(jarNeed(it),1)+' a month gets you there by '+mkName(it.by)+'.':'')+'</p>':'<p class="hint">'+money(num(it.bal))+' left right now.</p>')+
+    (kind==='jar'?'<p class="hint">'+money(num(it.saved))+(num(it.goal)?' of '+money(num(it.goal),1):'')+' saved.'+(jarNeed(it)?' About '+money(jarNeed(it),1)+' a month gets you there by '+mkName(it.by)+'.':'')+'</p>':'<p class="hint">'+money(num(it.bal))+' left right now.</p>')+
     '<form data-f="madd"><label class="fld"><span>'+(kind==='jar'?'How much did you put in?':'How much did you pay?')+'</span><input id="madd" class="amt" inputmode="decimal" placeholder="$0" autocomplete="off"></label><button class="btn" type="submit">'+(kind==='jar'?'Add it to the jar':'Take it off')+'</button>'+
     (kind==='jar'?'<button type="button" class="btn ghost" data-act="jartake">I took money out</button>':'')+'<button type="button" class="btn ghost" data-act="edit" data-k="'+kind+'" data-id="'+id+'">Change the details</button></form>')}
 /* weekly check-in, one card at a time */
@@ -729,7 +815,7 @@ function afterSpend(){var s=safe();toast('Saved. '+money(s.week,1)+' safe to spe
 
 /* clicks */
 document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,id=b.dataset.id;
-  if(acctClick(a,b))return;
+  if(acctClick(a,b)||bankClick(a,b))return;
   if(b.classList.contains('sheet')&&e.target!==b)return;
   if(a==='tab')return go(b.dataset.t);
   if(a==='go')return go(b.dataset.t,b.dataset.v);
