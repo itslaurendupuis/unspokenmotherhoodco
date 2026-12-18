@@ -468,7 +468,7 @@ function catFor(t){var name='',r=CATMAP[t.cat];if(!r){var up=(t.desc+' '+t.cp).t
 function outSign(acct,list){if(acct.type!=='credit')return -1;var pays=list.filter(function(t){return t.a===acct.id&&/payment|thank you|autopay|pymt|pmt/i.test(t.desc)});
   if(pays.length){var neg=pays.filter(function(t){return t.amt<0}).length;return neg>=pays.length/2?1:-1}return -1}
 function bankApply(tx,banks){var accts={},all=[];(banks||[]).forEach(function(b){(b.accounts||[]).forEach(function(a){accts[a.id]={id:a.id,type:a.type,name:a.name,inst:b.inst}})});
-  S.bankUse=S.bankUse||{};Object.keys(accts).forEach(function(id){if(!S.bankUse[id])S.bankUse[id]=/business|biz/i.test(accts[id].name+' '+accts[id].inst)?'off':'on'});
+  S.bankUse=S.bankUse||{};Object.keys(accts).forEach(function(id){if(!S.bankUse[id])S.bankUse[id]=/business|\bbus\b|\bbiz\b|\bllc\b/i.test(accts[id].name)?'off':'on'});
   var sign={};Object.keys(accts).forEach(function(id){sign[id]=outSign(accts[id],tx)});
   var from=S.bankFrom||(TMK+'-01'),n={bills:0,spends:0,jars:0},used={};
   var outs=tx.filter(function(t){return t.st==='posted'&&accts[t.a]&&t.amt*sign[t.a]>0}).map(function(t){return {t:t,v:Math.round(Math.abs(t.amt)*100)/100,txt:(t.desc+' '+t.cp).toUpperCase()}});
@@ -514,7 +514,7 @@ function bankClick(a,b){
   if(a==='bank-rm'){var bk=(S.banks||[]).filter(function(x){return x.id===b.dataset.id})[0];if(!bk)return true;
     ask('Disconnect this SimpleFIN connection? What it already added stays in your budget. You can also delete the app connection on SimpleFIN\'s site.','Disconnect',function(){api('bankRemove',{id:bk.id}).then(function(r){S.banks=r.banks;writeLocal();render();toast('Disconnected.')},function(e){toast(e.msg||'Try again.')})});return true}
   return false}
-document.addEventListener('change',function(e){var id=e.target.getAttribute&&e.target.getAttribute('data-bank-use');if(!id)return;S.bankUse=S.bankUse||{};S.bankUse[id]=e.target.checked?'on':'off';save();render();toast(e.target.checked?'Its purchases will count.':'Its purchases won\'t count. Bills still tick off.')});
+document.addEventListener('change',function(e){var id=e.target.getAttribute&&e.target.getAttribute('data-bank-use');if(!id)return;S.bankUse=S.bankUse||{};var on=e.target.checked;S.bankUse[id]=on?'on':'off';var gone=0;if(!on){var pre='tx_'+id+':';S.spends=S.spends.filter(function(x){if(x.bank&&x.id.indexOf(pre)===0){gone++;return false}return true})}if(on){var dp='a|spends|tx_'+id+':';for(var k in (S.del||{}))if(k.indexOf(dp)===0)delete S.del[k];S.bankAt=0}save();render();toast(on?'Its purchases will count. Checking the bank…':'Its purchases won\'t count'+(gone?', and I took out the '+gone+' it already added':'')+'. Bills still tick off.');if(on)bankSync(false)});
 document.addEventListener('submit',function(e){var f=e.target.closest('form[data-f="bktok"]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();bankSave()},true);
 
 if(SAMPLE){var real=load();if(real&&real.real)S=real}
