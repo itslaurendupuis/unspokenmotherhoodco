@@ -205,6 +205,8 @@ input:focus,select:focus{border-color:var(--ink);outline:0}
 .bank{border-top:1px solid var(--line);padding:12px 0 6px;margin-top:6px}
 .bank .ct{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
 .bank .chk .mut{font-size:13px}
+.steps-list{margin:6px 0 14px;padding-left:20px;line-height:1.55}.steps-list li{margin:4px 0}
+#bktok{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;resize:vertical}
 
 </style>
 </head>
@@ -426,25 +428,26 @@ function startSync(){SNAP=snapOf(S);
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S.acct&&S.acct.hid){syncNow();bankAuto()}});
   window.addEventListener('online',function(){if(S.acct&&S.acct.hid)syncNow()})}
 
-/* BANK CONNECTION (added 2026-12-18, Teller)
+/* BANK CONNECTION (added 2026-12-18, SimpleFIN Bridge; Teller shut its API down in July 2026)
    Only shows for budgets that turned it on (open the app once with #bank at the end of the address).
-   The bank login happens in Teller's own window; the app never sees the password. The server keeps the
-   bank token locked and sends back only transactions. What the app does with them:
+   The bank logins happen on SimpleFIN's own site; the app never sees a password. She pastes a one-time
+   Setup Token here, the server claims it and keeps the access locked, and sends back only transactions.
+   SimpleFIN updates about once a day and wants 24 checks a day or fewer (the server waits 20 minutes between). What the app does:
    - ticks a bill paid when its payment shows up (name on the statement + amount close + date close)
    - adds money to a savings jar when its transfer shows up
    - adds card and debit purchases to Spending with a category guess (only from accounts set to count,
      never transfers, card payments or bill payments; a purchase she deleted never comes back) */
-var TELLER_APP='',TELLER_ENV='development';
+var SFIN_URL='https://beta-bridge.simplefin.org/';
 var BK={busy:0,err:'',loaded:0};
 function bankOn(){return !!(S.bankBeta||(S.banks&&S.banks.length))}
-function tellerLoad(){if(window.TellerConnect)return Promise.resolve();if(tellerLoad.p)return tellerLoad.p;
-  tellerLoad.p=new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.teller.io/connect/connect.js';s.onload=ok;s.onerror=function(){tellerLoad.p=null;no({msg:'The bank window could not load. Check your internet and try again.'})};document.head.appendChild(s)});return tellerLoad.p}
-function bankConnect(enrollmentId){if(!TELLER_APP)return toast('The bank connection is almost ready. Check back soon.');if(!S.acct||!S.acct.hid)return toast('Make your account first, then connect your bank.');
-  tellerLoad().then(function(){var o={applicationId:TELLER_APP,environment:TELLER_ENV,products:['transactions'],selectAccount:'disabled',
-      onSuccess:function(en){toast('Connecting…');api('bankAdd',{accessToken:en.accessToken,enrollmentId:en.enrollment&&en.enrollment.id,institution:en.enrollment&&en.enrollment.institution&&en.enrollment.institution.name})
-        .then(function(r){S.banks=r.banks;writeLocal();render();return bankSync(true)},function(e){toast(e.msg||'That didn\'t connect. Try again.')})},
-      onExit:function(){}};
-    if(enrollmentId)o.enrollmentId=enrollmentId;window.TellerConnect.setup(o).open()},function(e){toast(e.msg)})}
+function bankConnect(){if(!S.acct||!S.acct.hid)return toast('Make your account first, then connect your bank.');
+  sheet(head('Connect your <em>bank</em>')+'<p class="hint">Your bank logins go to SimpleFIN, a small company that only reads transactions. It can\'t move money, and this app never sees your passwords.</p>'+
+    '<ol class="steps-list"><li>Open <a href="'+SFIN_URL+'" target="_blank" rel="noopener">SimpleFIN Bridge</a> and make an account. It\'s $15 a year, paid to them.</li><li>Add each of your banks and cards there.</li><li>Make a new app connection and copy its <b>Setup Token</b>.</li><li>Paste it here.</li></ol>'+
+    '<form data-f="bktok"><label class="fld"><span>Setup Token</span><textarea id="bktok" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="paste it here"></textarea></label><p class="hint err" id="bkerr" role="alert"></p><button class="btn" type="submit">Connect</button></form>')}
+function bankSave(){var t=(el('bktok').value||'').replace(/\s+/g,''),er=el('bkerr'),btn=document.querySelector('#sheet form[data-f="bktok"] button');if(!t){er.textContent='Paste the Setup Token first.';return}
+  btn.disabled=true;btn.textContent='Connecting…';
+  api('bankAdd',{setupToken:t}).then(function(r){S.banks=r.banks;S.bankAt=0;writeLocal();close();render();toast('Connected. Checking your bank now…');return bankSync(true)},
+    function(e){btn.disabled=false;btn.textContent='Connect';var e2=el('bkerr');if(e2)e2.textContent=e.msg||'That didn\'t connect. Try again.'})}
 /* words that say which bill a bank line belongs to */
 var BWORDS_SKIP=/^(the|our|my|card|payment|bill|plan|tax|loan|car|student|subscription|min|insurance|phone|phones|internet|electric|security)$/i;
 function billWords(x){if(x.bank)return String(x.bank).split(',').map(function(w){return w.trim().toUpperCase()}).filter(Boolean);
@@ -453,7 +456,14 @@ function hasWord(text,words){return words.some(function(w){return w&&text.indexO
 var MOVE=/online transfer|transfer (to|from)|payment to chase card|chase credit crd|credit crd|e-?payment|autopay|auto pymt|payment thank you|mobile pmt|mobile pymt|crd epay|zelle|venmo|cash app/i;
 var CATMAP={groceries:/grocer/,fuel:/gas|fuel/,dining:/eating|food|dining/,bar:/eating|fun/,home:/house|home/,utilities:/house|home/,health:/personal|health/,clothing:/personal|cloth/,
   entertainment:/fun/,sport:/fun|kid/,shopping:/house|shop/,general:/house/,electronics:/fun|house/,education:/kid|school/,phone:/house/,service:/house/,transport:/gas|car/,transportation:/gas|car/,charity:/gift/};
-function catFor(t){var r=CATMAP[t.cat];if(!r)return '';var c=S.cats.filter(function(c){return r.test(c.t.toLowerCase())})[0];return c?c.id:''}
+var KEYCAT=[[/WAL-?MART|WM SUPERCENTER|KROGER|ROUSES|WINN-?DIXIE|ALDI|H-?E-?B\b|SAM'?S CLUB|COSTCO|PUBLIX|FOOD LION|GROCER|MARKET BASKET|ALBERTSONS/,'groceries'],
+  [/CHEVRON|SHELL|EXXON|MOBIL|CIRCLE K|VALERO|MURPHY|RACETRAC|BUC-?EE|SPEEDWAY|CITGO|TEXACO|MARATHON|SUNOCO|\bGAS\b|FUEL/,'gas'],
+  [/DOORDASH|UBER ?EATS|GRUBHUB|MCDONALD|STARBUCKS|CANE'?S|CHICK-?FIL|SONIC|WENDY|TACO|PIZZA|POPEYE|BURGER|DAIRY QUEEN|SUBWAY|DUNKIN|CAFE|COFFEE|RESTAURANT|GRILL|DINER|KITCHEN|WHATABURGER|JIMMY JOHN|PANERA|CHIPOTLE|ZAXBY/,'eating out'],
+  [/NINTENDO|XBOX|PLAYSTATION|STEAM|POKEMON|COINMASTER|DRAFTKINGS|FANDUEL|CINEMA|AMC |THEATER|BOWL|ARCADE/,'fun money'],
+  [/SPORT CLIPS|SALON|ULTA|SEPHORA|WALGREENS|CVS|PHARMACY|NAIL|BARBER/,'personal'],
+  [/TARGET|DOLLAR GENERAL|FAMILY DOLLAR|DOLLAR TREE|AMAZON|AMZN|HOME DEPOT|LOWE'?S|HOBBY LOBBY|MICHAELS|TJ ?MAXX|ROSS|HARDWARE|BED BATH|KOHL/,'household']];
+function catFor(t){var name='',r=CATMAP[t.cat];if(!r){var up=(t.desc+' '+t.cp).toUpperCase();for(var i=0;i<KEYCAT.length;i++)if(KEYCAT[i][0].test(up)){name=KEYCAT[i][1];break}if(!name)return ''}
+  var c=S.cats.filter(function(c){return name?c.t.toLowerCase()===name:r.test(c.t.toLowerCase())})[0];return c?c.id:''}
 /* which way is "money out" on a card account: the opposite of how its payments look */
 function outSign(acct,list){if(acct.type!=='credit')return -1;var pays=list.filter(function(t){return t.a===acct.id&&/payment|thank you|autopay|pymt|pmt/i.test(t.desc)});
   if(pays.length){var neg=pays.filter(function(t){return t.amt<0}).length;return neg>=pays.length/2?1:-1}return -1}
@@ -480,8 +490,8 @@ function bankApply(tx,banks){var accts={},all=[];(banks||[]).forEach(function(b)
   return n}
 function bankSync(loud){if(!bankOn()||!S.acct||!S.acct.hid||BK.busy)return Promise.resolve();BK.busy=1;if(!S.bankFrom)S.bankFrom=TMK+'-01';
   return api('bankTx',{start:add(S.bankFrom<add(TD,-40)?add(TD,-40):S.bankFrom,-10)}).then(function(r){S.banks=r.banks;var n=bankApply(r.tx||[],r.banks);S.bankAt=Date.now();BK.err='';save();
-      if(loud||n.bills||n.spends||n.jars)toast(n.bills||n.spends||n.jars?'From the bank: '+[n.bills?n.bills+(n.bills>1?' bills paid':' bill paid'):'',n.spends?n.spends+(n.spends>1?' purchases':' purchase'):'',n.jars?n.jars+' savings':''].filter(Boolean).join(', ')+'.':'All caught up with the bank.');
-      if(r.banks.some(function(b){return b.broken}))toast('One bank needs you to log in again. It\'s in Settings.')},
+      if(loud&&r.waited&&!(r.tx||[]).length){toast('Checked a few minutes ago. Your bank only updates about once a day.')}else if(loud||n.bills||n.spends||n.jars)toast(n.bills||n.spends||n.jars?'From the bank: '+[n.bills?n.bills+(n.bills>1?' bills paid':' bill paid'):'',n.spends?n.spends+(n.spends>1?' purchases':' purchase'):'',n.jars?n.jars+' savings':''].filter(Boolean).join(', ')+'.':'All caught up with the bank.');
+      if(r.banks.some(function(b){return b.broken}))setTimeout(function(){toast('A bank needs attention in SimpleFIN. It\'s in Settings.')},2800)},
     function(e){BK.err=e&&e.msg||'The bank didn\'t answer.';if(loud)toast(BK.err)})
   .then(function(){BK.busy=0;soft()})}
 function bankAuto(){if(/[#&]bank\b/.test(location.hash)){S.bankBeta=true;save();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
@@ -490,21 +500,22 @@ function bankAuto(){if(/[#&]bank\b/.test(location.hash)){S.bankBeta=true;save();
 function vBank(){if(!bankOn()||(SAMPLE&&!S.real))return '';var h='<div class="card"><h3>Your <em>bank</em></h3>';
   if(!S.acct||!S.acct.hid)return h+'<p class="hint">Connecting a bank needs your account, so make it above first.</p></div>';
   var bs=S.banks||[];
-  if(!bs.length)h+='<p class="hint">Connect your bank and I\'ll tick off bills when they\'re paid, add your purchases to Spending, and fill your savings jars. You log in on your bank\'s own screen. I never see your password, and I can\'t move money.</p>';
+  if(!bs.length)h+='<p class="hint">Connect your banks and I\'ll tick off bills when they\'re paid, add your purchases to Spending, and fill your savings jars. Your bank logins go to SimpleFIN, not this app, and nothing can move money.</p>';
   else h+='<p class="hint">'+(S.bankAt?'Last checked '+esc(rel(iso(new Date(S.bankAt))))+' at '+new Date(S.bankAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.':'Not checked yet.')+(BK.err?' ('+esc(BK.err)+')':'')+'</p>'+
-    bs.map(function(b){return '<div class="bank"><div class="ct"><b>'+esc(b.inst)+'</b>'+(b.broken?'<button type="button" class="btn sm" data-act="bank-fix" data-id="'+esc(b.id)+'">Log in again</button>':'')+'</div>'+
-      (b.accounts||[]).map(function(a){var on=(S.bankUse||{})[a.id]!=='off';return '<label class="chk"><input type="checkbox" data-bank-use="'+esc(a.id)+'"'+(on?' checked':'')+'>'+esc(a.name)+(a.last4?' ••'+esc(a.last4):'')+' <span class="mut">'+(on?'· its purchases count':'· purchases not counted')+'</span></label>'}).join('')+
-      '<button type="button" class="linkb" data-act="bank-rm" data-id="'+esc(b.id)+'">Disconnect '+esc(b.inst)+'</button></div>'}).join('')+
+    bs.map(function(b){var by={};(b.accounts||[]).forEach(function(a){(by[a.org||'Bank']=by[a.org||'Bank']||[]).push(a)});
+      return '<div class="bank">'+(b.broken?'<p class="hint err">'+esc(b.broken)+' <a href="'+SFIN_URL+'" target="_blank" rel="noopener">Open SimpleFIN</a></p>':'')+
+      Object.keys(by).map(function(o){return '<p class="lab" style="margin:8px 0 4px">'+esc(o)+'</p>'+by[o].map(function(a){var on=(S.bankUse||{})[a.id]!=='off';return '<label class="chk"><input type="checkbox" data-bank-use="'+esc(a.id)+'"'+(on?' checked':'')+'>'+esc(a.name)+' <span class="mut">'+(on?'· its purchases count':'· purchases not counted')+'</span></label>'}).join('')}).join('')+
+      '<button type="button" class="linkb" data-act="bank-rm" data-id="'+esc(b.id)+'">Disconnect this SimpleFIN connection</button></div>'}).join('')+
     '<p class="hint">Uncheck an account (like a business one) to keep its purchases out of Spending. Its bill payments still tick off your bills.</p>';
-  return h+'<div class="fb"><button type="button" class="btn sm" data-act="bank-add">'+(bs.length?'Connect another bank':'Connect my bank')+'</button>'+(bs.length?'<button type="button" class="btn sm ghost" data-act="bank-sync">Check the bank now</button>':'')+'</div></div>'}
+  return h+'<div class="fb"><button type="button" class="btn sm" data-act="bank-add">'+(bs.length?'Add another SimpleFIN code':'Connect my bank')+'</button>'+(bs.length?'<button type="button" class="btn sm ghost" data-act="bank-sync">Check the bank now</button>':'')+'</div></div>'}
 function bankClick(a,b){
   if(a==='bank-add'){bankConnect();return true}
-  if(a==='bank-fix'){bankConnect(b.dataset.id);return true}
   if(a==='bank-sync'){b.disabled=true;b.textContent='Checking…';bankSync(true);return true}
   if(a==='bank-rm'){var bk=(S.banks||[]).filter(function(x){return x.id===b.dataset.id})[0];if(!bk)return true;
-    ask('Disconnect '+bk.inst+'? What it already added stays in your budget.','Disconnect',function(){api('bankRemove',{id:bk.id}).then(function(r){S.banks=r.banks;writeLocal();render();toast('Disconnected.')},function(e){toast(e.msg||'Try again.')})});return true}
+    ask('Disconnect this SimpleFIN connection? What it already added stays in your budget. You can also delete the app connection on SimpleFIN\'s site.','Disconnect',function(){api('bankRemove',{id:bk.id}).then(function(r){S.banks=r.banks;writeLocal();render();toast('Disconnected.')},function(e){toast(e.msg||'Try again.')})});return true}
   return false}
 document.addEventListener('change',function(e){var id=e.target.getAttribute&&e.target.getAttribute('data-bank-use');if(!id)return;S.bankUse=S.bankUse||{};S.bankUse[id]=e.target.checked?'on':'off';save();render();toast(e.target.checked?'Its purchases will count.':'Its purchases won\'t count. Bills still tick off.')});
+document.addEventListener('submit',function(e){var f=e.target.closest('form[data-f="bktok"]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();bankSave()},true);
 
 if(SAMPLE){var real=load();if(real&&real.real)S=real}
 S.mk=TMK;
